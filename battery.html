@@ -44,7 +44,7 @@ h1,h2,h3{margin:0;font-weight:600}
 .chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--soft);font-size:15px}
 .chip b{font:400 22px/1 var(--mark);color:var(--ink);letter-spacing:.04em}
-.hero{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:stretch}
+.hero{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:stretch}
 .qrcard{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:20px;text-align:center;display:flex;flex-direction:column;gap:6px;box-shadow:8px 8px 0 var(--ink)}
 .qr{aspect-ratio:1;width:100%;max-width:290px;margin:0 auto}
 .qr svg{width:100%;height:100%}
@@ -54,6 +54,12 @@ h1,h2,h3{margin:0;font-weight:600}
 .qrcard .url{font-size:13px;color:var(--soft);margin:0;overflow-wrap:anywhere}
 .net{font-size:14px;margin:2px 0 0;display:flex;gap:8px;align-items:center;justify-content:center;color:var(--soft)}
 .warnbox{background:#FFE6E8;color:#7A1020;border-radius:12px;padding:10px 12px;font-size:14px;text-align:left}
+.incard{display:flex;flex-direction:column;gap:10px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.incard h2{font:400 26px/1.2 var(--mark);color:var(--ink);margin:0}
+.incard textarea{width:100%;min-height:220px;flex:1;resize:vertical;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:600 26px/1.6 var(--ui);color:var(--ink);background:#FBFCFF;letter-spacing:.02em}
+.incard textarea:focus{outline:3px solid var(--act);outline-offset:2px;border-color:var(--act)}
+.incard .msg{font-size:15px}
+.warnline{margin:0;background:#FFF1CC;border-radius:10px;padding:6px 10px;font-size:15px}
 .wall{display:flex;flex-direction:column;gap:12px;min-height:100%}
 .wallhead{display:flex;align-items:baseline;gap:10px 16px;flex-wrap:wrap}
 .count{font:400 clamp(56px,6vw,84px)/.9 var(--mark)}
@@ -144,38 +150,36 @@ tr.sum td{font-weight:700;background:#F4F7FD}
   <header class="top">
     <div class="brand">
       <svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="6" width="52" height="28" rx="6" fill="#fff" stroke="#16245A" stroke-width="3"/><rect x="55" y="14" width="6" height="12" rx="2" fill="#16245A"/><rect x="7" y="11" width="28" height="18" rx="3" fill="#22A04B"/></svg>
-      <div><h1>แบตโทรศัพท์ของห้องเรา</h1><p>ทุกคนส่งค่าแบตจากมือถือ แล้วตารางความถี่จะสร้างตัวเอง</p></div>
+      <div><h1>แบตโทรศัพท์ของห้องเรา</h1><p>พิมพ์ค่าแบตของทุกคน แล้วตารางความถี่จะสร้างตัวเอง</p></div>
     </div>
     <div class="chips">
-      <span class="chip">รหัสห้อง <b id="code2"></b></span>
-      <span class="chip"><span class="dot off" id="dot2"></span><span id="net2">กำลังเปิดห้อง…</span></span>
-      <button class="ghost" id="qrtoggle">ซ่อน QR</button>
+      <span class="chip" id="roomchip" hidden>รหัสห้อง <b id="code2"></b></span>
+      <span class="chip" id="netchip" hidden><span class="dot off" id="dot2"></span><span id="net2">กำลังเปิดห้อง…</span></span>
+      <button class="ghost" id="qrtoggle">ให้เพื่อนส่งจากมือถือ (QR)</button>
     </div>
   </header>
 
   <section class="hero" id="hero">
-    <div class="qrcard" id="qrcard">
-      <div class="qr" id="qr1" role="img" aria-label="QR code สำหรับส่งค่าแบต"></div>
-      <p class="howto">สแกนเพื่อส่งแบตของคุณ</p>
-      <p class="code">รหัสห้อง<b id="code1">-----</b></p>
-      <p class="url" id="url1"></p>
-      <div class="warnbox" id="filewarn" hidden>ตอนนี้เปิดจากไฟล์ในเครื่อง มือถือจะสแกนเข้าไม่ได้ ให้เปิดจากลิงก์ https บนเว็บ</div>
+    <div class="card incard">
+      <h2>พิมพ์ค่าแบต</h2>
+      <textarea id="manual" inputmode="numeric" spellcheck="false" placeholder="เช่น 45 82 100 13 67" aria-label="ค่าแบตของทุกคน เว้นวรรคระหว่างตัวเลข"></textarea>
+      <p class="warnline" id="warn" hidden></p>
+      <p class="msg">เว้นวรรคระหว่างตัวเลข ตาราง กราฟ และวิธีคิดด้านล่างจะคำนวณให้ทันทีที่พิมพ์</p>
     </div>
     <div class="card wall">
       <div class="wallhead">
-        <span class="count" id="count">0</span><p>คนส่งแล้ว</p>
+        <span class="count" id="count">0</span><p>ค่า</p>
         <span class="sp"></span>
-        <div class="seg" role="group" aria-label="ลำดับข้อมูล"><button id="ordArr" aria-pressed="true">ตามที่ส่งมา</button><button id="ordSort" aria-pressed="false">เรียงน้อยไปมาก</button></div>
+        <div class="seg" role="group" aria-label="ลำดับข้อมูล"><button id="ordArr" aria-pressed="true">ตามลำดับที่ใส่</button><button id="ordSort" aria-pressed="false">เรียงน้อยไปมาก</button></div>
       </div>
       <div class="bats" id="bats" aria-live="polite"></div>
     </div>
   </section>
 
   <div class="controls">
-    <button class="toggle" id="openbtn" aria-pressed="true"><i></i><span>เปิดรับข้อมูลอยู่</span></button>
+    <button class="toggle" id="openbtn" aria-pressed="true" hidden><i></i><span>เปิดรับข้อมูลอยู่</span></button>
     <label>การแบ่งชั้น <span class="seg" role="group"><button id="mAuto" aria-pressed="true">คำนวณจากข้อมูล</button><button id="m20" aria-pressed="false">ชั้นละ 20%</button></span></label>
     <label id="klab">จำนวนชั้น <span class="step"><button id="kMinus" aria-label="ลดจำนวนชั้น">−</button><output id="kOut">5</output><button id="kPlus" aria-label="เพิ่มจำนวนชั้น">+</button></span></label>
-    <form class="add" id="addform"><input id="addin" inputmode="numeric" placeholder="เพิ่มเอง เช่น 45 82" aria-label="เพิ่มค่าแบตเอง"><button class="ghost" type="submit">เพิ่ม</button></form>
     <button class="ghost" id="hidebtn" aria-pressed="false">ซ่อนตาราง (ให้เพื่อนคิดก่อน)</button>
     <button class="ghost" id="reset">ล้างข้อมูลทั้งหมด</button>
   </div>
@@ -188,11 +192,11 @@ tr.sum td{font-weight:700;background:#F4F7FD}
     </section>
     <section class="card tablecard"><h2>ตารางความถี่</h2><div class="scroll"><table id="tbl"></table></div><p class="say" id="say"></p></section>
   </div>
-  <p class="msg" style="margin-top:14px">แตะค่าแบตบนจอสองครั้งเพื่อลบค่าที่ส่งผิด ค่าที่เพิ่มเองมีกรอบเส้นประ</p>
+  <p class="msg" style="margin-top:14px">แตะค่าแบตบนจอสองครั้งเพื่อลบค่านั้น ค่าที่ส่งมาจากมือถือมีกรอบเส้นทึบ ค่าที่พิมพ์เองมีกรอบเส้นประ</p>
 </div>
 
 <div class="qrm" id="qrm" role="dialog" aria-modal="true" aria-label="QR สำหรับส่งค่าแบต">
-  <div class="qrcard"><div class="qr" id="qr2"></div><p class="howto">สแกนเพื่อส่งแบตของคุณ</p><p class="code">รหัสห้อง<b id="code3"></b></p><button class="go" id="closeqr">ปิด</button></div>
+  <div class="qrcard"><div class="qr" id="qr2"></div><p class="howto">สแกนเพื่อส่งแบตของคุณ</p><p class="code">รหัสห้อง<b id="code3"></b></p><p class="url" id="url1"></p><div class="warnbox" id="filewarn" hidden>ตอนนี้เปิดจากไฟล์ในเครื่อง มือถือจะสแกนเข้าไม่ได้ ให้เปิดจากลิงก์ https บนเว็บ</div><button class="go" id="closeqr">ปิด</button></div>
 </div>
 
 <!-- ================= PHONE ================= -->
@@ -2582,16 +2586,20 @@ function runHost(){
   const newCode=()=>String(10000+Math.floor(Math.random()*90000));
   let S=load(KEY);
   if(!S||!S.code||!S.vals||Date.now()-(S.at||0)>8*3600e3)S={code:newCode(),vals:{},order:[],mode:'auto',k:5,open:true,hide:false,sorted:false,seq:0,at:Date.now()};
+  if(typeof S.text!=='string')S.text='';if(typeof S.qr!=='boolean')S.qr=false;
+  for(const id of Object.keys(S.vals))if(S.vals[id].src==='m'){delete S.vals[id];S.order=S.order.filter(x=>x!==id)}
   const save=()=>{S.at=Date.now();store(KEY,S)};
   const conns={},seen={},shown=new Set(Object.keys(S.vals));
   let peer=null,idTries=0,R=null;
+  const parseText=t=>{const v=[],bad=[];for(const tok of t.split(/[\s,;]+/)){if(!tok)continue;const n=parseFloat(tok.replace(/%$/,''));if(Number.isFinite(n)&&/^-?\d+(\.\d+)?%?$/.test(tok)&&n>=0&&n<=100)v.push(Math.round(n));else bad.push(tok)}return {v,bad}};
+  const manual=()=>parseText(S.text).v;
   if(location.protocol==='file:')$('filewarn').hidden=false;
   const joinURL=()=>location.origin+location.pathname+'?join='+S.code+(PS?'&ps='+encodeURIComponent(PS):'');
 
   function drawQR(){
     const url=joinURL();
-    for(const id of ['qr1','qr2']){try{const q=qrcode(0,'M');q.addData(url);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$(id).textContent=url}}
-    for(const id of ['code1','code2','code3'])$(id).textContent=S.code;
+    for(const id of ['qr2']){try{const q=qrcode(0,'M');q.addData(url);q.make();$(id).innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$(id).textContent=url}}
+    for(const id of ['code2','code3'])$(id).textContent=S.code;
     $('url1').textContent=url.replace(/^https?:\/\//,'');
   }
   function setNet(ok,msg){$('dot2').classList.toggle('off',!ok);$('net2').textContent=ok?'ห้องเปิดแล้ว':(msg||'กำลังเปิดห้อง…')}
@@ -2633,18 +2641,22 @@ function runHost(){
   /* ---- drawing ---- */
   function render(){
     const ids=S.order.filter(id=>S.vals[id]);
-    const vals=ids.map(id=>S.vals[id].v);
+    const pr=parseText(S.text),man=pr.v;
+    const vals=[...man,...ids.map(id=>S.vals[id].v)];
+    const w=$('warn');w.hidden=!pr.bad.length;w.textContent=pr.bad.length?'ข้ามค่าที่ไม่ใช่ตัวเลข 0–100: '+pr.bad.slice(0,8).join(' ')+(pr.bad.length>8?' …':''):'';
+    if(document.activeElement!==$('manual')&&$('manual').value!==S.text)$('manual').value=S.text;
     $('count').textContent=vals.length;
     // data wall
     const wall=$('bats');wall.innerHTML='';
-    const list=ids.map(id=>({id,...S.vals[id]}));
+    const list=[...man.map((v,i)=>({id:'m:'+i,v,src:'m'})),...ids.map(id=>({id,...S.vals[id]}))];
     if(S.sorted)list.sort((a,b)=>a.v-b.v);
-    if(!list.length){const e=document.createElement('p');e.className='empty';e.textContent='ยังไม่มีใครส่ง ให้ทุกคนสแกน QR แล้วส่งแบตของตัวเอง';wall.appendChild(e)}
-    list.forEach(x=>{const b=document.createElement('button');b.className='bat'+(shown.has(x.id)?' old':'')+(x.src==='m'?' man':'');b.dataset.id=x.id;b.title='แตะสองครั้งเพื่อลบ';
-      b.innerHTML=batSVG(x.v,30,16);const s=document.createElement('span');s.textContent=x.v;b.appendChild(s);shown.add(x.id);wall.appendChild(b)});
+    if(!list.length){const e=document.createElement('p');e.className='empty';e.textContent='ยังไม่มีข้อมูล พิมพ์ค่าแบตในช่องทางซ้ายได้เลย';wall.appendChild(e)}
+    list.forEach(x=>{const key=x.src==='m'?'m:'+x.v+':'+x.id:x.id;const b=document.createElement('button');b.className='bat'+(shown.has(key)?' old':'')+(x.src==='m'?' man':'');b.dataset.id=x.id;b.title='แตะสองครั้งเพื่อลบ';
+      b.innerHTML=batSVG(x.v,30,16);const s=document.createElement('span');s.textContent=x.v;b.appendChild(s);shown.add(key);wall.appendChild(b)});
     // controls
     $('mAuto').setAttribute('aria-pressed',S.mode==='auto');$('m20').setAttribute('aria-pressed',S.mode!=='auto');$('klab').hidden=S.mode!=='auto';$('kOut').textContent=S.k;
     $('ordArr').setAttribute('aria-pressed',!S.sorted);$('ordSort').setAttribute('aria-pressed',S.sorted);
+    $('openbtn').hidden=!S.qr;$('roomchip').hidden=!S.qr;$('netchip').hidden=!S.qr;
     const ob=$('openbtn');ob.classList.toggle('closed',!S.open);ob.setAttribute('aria-pressed',S.open);ob.querySelector('span').textContent=S.open?'เปิดรับข้อมูลอยู่':'ปิดรับข้อมูลแล้ว';
     $('hidebtn').setAttribute('aria-pressed',S.hide);$('hidebtn').textContent=S.hide?'แสดงตาราง':'ซ่อนตาราง (ให้เพื่อนคิดก่อน)';$('cover').hidden=!S.hide;
     // results
@@ -2678,7 +2690,10 @@ function runHost(){
   $('bats').addEventListener('click',e=>{
     const b=e.target.closest('.bat');if(!b)return;
     if(!b.classList.contains('arm')){b.classList.add('arm');setTimeout(()=>{if(b.isConnected)b.classList.remove('arm')},2500);return}
-    const id=b.dataset.id;delete S.vals[id];S.order=S.order.filter(x=>x!==id);shown.delete(id);save();render();sync();
+    const id=b.dataset.id;
+    if(id.startsWith('m:')){const i=+id.slice(2),arr=manual();arr.splice(i,1);S.text=arr.join(' ');$('manual').value=S.text}
+    else{delete S.vals[id];S.order=S.order.filter(x=>x!==id);shown.delete(id)}
+    save();render();sync();
   });
   $('openbtn').addEventListener('click',()=>{S.open=!S.open;save();render();sync()});
   $('mAuto').addEventListener('click',()=>{S.mode='auto';save();render();sync()});
@@ -2689,22 +2704,19 @@ function runHost(){
   $('ordSort').addEventListener('click',()=>{S.sorted=true;save();render()});
   $('hidebtn').addEventListener('click',()=>{S.hide=!S.hide;save();render()});
   $('revealbtn').addEventListener('click',()=>{S.hide=false;save();render()});
-  $('addform').addEventListener('submit',e=>{
-    e.preventDefault();const toks=$('addin').value.split(/[\s,;]+/).filter(Boolean);let added=0;
-    for(const t of toks){const v=Math.round(parseFloat(t.replace(/%$/,'')));if(Number.isFinite(v)&&v>=1&&v<=100){const id='m'+(++S.seq);S.vals[id]={v,src:'m'};S.order.push(id);added++}}
-    if(added){$('addin').value='';save();render();sync()}
-  });
+  $('manual').addEventListener('input',e=>{S.text=e.target.value;save();render();sync()});
   let armed=null;
   $('reset').addEventListener('click',e=>{
     const b=e.currentTarget;
     if(!armed){b.textContent='กดอีกครั้งเพื่อล้างทั้งหมด';b.classList.add('warn');armed=setTimeout(()=>{armed=null;b.textContent='ล้างข้อมูลทั้งหมด';b.classList.remove('warn')},3000);return}
     clearTimeout(armed);armed=null;b.textContent='ล้างข้อมูลทั้งหมด';b.classList.remove('warn');
-    S.vals={};S.order=[];shown.clear();save();render();sync();
+    S.vals={};S.order=[];S.text='';$('manual').value='';shown.clear();save();render();sync();
   });
-  $('qrtoggle').addEventListener('click',()=>{const h=$('qrcard').hidden=!$('qrcard').hidden;$('hero').style.gridTemplateColumns=h?'1fr':'';$('qrtoggle').textContent=h?'แสดง QR':'ซ่อน QR'});
+  $('qrtoggle').addEventListener('click',()=>{if(!S.qr){S.qr=true;save();drawQR();openPeer();render()}$('qrm').classList.add('open');$('closeqr').focus()});
+  $('qrm').addEventListener('click',e=>{if(e.target===e.currentTarget)$('qrm').classList.remove('open')});
   $('closeqr').addEventListener('click',()=>$('qrm').classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('qrm').classList.remove('open')});
-  drawQR();render();openPeer();
+  render();if(S.qr){drawQR();openPeer()}
 }
 
 /* ================================================================ PHONE */
