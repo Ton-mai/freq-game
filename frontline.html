@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0d1b2a">
+<title>แนวหน้า — เกมยึดดินแดน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0d1b2a;--panel:rgba(13,27,42,.86);--line:rgba(255,255,255,.14);--ink:#eef3f8;--mute:#9fb1c4;--act:#ffb547;--bad:#ff5d5d;--ok:#5ddf8a;--ui:'IBM Plex Sans Thai',Tahoma,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#top{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:18px;padding:8px 16px;align-items:center;white-space:nowrap}
+#top .k{color:var(--mute);font-size:12px;display:block;line-height:1.1}
+#top .v{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+#tbar{width:120px;height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:3px}
+#tbar i{display:block;height:100%;background:var(--act);width:0}
+#board{position:fixed;top:10px;right:10px;width:200px;padding:8px 10px;font-size:13px}
+#board h3{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.04em}
+#board .row{display:flex;align-items:center;gap:6px;padding:2px 0;font-variant-numeric:tabular-nums}
+#board .row.me{font-weight:700}
+#board .row.dead{opacity:.35;text-decoration:line-through}
+#board .sw{width:10px;height:10px;border-radius:3px;flex:none}
+#board .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board .pc{color:var(--mute);width:42px;text-align:right}
+#bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 16px;display:flex;gap:16px;align-items:center;white-space:nowrap}
+#bottom label{color:var(--mute);font-size:12px}
+#ratio{width:180px;accent-color:var(--act)}
+#ratioV{font-weight:700;width:46px;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+#sendV{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.btn{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.on{background:var(--act);color:#1b1206;border-color:var(--act);font-weight:700}
+.btn.big{font-size:18px;padding:12px 28px;background:var(--act);color:#1b1206;border:0;font-weight:700;border-radius:10px}
+.btn.big:hover{filter:brightness(1.08)}
+#atks{position:fixed;left:10px;bottom:12px;padding:8px 10px;font-size:13px;min-width:170px}
+#atks h3{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600}
+#atks .a{display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+#atks .a b{margin-left:auto}
+#zoom{position:fixed;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#zoom .btn{width:38px;height:38px;padding:0;font-size:20px;background:var(--panel)}
+#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);padding:8px 16px;font-weight:600;pointer-events:none;transition:opacity .3s;opacity:0}
+#toast.show{opacity:1}
+#hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);padding:10px 20px;font-size:17px;font-weight:600;pointer-events:none;border-color:var(--act)}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.55);z-index:10;padding:16px}
+.card{width:min(460px,100%);padding:24px 26px;max-height:100%;overflow:auto}
+.card h1{margin:0;font-size:34px;letter-spacing:.02em}
+.card h1 span{color:var(--act)}
+.card p.sub{margin:4px 0 18px;color:var(--mute)}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}
+.field label{color:var(--mute)}
+.field input[type=text]{font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:190px}
+.seg{display:flex;gap:4px}
+.seg .btn{padding:5px 10px;font-size:14px}
+.how{margin:16px 0 18px;padding:10px 14px;background:rgba(255,255,255,.05);border-radius:8px;font-size:13.5px;color:var(--mute)}
+.how b{color:var(--ink)}
+.how ul{margin:4px 0 0;padding-left:18px}
+.center{text-align:center}
+#endT{font-size:38px;margin:0 0 6px}
+#endS{color:var(--mute);margin:0 0 20px}
+@media (max-width:760px){
+  #board{width:150px;font-size:12px;top:auto;bottom:118px}
+  #board .pc{width:36px}
+  #top{gap:10px;padding:6px 10px;top:8px}
+  #top .v{font-size:15px}
+  #tbar{width:70px}
+  #bottom{flex-wrap:wrap;justify-content:center;gap:8px 12px;width:calc(100% - 20px);bottom:8px}
+  #ratio{width:140px}
+  #atks{bottom:auto;top:60px;left:56px;font-size:12px;min-width:0}
+  #toast,#hint{top:auto;bottom:150px;white-space:nowrap;font-size:14px}
+}
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<div id="zoom" hidden>
+  <button class="btn" id="zin" title="ซูมเข้า">+</button>
+  <button class="btn" id="zout" title="ซูมออก">−</button>
+  <button class="btn" id="zfit" title="พอดีจอ" style="font-size:15px">⤢</button>
+</div>
+
+<div id="top" class="panel" hidden>
+  <div><span class="k">กำลังพล</span><span class="v" id="tTroops">0</span><div id="tbar"><i></i></div></div>
+  <div><span class="k">รายได้/วิ</span><span class="v" id="tInc">0</span></div>
+  <div><span class="k">ดินแดน</span><span class="v" id="tLand">0%</span></div>
+  <div><span class="k">เวลา</span><span class="v" id="tTime">0:00</span></div>
+</div>
+
+<div id="board" class="panel" hidden><h3>อันดับ</h3><div id="rows"></div></div>
+<div id="atks" class="panel" hidden><h3>การโจมตีของคุณ</h3><div id="alist"></div></div>
+
+<div id="bottom" class="panel" hidden>
+  <div>
+    <label for="ratio">ส่งกำลัง</label>
+    <input type="range" id="ratio" min="5" max="100" step="5" value="30">
+    <span id="ratioV">30%</span>
+    <div id="sendV">= 0 นาย</div>
+  </div>
+  <div class="seg" id="speed">
+    <button class="btn" data-s="0">⏸</button>
+    <button class="btn on" data-s="1">1×</button>
+    <button class="btn" data-s="2">2×</button>
+    <button class="btn" data-s="4">4×</button>
+  </div>
+</div>
+
+<div id="hint" class="panel" hidden>แตะบนแผ่นดินเพื่อเลือกจุดเริ่มต้นของคุณ</div>
+<div id="toast" class="panel"></div>
+
+<div id="menu" class="overlay">
+  <div class="card panel">
+    <h1>แนว<span>หน้า</span></h1>
+    <p class="sub">เกมยึดดินแดนแบบเรียลไทม์ ขยายพรมแดน ผลักแนวหน้า ครองทั้งทวีป</p>
+    <div class="field"><label for="pname">ชื่อประเทศ</label><input type="text" id="pname" maxlength="14" value="ไทยแลนด์"></div>
+    <div class="field"><label>จำนวนคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="4">4</button><button class="btn on" data-v="7">7</button><button class="btn" data-v="11">11</button><button class="btn" data-v="15">15</button></div></div>
+    <div class="field"><label>ความยาก</label><div class="seg" data-k="diff"><button class="btn" data-v="0.75">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.3">ยาก</button></div></div>
+    <div class="field"><label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div></div>
+    <div class="how">
+      <b>วิธีเล่น</b>
+      <ul>
+        <li>เลือกจุดเกิด แล้ว<b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก</li>
+        <li>แถบ <b>ส่งกำลัง</b> กำหนดว่าส่งกี่ % ของกำลังพลที่มี (คีย์ลัด 1–9, 0 = 100%)</li>
+        <li>ดินแดนยิ่งใหญ่ กำลังพลยิ่งโตเร็ว แต่ศัตรูที่มีทหารหนาแน่นจะบุกยาก</li>
+        <li>ป่า 🌲 และภูเขา ⛰ ใช้ทหารมากกว่าที่ราบ — ทะเลข้ามไม่ได้</li>
+        <li>ยึดแผ่นดิน 75% หรือกำจัดคู่แข่งทั้งหมดเพื่อชนะ</li>
+      </ul>
+    </div>
+    <div class="center"><button class="btn big" id="start">เริ่มเกม</button></div>
+  </div>
+</div>
+
+<div id="end" class="overlay" hidden>
+  <div class="card panel center">
+    <h2 id="endT">ชนะ!</h2>
+    <p id="endS"></p>
+    <button class="btn big" id="again">เล่นอีกครั้ง</button>
+    <div style="margin-top:12px"><button class="btn" id="watch">ดูแผนที่ต่อ</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+let seed = (Date.now() ^ 0x9e3779b9) >>> 0;
+function rnd(){ seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e4 ? Math.round(n/1e3)+'k' : n >= 1e3 ? (n/1e3).toFixed(1)+'k' : Math.floor(n)+'';
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+
+// ---------- settings ----------
+const settings = { bots: 7, diff: 1, size: 'm' };
+document.querySelectorAll('.seg[data-k]').forEach(seg => {
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if (!b) return;
+    seg.querySelectorAll('.btn').forEach(x => x.classList.toggle('on', x === b));
+    const k = seg.dataset.k; settings[k] = k === 'size' ? b.dataset.v : parseFloat(b.dataset.v);
+  });
+});
+
+// ---------- constants ----------
+const SIZES = { s: [150, 95], m: [210, 130], l: [290, 180] };
+const T_WATER = 0, T_PLAIN = 1, T_FOREST = 2, T_MOUNT = 3;
+const TERRAIN_COST = [0, 1, 1.6, 2.6];
+const TICK = 100; // ms
+const COLORS = ['#3d8bff','#e94b4b','#f2c230','#3fc07a','#b05cf0','#ff8a3d','#22c4d6','#ff5fae','#8bd13b','#a07246','#6c7cff','#d6d63a','#e07070','#e4e4ee','#7c4a9c','#5d7086'];
+const BOT_NAMES = ['อาณาจักรเหนือ','สหพันธ์ทราย','จักรวรรดิเหล็ก','สาธารณรัฐคลื่น','แคว้นภูผา','นครหมอก','ดินแดนอำพัน','สมาพันธ์ป่า','ราชรัฐเกลือ','เผ่าลมหนาว','อาณาจักรทอง','แคว้นดาวเหนือ','นครหินอ่อน','สหภาพบึง','จักรวรรดิไฟ'];
+
+// ---------- state ----------
+let W, H, N, terrain, owner, elev, landCount;
+let nations = [];       // index 0 = neutral placeholder
+let attacks = [];
+let phase = 'menu';     // menu | spawn | play | over
+let speed = 1, tickAcc = 0, lastT = 0, ticks = 0;
+let me = 1, dirty = true, ended = false;
+const view = { s: 4, x: 0, y: 0 };
+
+// ---------- map generation ----------
+function makeNoise(gw, gh){
+  const g = new Float32Array((gw+1)*(gh+1)); for (let i = 0; i < g.length; i++) g[i] = rnd();
+  return (x, y) => { // x,y in grid units
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const sx = xf*xf*(3-2*xf), sy = yf*yf*(3-2*yf);
+    const a = g[yi*(gw+1)+xi], b = g[yi*(gw+1)+xi+1], c = g[(yi+1)*(gw+1)+xi], d = g[(yi+1)*(gw+1)+xi+1];
+    return a + (b-a)*sx + (c-a)*sy + (a-b-c+d)*sx*sy;
+  };
+}
+function fractal(oct, base){
+  const layers = []; for (let o = 0; o < oct; o++){ const f = base * (1<<o); layers.push([makeNoise(Math.ceil(f)+1, Math.ceil(f*H/W)+2), f, 1/(1<<o)]); }
+  return (x, y) => { let s = 0, t = 0; for (const [n, f, a] of layers){ s += n(x/W*f, y/W*f) * a; t += a; } return s / t; };
+}
+function genMap(){
+  [W, H] = SIZES[settings.size]; N = W*H;
+  terrain = new Uint8Array(N); owner = new Uint8Array(N); elev = new Float32Array(N);
+  const hN = fractal(5, 3), fN = fractal(3, 5);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y*W+x;
+    const dx = (x/W - .5)*2, dy = (y/H - .5)*2;
+    const fall = Math.max(Math.abs(dx), Math.abs(dy))**3 * .55 + (dx*dx+dy*dy)*.12;
+    const e = hN(x, y) - fall;
+    elev[i] = e;
+    if (e < .36) terrain[i] = T_WATER;
+    else if (e > .66) terrain[i] = T_MOUNT;
+    else terrain[i] = fN(x, y) > .55 ? T_FOREST : T_PLAIN;
+  }
+  // keep only the largest landmass so everything is reachable
+  const comp = new Int32Array(N).fill(-1); let best = -1, bestSize = 0, cid = 0; const q = new Int32Array(N);
+  for (let i = 0; i < N; i++){
+    if (terrain[i] === T_WATER || comp[i] >= 0) continue;
+    let h = 0, t = 0; q[t++] = i; comp[i] = cid;
+    while (h < t){ const c = q[h++]; const cx = c % W;
+      for (const n of [c-W, c+W, cx>0?c-1:-1, cx<W-1?c+1:-1]) if (n >= 0 && n < N && comp[n] < 0 && terrain[n] !== T_WATER){ comp[n] = cid; q[t++] = n; } }
+    if (t > bestSize){ bestSize = t; best = cid; } cid++;
+  }
+  landCount = 0;
+  for (let i = 0; i < N; i++){ if (terrain[i] !== T_WATER && comp[i] !== best) terrain[i] = T_WATER; if (terrain[i] !== T_WATER) landCount++; }
+  if (landCount < N * .3) return genMap(); // too small, retry
+}
+
+// ---------- nations ----------
+function makeNation(id, name, color, bot){
+  return { id, name, color, rgb: hex(color), bot, troops: 0, cells: 0, alive: true, sx: 0, sy: 0, aiNext: 0, aggro: .3 + rnd()*.5, deadAt: 0 };
+}
+function claimSpawn(n, cx, cy){
+  const r = 3;
+  for (let y = cy-r; y <= cy+r; y++) for (let x = cx-r; x <= cx+r; x++){
+    if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const i = y*W+x;
+    if ((x-cx)**2 + (y-cy)**2 <= r*r+1 && terrain[i] !== T_WATER && owner[i] === 0) owner[i] = n.id;
+  }
+  n.troops = 600;
+}
+function spawnOk(x, y, minD){
+  if (terrain[y*W+x] === T_WATER || terrain[y*W+x] === T_MOUNT) return false;
+  for (const n of nations) if (n && n.spawn && Math.hypot(n.spawn[0]-x, n.spawn[1]-y) < minD) return false;
+  return true;
+}
+function placeBots(){
+  const minD0 = Math.sqrt(landCount / (nations.length)) * .9;
+  for (const n of nations){
+    if (!n || !n.bot) continue;
+    let minD = minD0, placed = false;
+    for (let tries = 0; !placed; tries++){
+      const x = Math.floor(rnd()*W), y = Math.floor(rnd()*H);
+      if (spawnOk(x, y, minD)){ n.spawn = [x, y]; claimSpawn(n, x, y); placed = true; }
+      if (tries % 300 === 299) minD *= .8;
+    }
+  }
+}
+
+// ---------- simulation ----------
+let NN, adj, attackMap, candBuf;
+function maxTroops(n){ return 400 + n.cells * 22; }
+function income(n){
+  const m = maxTroops(n), fill = n.troops / m;
+  let r = (6 + n.cells * .42 + Math.sqrt(n.cells) * 2) * Math.max(0, 1 - fill) * (fill < .15 ? .7 + fill*2 : 1);
+  if (n.bot) r *= settings.diff;
+  return r;
+}
+
+function launch(from, target, amount){
+  const a = nations[from];
+  amount = Math.floor(Math.min(amount, a.troops));
+  if (amount < 1) return false;
+  a.troops -= amount;
+  const ex = attacks.find(t => t.from === from && t.to === target);
+  if (ex) ex.troops += amount; else attacks.push({ from, to: target, troops: amount, cand: [] });
+  return true;
+}
+
+function step(){
+  ticks++;
+  // growth
+  for (let k = 1; k < nations.length; k++){ const n = nations[k]; if (n.alive) n.troops += income(n) * TICK/1000; }
+
+  // index attacks
+  attackMap.fill(null);
+  for (const at of attacks){ at.cand.length = 0; attackMap[at.from*NN + at.to] = at; }
+  adj.fill(0);
+  for (let k = 0; k < nations.length; k++){ const n = nations[k]; n.cells = 0; n.sx = 0; n.sy = 0; }
+
+  // scan the grid once: territory sizes, borders, attack candidates
+  const seen = [0,0,0,0];
+  for (let i = 0; i < N; i++){
+    if (terrain[i] === T_WATER) continue;
+    const o = owner[i], x = i % W, y = (i / W) | 0;
+    const n = nations[o]; n.cells++; n.sx += x; n.sy += y;
+    let ns = 0;
+    const nb0 = y > 0 ? i-W : -1, nb1 = y < H-1 ? i+W : -1, nb2 = x > 0 ? i-1 : -1, nb3 = x < W-1 ? i+1 : -1;
+    for (const j of [nb0, nb1, nb2, nb3]){
+      if (j < 0 || terrain[j] === T_WATER) continue;
+      const a = owner[j]; if (a === o) continue;
+      adj[a*NN + o] = 1;
+      let dup = false; for (let s = 0; s < ns; s += 2) if (seen[s] === a){ seen[s+1]++; dup = true; break; }
+      if (!dup && ns < 8){ seen[ns] = a; seen[ns+1] = 1; ns += 2; }
+    }
+    for (let s = 0; s < ns; s += 2){ const at = attackMap[seen[s]*NN + o]; if (at) at.cand.push(i, seen[s+1]); }
+  }
+
+  // clashes: opposing attacks cancel out
+  for (const at of attacks){
+    const rev = attackMap[at.to*NN + at.from];
+    if (rev && rev.troops > 0 && at.troops > 0){ const m = Math.min(rev.troops, at.troops); rev.troops -= m; at.troops -= m; }
+  }
+
+  // advance fronts
+  const done = [];
+  for (const at of attacks){
+    const att = nations[at.from], def = nations[at.to];
+    if (!att.alive || at.troops <= 0 || at.cand.length === 0){ done.push(at); continue; }
+    const c = at.cand, cnt = c.length / 2;
+    // order: cells surrounded by more attacker land first (smooth fronts), with jitter
+    const idx = []; for (let k = 0; k < cnt; k++) idx.push(k);
+    const sc = new Float32Array(cnt); for (let k = 0; k < cnt; k++) sc[k] = c[k*2+1] + rnd()*2.6;
+    idx.sort((p, q) => sc[q] - sc[p]);
+    const density = at.to === 0 ? 0 : def.troops / Math.max(1, def.cells);
+    let budget = Math.max(1, Math.min(cnt, Math.floor(Math.sqrt(at.troops) / 2.2) + 1));
+    for (let k = 0; k < idx.length && budget > 0; k++){
+      const cell = c[idx[k]*2];
+      if (owner[cell] !== at.to) continue;
+      const tc = TERRAIN_COST[terrain[cell]];
+      const cost = at.to === 0 ? 3 * tc : tc * (2.5 + density * 1.15);
+      if (at.troops < cost){ at.troops = 0; break; }
+      at.troops -= cost;
+      if (at.to !== 0){ def.troops = Math.max(0, def.troops - density * .85); def.cells--; }
+      owner[cell] = at.from; att.cells++;
+      budget--; dirty = true;
+    }
+    if (at.troops < 1) done.push(at);
+  }
+  for (const at of done){
+    const i = attacks.indexOf(at); if (i >= 0) attacks.splice(i, 1);
+    if (nations[at.from].alive) nations[at.from].troops += Math.max(0, at.troops);
+  }
+
+  // deaths
+  for (let k = 1; k < nations.length; k++){
+    const n = nations[k];
+    if (n.alive && n.cells <= 0){
+      n.alive = false; n.troops = 0; n.deadAt = ticks;
+      attacks = attacks.filter(a => a.from !== k);
+      if (k === me) toast('ประเทศของคุณล่มสลาย…', true);
+      else toast(n.name + ' ถูกกำจัดแล้ว');
+    }
+  }
+
+  // bots
+  for (let k = 1; k < nations.length; k++){ const n = nations[k]; if (n.bot && n.alive && ticks >= n.aiNext) botThink(n); }
+
+  checkEnd();
+}
+
+function botThink(n){
+  n.aiNext = ticks + 8 + Math.floor(rnd() * 22 / settings.diff);
+  const m = maxTroops(n), fill = n.troops / m;
+  const mine = attacks.filter(a => a.from === n.id).length;
+  if (mine >= 3) return;
+  // neutral land first
+  if (adj[n.id*NN + 0]){
+    if (fill > .22 || n.troops > 300) launch(n.id, 0, n.troops * (.25 + n.aggro*.3));
+    return;
+  }
+  if (fill < .45 - n.aggro*.2) return;
+  // pick weakest neighbour (by density), with some bias against the human on easy
+  let best = -1, bestScore = -1e9;
+  const myD = n.troops / Math.max(1, n.cells);
+  for (let k = 1; k < nations.length; k++){
+    if (k === n.id || !nations[k].alive || !adj[n.id*NN + k]) continue;
+    const o = nations[k], d = o.troops / Math.max(1, o.cells);
+    let s = (myD - d) + rnd()*4 + (k === me ? (settings.diff - 1) * 6 : 0);
+    if (attacks.some(a => a.from === k && a.to === n.id)) s += 8; // retaliate
+    if (s > bestScore){ bestScore = s; best = k; }
+  }
+  if (best < 0) return;
+  if (bestScore < -6 && fill < .9) return;
+  launch(n.id, best, n.troops * (.3 + n.aggro*.4));
+}
+
+function checkEnd(){
+  if (ended) return;
+  const p = nations[me];
+  const others = nations.filter((n, k) => k > 0 && k !== me && n.alive).length;
+  if (!p.alive){ finish(false); return; }
+  if (others === 0 || p.cells / landCount >= .75){ finish(true); }
+}
+function finish(win){
+  ended = true;
+  const sec = Math.floor(ticks * TICK / 1000);
+  const rank = 1 + nations.filter((n, k) => k > 0 && k !== me && (n.alive ? n.cells > nations[me].cells : n.deadAt > nations[me].deadAt)).length;
+  $('endT').textContent = win ? 'ชัยชนะ! 🏆' : 'พ่ายแพ้';
+  $('endT').style.color = win ? 'var(--act)' : 'var(--bad)';
+  $('endS').textContent = win
+    ? `${nations[me].name} ครองแผ่นดิน ${Math.round(nations[me].cells/landCount*100)}% ในเวลา ${clock(sec)}`
+    : `อยู่รอดได้ ${clock(sec)} — อันดับที่ ${rank} จาก ${nations.length - 1}`;
+  setTimeout(() => { $('end').hidden = false; }, 600);
+}
+const clock = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+
+// ---------- rendering ----------
+const cv = $('map'), ctx = cv.getContext('2d');
+let off, offCtx, img, dpr = 1;
+let terrCol;
+function buildTerrainColors(){
+  terrCol = new Uint8ClampedArray(N*3);
+  for (let i = 0; i < N; i++){
+    const e = elev[i], x = i % W, y = (i/W)|0;
+    const j = ((x*7 + y*13) % 5) * 2 - 4; // subtle grain
+    let c;
+    if (terrain[i] === T_WATER){ const d = Math.max(0, Math.min(1, (.36 - e) / .25)); c = [30 - d*14, 70 - d*30, 104 - d*30]; }
+    else if (terrain[i] === T_PLAIN) c = [196 + j, 186 + j, 140 + j];
+    else if (terrain[i] === T_FOREST) c = [120 + j, 150 + j, 100 + j];
+    else { const h = Math.min(1, (e - .66) / .12); c = [140 + h*60 + j, 132 + h*60 + j, 124 + h*64 + j]; }
+    terrCol[i*3] = c[0]; terrCol[i*3+1] = c[1]; terrCol[i*3+2] = c[2];
+  }
+}
+function setupRender(){
+  off = document.createElement('canvas'); off.width = W; off.height = H;
+  offCtx = off.getContext('2d'); img = offCtx.createImageData(W, H);
+  buildTerrainColors(); dirty = true;
+}
+function paint(){
+  const d = img.data;
+  for (let i = 0; i < N; i++){
+    const p = i*4, o = owner[i], t = i*3;
+    if (terrain[i] === T_WATER || o === 0){ d[p] = terrCol[t]; d[p+1] = terrCol[t+1]; d[p+2] = terrCol[t+2]; d[p+3] = 255; continue; }
+    const x = i % W, y = (i/W)|0;
+    let border = false;
+    if (x > 0 && owner[i-1] !== o && terrain[i-1] !== T_WATER) border = true;
+    else if (x < W-1 && owner[i+1] !== o && terrain[i+1] !== T_WATER) border = true;
+    else if (y > 0 && owner[i-W] !== o && terrain[i-W] !== T_WATER) border = true;
+    else if (y < H-1 && owner[i+W] !== o && terrain[i+W] !== T_WATER) border = true;
+    const rgb = nations[o].rgb;
+    if (border){ d[p] = rgb[0]*.55; d[p+1] = rgb[1]*.55; d[p+2] = rgb[2]*.55; }
+    else { const k = .62; d[p] = rgb[0]*k + terrCol[t]*(1-k); d[p+1] = rgb[1]*k + terrCol[t+1]*(1-k); d[p+2] = rgb[2]*k + terrCol[t+2]*(1-k); }
+    d[p+3] = 255;
+  }
+  offCtx.putImageData(img, 0, 0);
+  dirty = false;
+}
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+}
+function fit(){
+  if (!W) return;
+  const s = Math.min(innerWidth / W, innerHeight / H) * .96;
+  view.s = s; view.x = (innerWidth - W*s) / 2; view.y = (innerHeight - H*s) / 2;
+}
+function draw(){
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#0b1622'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  if (!W) return;
+  if (dirty) paint();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, view.x, view.y, W*view.s, H*view.s);
+  // labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let k = 1; k < nations.length; k++){
+    const n = nations[k]; if (!n.alive || n.cells === 0) continue;
+    const cx = view.x + (n.sx / n.cells + .5) * view.s, cy = view.y + (n.sy / n.cells + .5) * view.s;
+    const fs = Math.max(9, Math.min(34, Math.sqrt(n.cells) * view.s * .22));
+    if (fs < 9.5 && k !== me) continue;
+    ctx.font = `700 ${fs}px ${getComputedStyle(document.body).fontFamily}`;
+    ctx.lineWidth = Math.max(2, fs/5); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.fillStyle = '#fff';
+    ctx.strokeText(n.name, cx, cy - fs*.55); ctx.fillText(n.name, cx, cy - fs*.55);
+    ctx.font = `600 ${fs*.85}px ${getComputedStyle(document.body).fontFamily}`;
+    ctx.strokeText(fmt(n.troops), cx, cy + fs*.45); ctx.fillText(fmt(n.troops), cx, cy + fs*.45);
+    if (k === me){ ctx.fillStyle = '#ffb547'; ctx.beginPath(); ctx.arc(cx, cy - fs*1.35, Math.max(3, fs*.18), 0, 7); ctx.fill(); }
+  }
+  // hover highlight
+  if (hover >= 0 && phase === 'play'){
+    const o = owner[hover];
+    if (terrain[hover] !== T_WATER && o !== me){
+      ctx.strokeStyle = adj[me*NN + o] ? 'rgba(255,181,71,.95)' : 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
+      const hx = hover % W, hy = (hover/W)|0;
+      ctx.strokeRect(view.x + hx*view.s, view.y + hy*view.s, view.s, view.s);
+    }
+  }
+}
+
+// ---------- HUD ----------
+let hudNext = 0;
+function hud(){
+  const p = nations[me]; if (!p) return;
+  const m = maxTroops(p);
+  $('tTroops').textContent = fmt(p.troops) + ' / ' + fmt(m);
+  $('tbar').firstElementChild.style.width = Math.min(100, p.troops / m * 100) + '%';
+  $('tInc').textContent = '+' + fmt(income(p));
+  $('tLand').textContent = (p.cells / landCount * 100).toFixed(1) + '%';
+  $('tTime').textContent = clock(Math.floor(ticks * TICK / 1000));
+  $('sendV').textContent = '= ' + fmt(p.troops * ratio()) + ' นาย';
+  const list = nations.slice(1).sort((a, b) => (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
+  $('rows').innerHTML = list.slice(0, 16).map(n =>
+    `<div class="row${n.id === me ? ' me' : ''}${n.alive ? '' : ' dead'}"><span class="sw" style="background:${n.color}"></span><span class="nm">${esc(n.name)}</span><span class="pc">${(n.cells/landCount*100).toFixed(1)}%</span></div>`).join('');
+  const mine = attacks.filter(a => a.from === me);
+  $('atks').hidden = mine.length === 0;
+  $('alist').innerHTML = mine.map(a => {
+    const t = a.to === 0 ? { name: 'ดินแดนว่าง', color: '#c4ba8c' } : nations[a.to];
+    return `<div class="a"><span class="sw" style="width:9px;height:9px;border-radius:2px;background:${t.color};display:inline-block"></span>${esc(t.name)}<b>${fmt(a.troops)}</b></div>`;
+  }).join('');
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const ratio = () => $('ratio').value / 100;
+$('ratio').addEventListener('input', () => { $('ratioV').textContent = $('ratio').value + '%'; });
+
+let toastT = 0;
+function toast(msg, bad){
+  const t = $('toast'); t.textContent = msg; t.style.color = bad ? 'var(--bad)' : ''; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ---------- input ----------
+let hover = -1;
+const pointers = new Map(); let dragStart = null, moved = false, pinch = null;
+function cellAt(sx, sy){
+  const x = Math.floor((sx - view.x) / view.s), y = Math.floor((sy - view.y) / view.s);
+  if (x < 0 || y < 0 || x >= W || y >= H) return -1;
+  return y*W + x;
+}
+function zoomAt(sx, sy, f){
+  const ns = Math.max(1, Math.min(60, view.s * f)); f = ns / view.s;
+  view.x = sx - (sx - view.x) * f; view.y = sy - (sy - view.y) * f; view.s = ns;
+}
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 1){ dragStart = [e.clientX, e.clientY, view.x, view.y]; moved = false; }
+  else if (pointers.size === 2){ const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0]-b[0], a[1]-b[1]), s: view.s }; moved = true; }
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') hover = cellAt(e.clientX, e.clientY);
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2 && pinch){
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    zoomAt((a[0]+b[0])/2, (a[1]+b[1])/2, (pinch.s * d / pinch.d) / view.s);
+  } else if (dragStart){
+    const dx = e.clientX - dragStart[0], dy = e.clientY - dragStart[1];
+    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    if (moved){ view.x = dragStart[2] + dx; view.y = dragStart[3] + dy; }
+  }
+});
+function up(e){
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0){
+    if (!moved && dragStart) tap(e.clientX, e.clientY);
+    dragStart = null; pinch = null;
+  } else if (pointers.size === 1){ const [p] = [...pointers.values()]; dragStart = [p[0], p[1], view.x, view.y]; pinch = null; }
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); dragStart = null; pinch = null; });
+cv.addEventListener('pointerleave', () => { hover = -1; });
+
+function tap(sx, sy){
+  const c = cellAt(sx, sy);
+  if (phase === 'spawn'){
+    if (c < 0 || terrain[c] === T_WATER){ toast('เลือกบนแผ่นดินนะ', true); return; }
+    const x = c % W, y = (c/W)|0;
+    if (owner[c] !== 0){ toast('ตรงนี้มีเจ้าของแล้ว', true); return; }
+    nations[me].spawn = [x, y]; claimSpawn(nations[me], x, y);
+    placeBots();
+    phase = 'play'; $('hint').hidden = true; dirty = true;
+    toast('เริ่มขยายดินแดน! แตะพื้นที่ติดพรมแดนเพื่อบุก');
+    return;
+  }
+  if (phase !== 'play' || ended || !nations[me].alive) return;
+  if (c < 0 || terrain[c] === T_WATER) return;
+  const o = owner[c];
+  if (o === me) return;
+  if (!adj[me*NN + o]){ toast('ยังไม่มีพรมแดนติดกับ ' + (o === 0 ? 'ดินแดนนี้' : nations[o].name), true); return; }
+  const amt = nations[me].troops * ratio();
+  if (amt < 5){ toast('กำลังพลไม่พอ', true); return; }
+  launch(me, o, amt);
+}
+
+addEventListener('keydown', e => {
+  if (phase !== 'play' && phase !== 'over') return;
+  if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+  if (/^[0-9]$/.test(e.key)){ const v = e.key === '0' ? 100 : +e.key * 10; $('ratio').value = v; $('ratioV').textContent = v + '%'; }
+  else if (e.key === ' '){ e.preventDefault(); setSpeed(speed === 0 ? 1 : 0); }
+  else if (e.key === 'f') fit();
+});
+
+function setSpeed(s){ speed = s; document.querySelectorAll('#speed .btn').forEach(b => b.classList.toggle('on', +b.dataset.s === s)); }
+$('speed').addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) setSpeed(+b.dataset.s); });
+$('zin').onclick = () => zoomAt(innerWidth/2, innerHeight/2, 1.4);
+$('zout').onclick = () => zoomAt(innerWidth/2, innerHeight/2, 1/1.4);
+$('zfit').onclick = fit;
+
+// ---------- game flow ----------
+function newGame(){
+  seed = (Date.now() * 2654435761) >>> 0;
+  genMap();
+  const total = settings.bots + 1;
+  const cols = COLORS.slice(1).sort(() => rnd() - .5);
+  const names = BOT_NAMES.slice().sort(() => rnd() - .5);
+  nations = [makeNation(0, 'ดินแดนว่าง', '#c4ba8c', false)];
+  nations.push(makeNation(1, ($('pname').value.trim() || 'คุณ'), COLORS[0], false));
+  for (let k = 0; k < settings.bots; k++) nations.push(makeNation(k + 2, names[k], cols[k], true));
+  me = 1; NN = total + 1;
+  adj = new Uint8Array(NN*NN); attackMap = new Array(NN*NN).fill(null);
+  attacks = []; ticks = 0; ended = false; tickAcc = 0;
+  setupRender(); fit();
+  phase = 'spawn';
+  $('menu').hidden = true; $('end').hidden = true;
+  ['top','board','bottom','zoom','hint'].forEach(id => $(id).hidden = false);
+  $('atks').hidden = true;
+  setSpeed(1);
+}
+$('start').onclick = newGame;
+$('again').onclick = () => { $('end').hidden = true; $('menu').hidden = false; phase = 'menu'; };
+$('watch').onclick = () => { $('end').hidden = true; };
+
+function frame(t){
+  const dt = Math.min(250, t - lastT); lastT = t;
+  if (phase === 'play'){
+    tickAcc += dt * speed;
+    let guard = 0;
+    while (tickAcc >= TICK && guard++ < 12){ step(); tickAcc -= TICK; }
+    if (t > hudNext){ hud(); hudNext = t + 150; }
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => { resize(); });
+resize();
+// background map behind the menu
+genMap(); nations = [makeNation(0, '', '#c4ba8c', false)]; setupRender(); fit();
+window.__fl = { get nations(){ return nations; }, get W(){ return W; }, get view(){ return view; }, get adj(){ return adj; }, get owner(){ return owner; }, get NN(){ return NN; } };
+requestAnimationFrame(t => { lastT = t; frame(t); });
+})();
+</script>
+</body>
+</html>
