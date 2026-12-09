@@ -210,11 +210,33 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
 .sliders{display:flex;flex-direction:column;gap:2px;min-width:200px}
 .sliders .ratio{min-width:0}
 #tr{accent-color:#4fb5ff}
-.tools{display:grid;grid-template-columns:repeat(9,auto);gap:4px}
+.tools{display:flex;gap:4px}
 .tool{min-width:50px;padding:4px 4px 3px;position:relative;font-size:10.5px;line-height:1.15}
 .tool .ic{font-size:19px}
 .tool .c{font-size:11.5px}
 #speed{flex-wrap:nowrap}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.doc{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:12.5px;justify-content:flex-start}
+.doc span{font-size:17px}
+.doc.on{background:rgba(255,181,71,.18);border-color:var(--act)}
+#news{position:fixed;left:50%;top:150px;transform:translateX(-50%);padding:10px 18px;font-weight:700;font-size:15px;z-index:30;border-color:rgba(255,211,106,.5);max-width:calc(100vw - 20px);text-align:center}
+#news.in{animation:newsIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes newsIn{from{opacity:0;transform:translate(-50%,-14px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+#medal{position:fixed;left:50%;top:34%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 26px;z-index:31;border-color:rgba(255,211,106,.7);box-shadow:0 0 40px rgba(255,190,80,.35);pointer-events:none}
+#medal .mi{font-size:46px;line-height:1}
+#medal .ms{font-size:12px;color:var(--act);letter-spacing:.08em}
+#medal .mn{font-size:20px;font-weight:700}
+#medal.in{animation:medalIn 3.6s ease forwards}
+@keyframes medalIn{0%{opacity:0;transform:translateX(-50%) scale(.4)}10%{opacity:1;transform:translateX(-50%) scale(1.08)}16%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.emedals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
+.emedals span{background:rgba(255,211,106,.12);border:1px solid rgba(255,211,106,.4);border-radius:999px;padding:4px 10px;font-size:13px}
+.toolbox{display:flex;flex-direction:column;gap:4px;width:336px}
+.ttabs{display:flex;gap:3px}
+.tt{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;padding:3px 4px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);color:var(--dim);font:600 10.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tt span{font-size:12px}
+.tt.on{background:rgba(255,181,71,.16);border-color:rgba(255,181,71,.55);color:#fff}
+.tools{min-height:58px}
+.tool[hidden]{display:none!important}
 #speed .btn{padding:0;width:40px;height:40px}
 .tool .k{position:absolute;top:2px;right:4px;font-size:9.5px;color:var(--dim);font-family:var(--num);text-transform:uppercase}
 .tool.weap .c{color:#ff8a8a}
@@ -222,7 +244,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
 #leftcol{position:fixed;left:10px;bottom:12px;width:270px;display:flex;flex-direction:column;gap:8px}
 #leftcol>#ops,#leftcol>#chat{position:static;width:auto}
 #rightcol{position:fixed;right:10px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-#rightcol #zoom{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+#rightcol #zoom{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
 #speed .btn{background:var(--glass);backdrop-filter:blur(8px)}
 #speed .btn.on{background:var(--act)}
 #rightcol #mute{position:static}
@@ -234,12 +256,16 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
 #end .card{width:min(560px,100%)}
 .estats{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1400px) and (min-width:861px){ #leftcol{bottom:150px;width:240px} }
-@media (max-width:1120px) and (min-width:861px){ #rightcol{bottom:150px} .tools{grid-template-columns:repeat(9,auto)} }
+@media (max-width:1120px) and (min-width:861px){ #rightcol{bottom:150px} }
 @media (max-width:860px){
   #me{width:auto}
   .row3 b{font-size:15px}
   #me .sub{display:none}
+  .toolbox{flex:1 1 100%;min-width:0;width:auto}
+  #news{top:auto;bottom:calc(var(--barH,150px) + 56px);font-size:13px}
+  .docs{grid-template-columns:repeat(2,1fr)}
   .tools{display:flex;overflow-x:auto;max-width:100%;padding-bottom:2px}
+  .tt{padding:4px 4px;font-size:10.5px}
   .tool{min-width:52px;flex:none}
   .sliders{flex:1 1 100%;flex-direction:row;gap:10px}
   #leftcol{width:190px;top:auto;bottom:calc(var(--barH,150px) + 52px);left:8px}
@@ -268,7 +294,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <h1 class="logo">แนว<span>หน้า</span></h1>
       <p class="tag">เกมยึดดินแดนแบบเรียลไทม์ ผลักแนวหน้า ส่งเรือข้ามทะเล สร้างเมือง จับมือเป็นพันธมิตร แล้วครองทั้งโลกกับเพื่อนของคุณ</p>
       <ul class="feats">
-        <li>⚔️ แนวหน้าแบบเรียลไทม์</li><li>🌐 เล่นออนไลน์กับเพื่อน 8 คน</li><li>⛵ ยกพลขึ้นบก</li><li>🏙️ เมืองและป้อม</li><li>🚀 ขีปนาวุธ</li><li>🤝 พันธมิตรและทรยศ</li><li>💬 แชทและอีโมจิ</li>
+        <li>⚔️ แนวหน้าแบบเรียลไทม์</li><li>🌐 เล่นออนไลน์กับเพื่อน 8 คน</li><li>⛵ ยกพลขึ้นบก</li><li>🏙️ เมืองและป้อม</li><li>🚢 ทัพเรือ ✈️ ทัพอากาศ</li><li>🚀 ขีปนาวุธ</li><li>🎁 หีบเสบียงและเหตุการณ์โลก</li><li>🤝 พันธมิตรและทรยศ</li><li>💬 แชทและอีโมจิ</li>
       </ul>
     </div>
     <div class="glass card">
@@ -289,7 +315,8 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
           <li><b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก แถบ "ส่งกำลังบุก" กำหนดว่าส่งกี่ % (คีย์ 1–9, 0 = 100%) แตะดินแดน<b>ข้ามทะเล</b>เพื่อส่งเรือยกพลขึ้นบก</li>
           <li>ประชากรแบ่งเป็น <b>ทหาร</b> (บุกและป้องกัน) กับ <b>แรงงาน</b> (ผลิตทอง) ปรับสัดส่วนได้ ประชากรยิ่งใกล้เต็มยิ่งโตช้า</li>
           <li>ทองใช้สร้าง 🏙 เมือง ⚓ ท่าเรือ 🏰 ป้อม 🚀 ฐานยิง 📡 ฐานต่อต้าน 🚢 เรือรบ และยิง ☢️ ขีปนาวุธ 💥 ระเบิดไฮโดรเจน 🎆 หัวรบหลายหัว</li>
-          <li>ท่าเรือส่ง<b>เรือสินค้า</b>ไปท่าเรือชาติอื่นอัตโนมัติ ได้ทองทั้งสองฝ่าย เรือรบจะล่าเรือของศัตรู</li>
+          <li>ท่าเรือส่ง<b>เรือสินค้า</b>ไปท่าเรือชาติอื่นอัตโนมัติ ได้ทองทั้งสองฝ่าย <b>ทัพเรือ</b>: 🚢 พิฆาต (มีโซนาร์) ⛴️ ประจัญบาน (ยิงถล่มชายฝั่ง) 🐋 ดำน้ำ (ล่องหน)</li>
+          <li><b>ทัพอากาศ</b>: สร้าง 🛫 สนามบิน แล้วผลิต 🛩️ เครื่องบินขับไล่ (ป้องกันน่านฟ้า) ✈️ ทิ้งระเบิด (ทำลายสิ่งก่อสร้าง) และส่ง 🪂 พลร่มลงหลังแนวข้าศึก ฐานต่อต้านยิงเครื่องบินตกได้</li>
           <li>ขีปนาวุธทิ้ง<b>กัมมันตรังสี</b>ไว้ชั่วคราว ฐานต่อต้านยิงสกัดขีปนาวุธที่พุ่งเข้ามาในรัศมีได้</li>
           <li>คลิกขวา/กดค้างบนประเทศอื่นเพื่อ ขอเป็นพันธมิตร ส่งทหาร/ทอง คว่ำบาตรการค้า หรือชี้เป้าให้พันธมิตร</li>
         </ul>
@@ -319,6 +346,8 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <div class="plist" id="plist"></div>
       <label class="lbl">เปลี่ยนสีของคุณ</label>
       <div class="colors" id="lcolors"></div>
+      <label class="lbl">แนวทางประเทศ <span id="docTip" style="color:var(--dim);font-weight:400"></span></label>
+      <div class="docs" id="ldocs"></div>
     </div>
     <div class="glass card">
       <h2>กติกา</h2>
@@ -365,8 +394,10 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       </div>
     </div>
     <div class="sep"></div>
-    <div class="tools" id="tools"></div>
+    <div class="toolbox"><div class="ttabs" id="ttabs"></div><div class="tools" id="tools"></div></div>
   </div>
+  <div id="news" class="glass" hidden></div>
+  <div id="medal" class="glass" hidden></div>
   <div id="leftcol">
     <div id="ops" class="glass" hidden><div class="ptitle">ปฏิบัติการ</div><div id="opl"></div></div>
     <div id="chat" class="glass">
@@ -410,6 +441,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <div>เวลา<b id="eTime">0:00</b></div><div>อันดับ<b id="eRank">1</b></div><div>ดินแดนสูงสุด<b id="ePeak">0%</b></div>
       <div>สิ่งก่อสร้าง<b id="eBuilt">0</b></div><div>กำจัดชาติ<b id="eKills">0</b></div><div>ทองจากการค้า<b id="eTrade">0</b></div>
     </div>
+    <div class="emedals" id="eMedals"></div>
     <div id="endBtns">
       <button class="btn pri big" id="bAgain">เล่นอีกครั้ง</button>
       <button class="btn" id="bWatch">ดูแผนที่</button>
@@ -456,28 +488,56 @@ const TICK = 100;
 const SC = 4;                 // render sub-pixels per cell
 const PREFIX = 'frontline-th-v1-';
 const MAX_PLAYERS = 8;
-const SPEED = { boat: 1.6, trade: 1.1, war: 1.0 };
-const FORT_R = 7, SAM_R = 18, FALLOUT_T = 600;
-const BKINDS = ['city', 'port', 'fort', 'silo', 'sam'];
-const UKINDS = ['boat', 'trade', 'war'];
+const SPEED = { boat: 1.6, trade: 1.1, war: 1.0, bship: .65, sub: 1.15, fighter: 2.4, bomber: 1.7, cargo: 1.6 };
+const FORT_R = 7, SAM_R = 18, FALLOUT_T = 600, AIR_R = 60, AA_R = 12, BOMB_R = 6;
+const BKINDS = ['city', 'port', 'fort', 'silo', 'sam', 'air'];
+const UKINDS = ['boat', 'trade', 'war', 'bship', 'sub', 'fighter', 'bomber', 'cargo'];
+// combat ships: hit points, weapon range, damage per tick, sight radius
+const SHIPS = { war: { hp: 1000, rng: 2.5, dmg: 40, dv: 20, sight: 13 }, bship: { hp: 3000, rng: 4, dmg: 90, dv: 40, sight: 14 }, sub: { hp: 700, rng: 2.5, dmg: 110, dv: 40, sight: 12 } };
+const PLANES = { fighter: { hp: 300 }, bomber: { hp: 520 }, cargo: { hp: 420 } };
+const MAXHP = { war: 1000, bship: 3000, sub: 700, fighter: 300, bomber: 520, cargo: 420 };
+const NAVAL = new Set(['boat', 'trade', 'war', 'bship', 'sub']), AIR = new Set(['fighter', 'bomber', 'cargo']);
+const CNT_KEYS = ['city', 'port', 'fort', 'silo', 'sam', 'air', 'war', 'bship', 'sub', 'fighter', 'bomber'];
 const NUKES = {
   atom:  { r: 6,  cost: 3500,  t: 18, nm: 'ขีปนาวุธ',        col: [255, 190, 90] },
   hbomb: { r: 13, cost: 12000, t: 26, nm: 'ระเบิดไฮโดรเจน',  col: [255, 110, 70] },
   mirv:  { r: 4,  cost: 35000, t: 30, nm: 'หัวรบหลายหัว', n: 14, col: [255, 90, 200] },
 };
-const BASE = { city: [900, 1.5], port: [700, 1.5], fort: [400, 1.4], silo: [2000, 1.5], sam: [1500, 1.4], war: [1200, 1.25] };
+const BASE = { city: [900, 1.5], port: [700, 1.5], fort: [400, 1.4], silo: [2000, 1.5], sam: [1500, 1.4], air: [1800, 1.45], war: [1200, 1.25], bship: [3200, 1.3], sub: [1500, 1.25], fighter: [650, 1.12], bomber: [1300, 1.18], para: [400, 1] };
 const TOOLS = [
-  { k: 'city',  ic: '🏙️', nm: 'เมือง',    key: 'c', tip: 'ประชากรสูงสุด +3,000 และโตเร็วขึ้น' },
-  { k: 'port',  ic: '⚓',  nm: 'ท่าเรือ',  key: 'p', tip: 'สร้างริมทะเล — ส่งเรือสินค้าหาทองและต่อเรือรบ' },
-  { k: 'fort',  ic: '🏰', nm: 'ป้อม',     key: 'd', tip: 'ศัตรูบุกพื้นที่รอบป้อม (รัศมี 7) ยากขึ้น 2.2 เท่า' },
-  { k: 'silo',  ic: '🚀', nm: 'ฐานยิง',   key: 's', tip: 'จำเป็นสำหรับยิงขีปนาวุธทุกชนิด' },
-  { k: 'sam',   ic: '📡', nm: 'ต่อต้าน',  key: 'a', tip: 'ยิงสกัดขีปนาวุธที่พุ่งเข้าในรัศมี 18 (ทุก 10 วิ)' },
-  { k: 'war',   ic: '🚢', nm: 'เรือรบ',   key: 'w', tip: 'ต่อจากท่าเรือ ล่าเรือยกพล เรือสินค้า และเรือรบศัตรู' },
-  { k: 'atom',  ic: '☢️', nm: 'ขีปนาวุธ', key: 'n', tip: 'รัศมี 6 ทิ้งกัมมันตรังสี', weap: 1 },
-  { k: 'hbomb', ic: '💥', nm: 'ไฮโดรเจน', key: 'h', tip: 'รัศมี 13 ทำลายล้างรุนแรง', weap: 1 },
-  { k: 'mirv',  ic: '🎆', nm: 'หลายหัว',  key: 'm', tip: '14 หัวรบตกทั่วดินแดนเป้าหมาย สกัดยาก', weap: 1 },
+  { g: 'b', k: 'city',  ic: '🏙️', nm: 'เมือง',    key: 'c', tip: 'ประชากรสูงสุด +3,000 และโตเร็วขึ้น' },
+  { g: 'b', k: 'port',  ic: '⚓',  nm: 'ท่าเรือ',  key: 'p', tip: 'สร้างริมทะเล — ส่งเรือสินค้าหาทองและต่อเรือรบ' },
+  { g: 'b', k: 'fort',  ic: '🏰', nm: 'ป้อม',     key: 'd', tip: 'ศัตรูบุกพื้นที่รอบป้อม (รัศมี 7) ยากขึ้น 2.2 เท่า' },
+  { g: 'b', k: 'air',   ic: '🛫', nm: 'สนามบิน',  key: 'r', tip: 'ฐานทัพอากาศ — ผลิตเครื่องบิน รัศมีปฏิบัติการ 60' },
+  { g: 'b', k: 'silo',  ic: '🚀', nm: 'ฐานยิง',   key: 's', tip: 'จำเป็นสำหรับยิงขีปนาวุธทุกชนิด' },
+  { g: 'b', k: 'sam',   ic: '📡', nm: 'ต่อต้าน',  key: 'a', tip: 'สกัดขีปนาวุธในรัศมี 18 และยิงเครื่องบินข้าศึกในรัศมี 12' },
+  { g: 'n', k: 'war',   ic: '🚢', nm: 'พิฆาต',    key: 'w', tip: 'เรือพิฆาต เร็ว ล่าเรือทุกชนิด มีโซนาร์ตรวจจับเรือดำน้ำ' },
+  { g: 'n', k: 'bship', ic: '⛴️', nm: 'ประจัญบาน', key: 'b', tip: 'เรือประจัญบาน เกราะหนา ปืนใหญ่ยิงถล่มชายฝั่งศัตรู (ระยะ 6)' },
+  { g: 'n', k: 'sub',   ic: '🐋', nm: 'ดำน้ำ',    key: 'u', tip: 'เรือดำน้ำ ล่องหน ตอร์ปิโดแรง ศัตรูเห็นเฉพาะเมื่ออยู่ใกล้' },
+  { g: 'a', k: 'fighter', ic: '🛩️', nm: 'ขับไล่', key: 'f', tip: 'เครื่องบินขับไล่ ลาดตระเวนรอบสนามบิน ยิงเครื่องบินและเรือยกพลข้าศึก' },
+  { g: 'a', k: 'bomber',  ic: '✈️', nm: 'ทิ้งระเบิด', key: 'x', tip: 'แตะดินแดนศัตรูเพื่อโจมตี (ทำลายสิ่งก่อสร้าง สังหารทหาร) แตะดินแดนตัวเองเพื่อสร้างเพิ่ม' },
+  { g: 'a', k: 'para',    ic: '🪂', nm: 'พลร่ม',   key: 't', tip: 'ส่งทหารโดดร่มลงที่ใดก็ได้ในรัศมีสนามบิน (ใช้แถบส่งกำลังบุก)' },
+  { g: 'm', k: 'atom',  ic: '☢️', nm: 'ขีปนาวุธ', key: 'n', tip: 'รัศมี 6 ทิ้งกัมมันตรังสี', weap: 1 },
+  { g: 'm', k: 'hbomb', ic: '💥', nm: 'ไฮโดรเจน', key: 'h', tip: 'รัศมี 13 ทำลายล้างรุนแรง', weap: 1 },
+  { g: 'm', k: 'mirv',  ic: '🎆', nm: 'หลายหัว',  key: 'm', tip: '14 หัวรบตกทั่วดินแดนเป้าหมาย สกัดยาก', weap: 1 },
 ];
-const B_NAME = { city: 'เมือง', port: 'ท่าเรือ', fort: 'ป้อม', silo: 'ฐานยิงขีปนาวุธ', sam: 'ฐานต่อต้านขีปนาวุธ' };
+const TGROUPS = [['b', '🏗️', 'สร้าง'], ['n', '⚓', 'ทัพเรือ'], ['a', '✈️', 'ทัพอากาศ'], ['m', '☢️', 'ขีปนาวุธ']];
+const DOCS = {
+  army: { ic: '⚔️', nm: 'จอมทัพ',     tip: 'บุกยึดใช้ทหารน้อยลง 15%' },
+  def:  { ic: '🛡️', nm: 'ป้อมปราการ', tip: 'ศัตรูบุกยากขึ้น 25% · ป้อมถูกลง 40%' },
+  econ: { ic: '💰', nm: 'พ่อค้า',      tip: 'รายได้ทอง +25% · กำไรการค้า +50%' },
+  pop:  { ic: '👶', nm: 'ประชากร',    tip: 'ประชากรโตเร็วขึ้น 20% · เพดาน +15%' },
+  navy: { ic: '⚓', nm: 'เจ้าสมุทร',   tip: 'ท่าเรือและเรือถูกลง 30% · เรือรบเกราะ +30%' },
+  air:  { ic: '✈️', nm: 'เจ้าเวหา',    tip: 'สนามบินและเครื่องบินถูกลง 30% · รัศมีบิน +25%' },
+};
+const MEDALS = {
+  blood: ['🩸', 'เลือดหยดแรก'], l10: ['🏳️', 'ครองดินแดน 10%'], l25: ['🏰', 'มหาอำนาจ — ดินแดน 25%'], l50: ['👑', 'จักรวรรดิครึ่งโลก'],
+  sea: ['⚓', 'เจ้าสมุทร — จมเรือ 5 ลำ'], sky: ['🦅', 'ราชันย์เวหา — ยิงเครื่องบินตก 5 ลำ'], bomb: ['💣', 'สายฟ้าฟาด — ทิ้งระเบิด 5 ครั้ง'],
+  nuke: ['☢️', 'ผู้ทำลายล้าง — ยิงขีปนาวุธ 3 ลูก'], rich: ['💎', 'เศรษฐีการค้า — กำไร 10,000'], conq: ['⚔️', 'ผู้พิชิต — กำจัด 3 ชาติ'], loot: ['📦', 'นักล่าสมบัติ — เก็บ 3 หีบ'],
+};
+const CRATES = { gold: ['🪙', 'ทอง'], troops: ['🎖️', 'กองหนุน'], tech: ['🎁', 'ยุทโธปกรณ์'] };
+const B_NAME = { city: 'เมือง', port: 'ท่าเรือ', fort: 'ป้อม', silo: 'ฐานยิงขีปนาวุธ', sam: 'ฐานต่อต้านขีปนาวุธ', air: 'สนามบิน' };
+const U_NAME = { boat: 'เรือยกพล', trade: 'เรือสินค้า', war: 'เรือพิฆาต', bship: 'เรือประจัญบาน', sub: 'เรือดำน้ำ', fighter: 'เครื่องบินขับไล่', bomber: 'เครื่องบินทิ้งระเบิด', cargo: 'เครื่องบินลำเลียงพลร่ม' };
 
 /* =========================================================
    state
@@ -488,6 +548,7 @@ let terrain, elev, forest, owner, comp, compSize, coastList, landCount = 1;
 let nations = [], attacks = [], units = [], buildings = [], missiles = [];
 let allies = new Set(), reqs = [], embargo = new Set();
 let falloutUntil = new Uint32Array(1), foQueue = [];
+let evForce, crates = [], crDirty = false, crNext = 0, wev = null, evNext = 0, firstBlood = false, myMedals = [];
 let tick = 0, phase = 'menu', spawnEnd = 0, peaceEnd = 0, winners = null;
 let myId = 0, NN = 1, adj = new Uint8Array(1);
 let settings = { bots: 6, diff: 1, size: 'm', style: 'c', peace: 45, win: .8 };
@@ -659,21 +720,27 @@ function genWorld(seedV, size){
 /* =========================================================
    nations & economy
    ========================================================= */
-function mkNation(id, name, color, bot, pid){
-  return { id, name, color, rgb: hexRgb(color), bot, pid: pid || null, troops: 0, workers: 0, gold: 0, tr: .7, cells: 0, alive: true, deadAt: 0, spawned: false, spawn: null,
-           aggro: .3 + arnd() * .5, aiNext: 0, cnt: { city: 0, port: 0, fort: 0, silo: 0, sam: 0, war: 0 }, sx: 0, sy: 0,
+function mkNation(id, name, color, bot, pid, doc){
+  return { id, name, color, rgb: hexRgb(color), bot, pid: pid || null, doc: DOCS[doc] ? doc : 'army', med: [], troops: 0, workers: 0, gold: 0, tr: .7, cells: 0, alive: true, deadAt: 0, spawned: false, spawn: null,
+           aggro: .3 + arnd() * .5, aiNext: 0, cnt: Object.fromEntries(CNT_KEYS.map(k => [k, 0])), sx: 0, sy: 0,
            lx: -1, ly: -1, ld: 0, dx: -1, dy: -1, emo: null, emoT: 0, peak: 0, lastBy: 0, focus: 0, focusT: 0, tgtT: 0,
-           st: { built: 0, nukes: 0, kills: 0, sunk: 0, trade: 0 } };
+           st: { built: 0, nukes: 0, kills: 0, sunk: 0, trade: 0, shot: 0, bombs: 0, crates: 0 } };
 }
-const maxPop = n => 800 + n.cells * 24 + n.cnt.city * 3000;
+const maxPop = n => (800 + n.cells * 24 + n.cnt.city * 3000) * (n.doc === 'pop' ? 1.15 : 1);
 const pop = n => n.troops + n.workers;
 function growth(n){
   const m = maxPop(n), f = pop(n) / m;
   const r = (8 + n.cells * .45 + Math.sqrt(n.cells) * 2 + n.cnt.city * 15) * Math.max(0, 1 - f) * (f < .15 ? .7 + f * 2 : 1);
-  return n.bot ? r * settings.diff : r;
+  return (n.bot ? r * settings.diff : r) * (n.doc === 'pop' ? 1.2 : 1);
 }
-const goldInc = n => (3 + n.workers * .012 + n.cnt.city * 2) * (n.bot ? settings.diff : 1);
-function cost(n, k){ if (NUKES[k]) return NUKES[k].cost; const [b, g] = BASE[k]; return Math.round(b * Math.pow(g, n.cnt[k] || 0)); }
+const goldInc = n => (3 + n.workers * .012 + n.cnt.city * 2) * (n.bot ? settings.diff : 1) * (n.doc === 'econ' ? 1.25 : 1) * (wev && wev.t === 'gold' ? 2 : 1);
+const DOC_DISC = { def: ['fort'], navy: ['port', 'war', 'bship', 'sub'], air: ['air', 'fighter', 'bomber', 'para'] };
+function cost(n, k){
+  if (NUKES[k]) return NUKES[k].cost;
+  const [b, g] = BASE[k], d = DOC_DISC[n.doc] && DOC_DISC[n.doc].includes(k) ? (n.doc === 'def' ? .6 : .7) : 1;
+  return Math.round(b * Math.pow(g, n.cnt[k] || 0) * d);
+}
+const airR = nid => AIR_R * (nations[nid] && nations[nid].doc === 'air' ? 1.25 : 1);
 
 /* =========================================================
    simulation (host / solo only)
@@ -753,10 +820,10 @@ function launchBoat(nid, T, amount, quiet){
   if (nid === myId) sfx('boat');
   return true;
 }
-function captureCost(def, cell, density){
-  const tc = TC[terrain[cell]];
-  if (def === 0) return 3 * tc * (falloutUntil[cell] > tick ? 3 : 1);
-  let c = tc * (2.5 + density * 1.15);
+function captureCost(def, cell, density, att){
+  const tc = TC[terrain[cell]], am = att && nations[att].doc === 'army' ? .85 : 1;
+  if (def === 0) return 3 * tc * (falloutUntil[cell] > tick ? 3 : 1) * am;
+  let c = tc * (2.5 + density * 1.15) * am * (nations[def].doc === 'def' ? 1.25 : 1);
   const x = cx_(cell), y = cy_(cell);
   for (const b of buildings) if (b.kind === 'fort' && b.owner === def){ if ((cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2 <= FORT_R * FORT_R){ c *= 2.2; break; } }
   return c;
@@ -817,7 +884,7 @@ function scan(){
 function countAssets(){
   for (const n of nations) for (const k in n.cnt) n.cnt[k] = 0;
   for (const b of buildings){ const n = nations[b.owner]; if (n) n.cnt[b.kind]++; }
-  for (const u of units) if (u.kind === 'war'){ const n = nations[u.owner]; if (n) n.cnt.war++; }
+  for (const u of units) if (u.kind in MAXHP && u.kind !== 'cargo'){ const n = nations[u.owner]; if (n) n.cnt[u.kind]++; }
 }
 
 function step(){
@@ -861,7 +928,7 @@ function step(){
     for (let k = 0; k < cnt && budget > 0; k++){
       const cell = c[idx[k] * 2];
       if (owner[cell] !== at.to) continue;
-      const cost = captureCost(at.to, cell, density);
+      const cost = captureCost(at.to, cell, density, at.from);
       if (at.troops < cost){ at.troops = 0; break; }
       at.troops -= cost;
       if (at.to !== 0){ def.troops = Math.max(0, def.troops - density * .85); def.workers = Math.max(0, def.workers - def.workers / Math.max(1, def.cells)); def.cells--; def.lastBy = at.from; }
@@ -877,7 +944,9 @@ function step(){
 
   stepUnits();
   stepMissiles();
-  if (tick % 10 === 0){ tradeSpawner(); expireFallout(); }
+  stepCrates();
+  stepWorld();
+  if (tick % 10 === 0){ tradeSpawner(); expireFallout(); checkMedals(); }
 
   for (const n of nations){
     if (!n.id || !n.alive || !n.spawned) continue;
@@ -887,7 +956,7 @@ function step(){
       attacks = attacks.filter(a => a.from !== n.id);
       units = units.filter(u => u.owner !== n.id);
       for (const k of [...allies]) if (k.split(',').some(v => +v === n.id)){ allies.delete(k); allyDirty = true; }
-      if (n.lastBy && nations[n.lastBy]) nations[n.lastBy].st.kills++;
+      if (n.lastBy && nations[n.lastBy]){ nations[n.lastBy].st.kills++; if (!firstBlood){ firstBlood = true; award(nations[n.lastBy], 'blood'); } }
       emit({ k: 'elim', id: n.id, by: n.lastBy });
     }
   }
@@ -899,49 +968,82 @@ function step(){
   sendTick();
 }
 
-/* ---------- ships ---------- */
+/* ---------- ships & aircraft ---------- */
+function landTroops(nid, cell, troops, how){
+  const o = owner[cell], me = nations[nid];
+  if (!me.alive) return;
+  if (o === nid || isAlly(o, nid) || (o !== 0 && tick < peaceEnd)){ me.troops += troops; return; }
+  const d = o === 0 ? 0 : nations[o].troops / Math.max(1, nations[o].cells);
+  const cost = captureCost(o, cell, d, nid);
+  if (troops < cost){ tell(nid, how === 'para' ? 'พลร่มถูกตีแตกหลังลงพื้น' : 'การยกพลขึ้นบกล้มเหลว', 'bad'); return; }
+  troops -= cost;
+  if (o){ nations[o].troops = Math.max(0, nations[o].troops - d * .85); nations[o].lastBy = nid; }
+  setOwner(cell, nid); me.cells++;
+  if (o) nations[o].cells--;
+  if (troops >= 1){ const ex = attacks.find(t => t.from === nid && t.to === o); if (ex) ex.troops += troops; else attacks.push({ id: nextId++, from: nid, to: o, troops, cand: [] }); }
+  if (nid === myId) sfx('land');
+}
 function stepUnits(){
   for (const u of [...units]){
     if (!units.includes(u)) continue;
     if (u.kind === 'boat'){
       if (!moveUnit(u, SPEED.boat)) continue;
       removeUnit(u);
-      const cell = u.path[u.path.length - 1], o = owner[cell], me = nations[u.owner];
-      if (!me.alive) continue;
-      if (o === u.owner || isAlly(o, u.owner) || (o !== 0 && tick < peaceEnd)){ me.troops += u.troops; continue; }
-      const d = o === 0 ? 0 : nations[o].troops / Math.max(1, nations[o].cells);
-      const cost = captureCost(o, cell, d);
-      if (u.troops < cost){ tell(u.owner, 'การยกพลขึ้นบกล้มเหลว', 'bad'); continue; }
-      u.troops -= cost;
-      if (o){ nations[o].troops = Math.max(0, nations[o].troops - d * .85); nations[o].lastBy = u.owner; }
-      setOwner(cell, u.owner);
-      if (u.troops >= 1){ const ex = attacks.find(t => t.from === u.owner && t.to === o); if (ex) ex.troops += u.troops; else attacks.push({ id: nextId++, from: u.owner, to: o, troops: u.troops, cand: [] }); }
-      if (u.owner === myId) sfx('land');
+      landTroops(u.owner, u.path[u.path.length - 1], u.troops, 'boat');
     } else if (u.kind === 'trade'){
       if (!moveUnit(u, SPEED.trade)) continue;
       removeUnit(u);
       const b = buildingAt(u.dest), me = nations[u.owner];
       if (!me.alive) continue;
-      me.gold += u.val; me.st.trade += u.val;
+      const tm = n => Math.round(u.val * (n.doc === 'econ' ? 1.5 : n.doc === 'navy' ? 1.2 : 1));
+      me.gold += tm(me); me.st.trade += tm(me);
       let partner = 0;
-      if (b && b.kind === 'port' && b.owner !== u.owner && !embargoed(b.owner, u.owner)){ partner = b.owner; nations[partner].gold += u.val; nations[partner].st.trade += u.val; }
+      if (b && b.kind === 'port' && b.owner !== u.owner && !embargoed(b.owner, u.owner)){ partner = b.owner; const pn = nations[partner]; pn.gold += tm(pn); pn.st.trade += tm(pn); }
       emit({ k: 'trade', x: cx_(u.dest), y: cy_(u.dest), v: u.val, a: u.owner, b: partner });
-    } else if (u.kind === 'war') warAI(u);
+    } else if (SHIPS[u.kind]) shipAI(u);
+    else if (AIR.has(u.kind)) planeAI(u);
   }
-  for (const u of [...units]) if (u.kind === 'war' && u.hp <= 0) sinkUnit(u, u.lastHit || 0);
+  if (tick % 3 === 0) antiAir();
+  for (const u of [...units]) if (u.hp !== undefined && u.hp <= 0){ if (AIR.has(u.kind)) shootDown(u, u.lastHit || 0); else sinkUnit(u, u.lastHit || 0); }
 }
 function sinkUnit(v, by){
+  if (AIR.has(v.kind)) return shootDown(v, by);
   removeUnit(v);
   if (by && nations[by]){ nations[by].st.sunk++; if (v.kind === 'trade') nations[by].gold += Math.round(v.val * .6); }
   emit({ k: 'sunk', x: v.x, y: v.y, kind: v.kind, owner: v.owner, by });
 }
-function warAI(u){
-  let tgt = null, bd = 13 * 13;
-  for (const v of units){ if (v === u || v.owner === u.owner || isAlly(v.owner, u.owner)) continue; const d = (v.x - u.x) ** 2 + (v.y - u.y) ** 2; if (d < bd){ bd = d; tgt = v; } }
+function shootDown(v, by){
+  removeUnit(v);
+  if (by && nations[by]) nations[by].st.shot++;
+  emit({ k: 'shot', x: v.x, y: v.y, kind: v.kind, owner: v.owner, by });
+}
+const hostile = (a, b) => a !== b && !isAlly(a, b) && a > 0 && b > 0;
+const d2u = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+// a sub is seen by enemies only near their ships or for a while after it fires
+function subSeen(s, by){
+  if (tick < (s.rev || 0)) return true;
+  for (const v of units) if (v.owner === by && SHIPS[v.kind] && d2u(v, s) <= (v.kind === 'war' ? 25 : 9)) return true;
+  return false;
+}
+function hitUnit(t, dmg, by){ if (t.hp !== undefined){ t.hp -= dmg; t.lastHit = by; } else sinkUnit(t, by); }
+function shipAI(u){
+  const S = SHIPS[u.kind];
+  let tgt = null, bd = S.sight * S.sight;
+  for (const v of units){
+    if (!NAVAL.has(v.kind) || !hostile(u.owner, v.owner)) continue;
+    if (u.kind === 'bship' && v.kind === 'sub') continue;
+    const d = d2u(u, v); if (d >= bd) continue;
+    if (v.kind === 'sub' && !subSeen(v, u.owner)) continue;
+    bd = d; tgt = v;
+  }
   if (tgt){
-    if (bd <= 6.5){
-      if (tgt.kind === 'war'){ tgt.hp -= 40 + arnd() * 20; tgt.lastHit = u.owner; }
-      else sinkUnit(tgt, u.owner);
+    if (bd <= S.rng * S.rng){
+      if (tick >= (u.fire || 0)){
+        hitUnit(tgt, S.dmg + arnd() * S.dv, u.owner);
+        if (u.kind === 'sub'){ u.rev = tick + 30; u.fire = tick + 4; }
+        else if (u.kind === 'bship') u.fire = tick + 2;
+        if (u.kind !== 'war' || tick % 4 === 0) emit({ k: 'fx', t: u.kind === 'sub' ? 'torp' : 'gun', x0: u.x, y0: u.y, x1: tgt.x, y1: tgt.y });
+      }
       return;
     }
     if (u.chase !== tgt.id || tick >= (u.repath || 0)){
@@ -949,22 +1051,194 @@ function warAI(u){
       if (path){ u.path = path; u.p = 0; }
       u.chase = tgt.id; u.repath = tick + 8;
     }
-    moveUnit(u, SPEED.war * 1.2);
+    moveUnit(u, SPEED[u.kind] * 1.2);
     return;
   }
   u.chase = 0;
+  if (u.kind === 'bship' && tick >= (u.fire || 0)) bombard(u);
+  const far = (cx_(u.home) - u.x) ** 2 + (cy_(u.home) - u.y) ** 2 > 14 * 14;
   if (u.p >= u.path.length - 1 || tick >= (u.patrolT || 0)){
-    const hx = cx_(u.home), hy = cy_(u.home);
-    for (let t = 0; t < 20; t++){
-      const x = hx + Math.round((arnd() - .5) * 22), y = hy + Math.round((arnd() - .5) * 22);
-      if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) continue;
-      const c = y * W + x; if (terrain[c] !== T_WATER) continue;
-      const path = waterBFS([unitCell(u)], k => k === c, 4000);
-      if (path && path.length > 1){ u.path = path; u.p = 0; break; }
+    if (far){
+      const path = waterBFS([unitCell(u)], k => k === u.home, N);
+      if (path && path.length > 1){ u.path = path; u.p = 0; } else u.home = unitCell(u);
+    } else {
+      const hx = cx_(u.home), hy = cy_(u.home);
+      for (let t = 0; t < 20; t++){
+        const x = hx + Math.round((arnd() - .5) * 22), y = hy + Math.round((arnd() - .5) * 22);
+        if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) continue;
+        const c = y * W + x; if (terrain[c] !== T_WATER) continue;
+        const path = waterBFS([unitCell(u)], k => k === c, 4000);
+        if (path && path.length > 1){ u.path = path; u.p = 0; break; }
+      }
     }
-    u.patrolT = tick + 80 + Math.floor(arnd() * 80);
+    u.patrolT = tick + (far ? 400 : 80 + Math.floor(arnd() * 80));
   }
-  moveUnit(u, SPEED.war * .6);
+  moveUnit(u, SPEED[u.kind] * (far ? 1 : .6));
+}
+// battleship shore bombardment: shells enemy land within 6 cells
+function bombard(u){
+  if (tick < peaceEnd) return;
+  const R = 6, x0 = Math.round(u.x), y0 = Math.round(u.y);
+  for (let t = 0; t < 14; t++){
+    const x = x0 + Math.round((arnd() - .5) * 2 * R), y = y0 + Math.round((arnd() - .5) * 2 * R);
+    if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1 || (x - u.x) ** 2 + (y - u.y) ** 2 > R * R) continue;
+    const c = y * W + x, o = owner[c];
+    if (terrain[c] === T_WATER || !hostile(u.owner, o)) continue;
+    const v = nations[o], d = v.troops / Math.max(1, v.cells);
+    v.troops = Math.max(0, v.troops - (12 + d * 4)); v.lastBy = u.owner;
+    let note = 0;
+    if (arnd() < .12){ const b = buildings.find(b => b.owner === o && (b.kind === 'fort' || b.kind === 'sam' || b.kind === 'port') && (cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2 <= 4); if (b){ removeBuilding(b); note = 1; tell(o, `${B_NAME[b.kind]}ถูกเรือประจัญบานยิงถล่ม!`, 'bad'); } }
+    emit({ k: 'fx', t: 'shell', x0: u.x, y0: u.y, x1: x, y1: y, big: note });
+    u.fire = tick + 14;
+    return;
+  }
+  u.fire = tick + 6;
+}
+function buildShip(n, kind, near, quiet){
+  const ports = buildings.filter(b => b.kind === 'port' && b.owner === n.id);
+  if (!ports.length){ if (!quiet) tell(n.id, 'ต้องมีท่าเรือก่อนจึงจะต่อเรือได้', 'bad'); return false; }
+  const c0 = cost(n, kind);
+  if (n.gold < c0){ if (!quiet) tell(n.id, 'ทองไม่พอ', 'bad'); return false; }
+  const nx = cx_(near), ny = cy_(near);
+  ports.sort((a, b) => ((cx_(a.cell) - nx) ** 2 + (cy_(a.cell) - ny) ** 2) - ((cx_(b.cell) - nx) ** 2 + (cy_(b.cell) - ny) ** 2));
+  const w = waterNb(ports[0].cell)[0]; if (w === undefined) return false;
+  n.gold -= c0;
+  addUnit({ kind, owner: n.id, path: [w], hp: SHIPS[kind].hp * (n.doc === 'navy' ? 1.3 : 1), home: w });
+  n.cnt[kind]++; n.st.built++;
+  if (n.id === myId) sfx('build');
+  return true;
+}
+const buildWarship = (n, near, quiet) => buildShip(n, 'war', near, quiet);
+
+/* aircraft fly in straight lines; x/y are cell coordinates */
+function fly(u, tx, ty, spd){
+  const dx = tx - u.x, dy = ty - u.y, d = Math.hypot(dx, dy);
+  if (d <= spd){ u.x = tx; u.y = ty; return true; }
+  u.x += dx / d * spd; u.y += dy / d * spd; return false;
+}
+const airbases = nid => buildings.filter(b => b.kind === 'air' && b.owner === nid);
+function nearestBase(nid, x, y, maxD){
+  let best = null, bd = (maxD || 1e9) ** 2;
+  for (const b of buildings) if (b.kind === 'air' && b.owner === nid){ const d = (cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2; if (d < bd){ bd = d; best = b; } }
+  return best;
+}
+function addPlane(u, base){ u.id = nextId++; u.x = cx_(base.cell); u.y = cy_(base.cell); u.base = base.id; u.a = arnd() * 6.28; u.hp = PLANES[u.kind].hp; units.push(u); return u; }
+function planeHome(u){
+  let b = buildings.find(b => b.id === u.base);
+  if (!b || b.owner !== u.owner){ b = nearestBase(u.owner, u.x, u.y); if (b) u.base = b.id; }
+  return b;
+}
+function planeAI(u){
+  if (u.kind === 'cargo'){
+    if (fly(u, u.tx, u.ty, SPEED.cargo)){ removeUnit(u); emit({ k: 'fx', t: 'para', x0: u.tx, y0: u.ty, owner: u.owner }); landTroops(u.owner, Math.round(u.ty) * W + Math.round(u.tx), u.troops, 'para'); }
+    return;
+  }
+  const home = planeHome(u);
+  if (!home){ u.hp = 0; u.lastHit = 0; return; }
+  const hx = cx_(home.cell), hy = cy_(home.cell);
+  if (u.kind === 'fighter'){
+    let tgt = null, bd = 16 * 16;
+    for (const v of units){
+      if (!hostile(u.owner, v.owner) || (v.kind === 'sub' && !subSeen(v, u.owner))) continue;
+      const air = AIR.has(v.kind);
+      if (!air && v.kind !== 'boat' && v.kind !== 'trade') continue;
+      if ((v.x - hx) ** 2 + (v.y - hy) ** 2 > (air ? 24 * 24 : 12 * 12)) continue;
+      const d = d2u(u, v) * (air ? .5 : 1);
+      if (d < bd){ bd = d; tgt = v; }
+    }
+    if (tgt){
+      fly(u, tgt.x, tgt.y, SPEED.fighter);
+      if (d2u(u, tgt) <= 2.3 && tick >= (u.fire || 0)){ hitUnit(tgt, AIR.has(tgt.kind) ? 70 + arnd() * 40 : 999, u.owner); u.fire = tick + 2; if (tick % 2 === 0) emit({ k: 'fx', t: 'gun', x0: u.x, y0: u.y, x1: tgt.x, y1: tgt.y, air: 1 }); }
+      return;
+    }
+    u.a += .09; fly(u, hx + Math.cos(u.a) * 5, hy + Math.sin(u.a) * 5, SPEED.fighter * .7);
+    return;
+  }
+  // bomber: idle (loiter over base) -> out (to target) -> back
+  if (u.st === 'out'){
+    if (fly(u, u.tx, u.ty, SPEED.bomber)){ dropBombs(u); u.st = 'back'; }
+  } else if (u.st === 'back'){
+    if (fly(u, hx, hy, SPEED.bomber)){ u.st = 'idle'; u.rd = tick + 60; }
+  } else { u.a += .05; fly(u, hx + Math.cos(u.a) * 2, hy + Math.sin(u.a) * 2, SPEED.bomber * .5); }
+}
+const bomberReady = u => u.kind === 'bomber' && (u.st || 'idle') === 'idle' && tick >= (u.rd || 0);
+function dropBombs(u){
+  const x = Math.round(u.tx), y = Math.round(u.ty), R = 3, hit = new Map();
+  let lost = null;
+  for (const b of [...buildings]){
+    if (!hostile(u.owner, b.owner)) continue;
+    const d = (cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2;
+    if (d <= 2.5 * 2.5 && (!lost || d < lost[1])) lost = [b, d];
+  }
+  if (lost){ removeBuilding(lost[0]); tell(lost[0].owner, `${B_NAME[lost[0].kind]}ของคุณถูกทิ้งระเบิด!`, 'bad'); }
+  for (let yy = y - R; yy <= y + R; yy++) for (let xx = x - R; xx <= x + R; xx++){
+    if (xx < 0 || yy < 0 || xx >= W || yy >= H || (xx - x) ** 2 + (yy - y) ** 2 > R * R) continue;
+    const o = owner[yy * W + xx]; if (hostile(u.owner, o)) hit.set(o, (hit.get(o) || 0) + 1);
+  }
+  for (const [o, cnt] of hit){ const v = nations[o], d = v.troops / Math.max(1, v.cells); v.troops = Math.max(0, v.troops - Math.min(v.troops * .06, 500) - cnt * d * 1.6); v.lastBy = u.owner; }
+  for (const v of [...units]) if (NAVAL.has(v.kind) && hostile(u.owner, v.owner) && (v.x - x) ** 2 + (v.y - y) ** 2 <= R * R) hitUnit(v, 450, u.owner);
+  nations[u.owner].st.bombs++;
+  emit({ k: 'fx', t: 'bomb', x0: x, y0: y, owner: u.owner, to: owner[y * W + x], b: lost ? lost[0].kind : '' });
+}
+// SAM sites also shoot at hostile aircraft
+function antiAir(){
+  for (const b of buildings){
+    if (b.kind !== 'sam' || tick < (b.acd || 0)) continue;
+    const bx = cx_(b.cell), by = cy_(b.cell);
+    let tgt = null, bd = AA_R * AA_R;
+    for (const u of units){ if (!AIR.has(u.kind) || !hostile(b.owner, u.owner)) continue; const d = (u.x - bx) ** 2 + (u.y - by) ** 2; if (d < bd){ bd = d; tgt = u; } }
+    if (!tgt) continue;
+    tgt.hp -= 210 + arnd() * 80; tgt.lastHit = b.owner; b.acd = tick + 15;
+    emit({ k: 'fx', t: 'aa', x0: bx, y0: by, x1: tgt.x, y1: tgt.y });
+  }
+}
+function buildPlane(n, kind, near, quiet){
+  const nb = airbases(n.id);
+  if (!nb.length){ if (!quiet) tell(n.id, 'ต้องมีสนามบินก่อน', 'bad'); return null; }
+  const cap = kind === 'fighter' ? 3 : 2;
+  if (n.cnt[kind] >= nb.length * cap){ if (!quiet) tell(n.id, `สนามบินแต่ละแห่งรองรับ${U_NAME[kind]}ได้ ${cap} ลำ`, 'bad'); return null; }
+  const c0 = cost(n, kind);
+  if (n.gold < c0){ if (!quiet) tell(n.id, 'ทองไม่พอ', 'bad'); return null; }
+  const base = nearestBase(n.id, cx_(near), cy_(near));
+  n.gold -= c0; n.cnt[kind]++; n.st.built++;
+  const u = addPlane({ kind, owner: n.id, owner0: n.id, st: 'idle', rd: tick + 20 }, base);
+  if (n.id === myId) sfx('jet');
+  return u;
+}
+function strike(n, c, quiet){
+  const x = cx_(c), y = cy_(c), o = owner[c];
+  if (tick < peaceEnd){ if (!quiet) tell(n.id, 'ยังอยู่ในช่วงสงบศึก', 'bad'); return false; }
+  if (o === n.id || isAlly(o, n.id)){ if (!quiet) tell(n.id, 'เลือกเป้าหมายของศัตรู', 'bad'); return false; }
+  const AR = airR(n.id);
+  let ready = units.filter(u => u.owner === n.id && bomberReady(u) && (u.x - x) ** 2 + (u.y - y) ** 2 <= AR * AR);
+  if (!ready.length){
+    if (!nearestBase(n.id, x, y, AR)){ if (!quiet) tell(n.id, n.cnt.air ? 'เป้าหมายอยู่นอกรัศมีสนามบิน' : 'ต้องมีสนามบินก่อน', 'bad'); return false; }
+    const u = buildPlane(n, 'bomber', c, quiet); if (!u) return false;
+    u.rd = 0; ready = [u];
+  }
+  ready.sort((a, b) => ((a.x - x) ** 2 + (a.y - y) ** 2) - ((b.x - x) ** 2 + (b.y - y) ** 2));
+  const go = ready.slice(0, 3);
+  go.forEach((u, i) => { u.st = 'out'; u.tx = clamp(x + (i ? Math.round((arnd() - .5) * 3) : 0), 0, W - 1); u.ty = clamp(y + (i ? Math.round((arnd() - .5) * 3) : 0), 0, H - 1); });
+  if (n.id === myId){ sfx('jet'); tell(n.id, `✈️ ส่งเครื่องบินทิ้งระเบิด ${go.length} ลำ`, 'good'); }
+  if (o && nations[o] && !nations[o].bot) tell(o, `✈️ เครื่องบินทิ้งระเบิดของ ${n.name} กำลังมา!`, 'bad');
+  return true;
+}
+function paradrop(n, c, amount, quiet){
+  const x = cx_(c), y = cy_(c), o = owner[c];
+  if (terrain[c] === T_WATER){ if (!quiet) tell(n.id, 'ต้องโดดร่มลงบนแผ่นดิน', 'bad'); return false; }
+  if (o === n.id || isAlly(o, n.id)) return false;
+  if (o !== 0 && tick < peaceEnd){ if (!quiet) tell(n.id, 'ยังอยู่ในช่วงสงบศึก ยึดได้แค่ดินแดนว่าง', 'bad'); return false; }
+  const base = nearestBase(n.id, x, y, airR(n.id));
+  if (!base){ if (!quiet) tell(n.id, n.cnt.air ? 'เป้าหมายอยู่นอกรัศมีสนามบิน' : 'ต้องมีสนามบินก่อน', 'bad'); return false; }
+  if (units.filter(u => u.kind === 'cargo' && u.owner === n.id).length >= 2){ if (!quiet) tell(n.id, 'ส่งพลร่มได้พร้อมกันสูงสุด 2 ลำ', 'bad'); return false; }
+  const c0 = cost(n, 'para');
+  if (n.gold < c0){ if (!quiet) tell(n.id, 'ทองไม่พอ', 'bad'); return false; }
+  amount = Math.floor(Math.min(amount, n.troops, 6000));
+  if (amount < 10){ if (!quiet) tell(n.id, 'ทหารไม่พอ', 'bad'); return false; }
+  n.gold -= c0; n.troops -= amount;
+  addPlane({ kind: 'cargo', owner: n.id, troops: amount, tx: x, ty: y }, base);
+  if (n.id === myId) sfx('jet');
+  return true;
 }
 function tradeSpawner(){
   for (const b of buildings){
@@ -981,19 +1255,106 @@ function tradeSpawner(){
     addUnit({ kind: 'trade', owner: b.owner, path, dest: q.cell, val: Math.round(60 + path.length * 3) });
   }
 }
-function buildWarship(n, near, quiet){
-  const ports = buildings.filter(b => b.kind === 'port' && b.owner === n.id);
-  if (!ports.length){ if (!quiet) tell(n.id, 'ต้องมีท่าเรือก่อนจึงจะต่อเรือรบได้', 'bad'); return false; }
-  const c0 = cost(n, 'war');
-  if (n.gold < c0){ if (!quiet) tell(n.id, 'ทองไม่พอ', 'bad'); return false; }
-  const nx = cx_(near), ny = cy_(near);
-  ports.sort((a, b) => ((cx_(a.cell) - nx) ** 2 + (cy_(a.cell) - ny) ** 2) - ((cx_(b.cell) - nx) ** 2 + (cy_(b.cell) - ny) ** 2));
-  const w = waterNb(ports[0].cell)[0]; if (w === undefined) return false;
-  n.gold -= c0;
-  addUnit({ kind: 'war', owner: n.id, path: [w], hp: 1000, home: w });
-  n.cnt.war++; n.st.built++;
-  if (n.id === myId) sfx('build');
-  return true;
+
+/* ---------- supply crates, world events, medals ---------- */
+function spawnCrate(sea){
+  for (let t = 0; t < 200; t++){
+    const c = Math.floor(arnd() * N), x = cx_(c), y = cy_(c);
+    if (x < 3 || y < 3 || x >= W - 3 || y >= H - 3) continue;
+    if (sea !== (terrain[c] === T_WATER)) continue;
+    if (!sea && owner[c] !== 0) continue;
+    if (sea && !coastList.some((k, i) => i % 7 === 0 && (cx_(k) - x) ** 2 + (cy_(k) - y) ** 2 < 400)) continue;
+    if (crates.some(q => (cx_(q.cell) - x) ** 2 + (cy_(q.cell) - y) ** 2 < 100)) continue;
+    const ks = Object.keys(CRATES);
+    crates.push({ id: nextId++, cell: c, kind: ks[Math.floor(arnd() * ks.length)], o: owner[c], t: tick });
+    crDirty = true; return true;
+  }
+  return false;
+}
+function stepCrates(){
+  if (tick < spawnEnd) return;
+  if (tick >= crNext){ crNext = tick + 220 + Math.floor(arnd() * 200); if (crates.length < 4 && !spawnCrate(arnd() < .3)) spawnCrate(true); }
+  for (const c of [...crates]){
+    let by = 0;
+    if (terrain[c.cell] === T_WATER){ const x = cx_(c.cell), y = cy_(c.cell); const u = units.find(u => (u.x - x) ** 2 + (u.y - y) ** 2 <= 2.3 && u.kind !== 'cargo'); if (u) by = u.owner; }
+    else if (owner[c.cell] !== c.o && owner[c.cell] !== 0) by = owner[c.cell];
+    if (!by && tick - c.t > 1500){ crates.splice(crates.indexOf(c), 1); crDirty = true; continue; }
+    if (!by || !nations[by].alive) continue;
+    crates.splice(crates.indexOf(c), 1); crDirty = true;
+    const n = nations[by]; let v = 0, what = '';
+    if (c.kind === 'gold'){ v = Math.round(Math.min(9000, 1200 + tick * 1.1)); n.gold += v; what = fmt(v) + ' 🪙'; }
+    else if (c.kind === 'troops'){ v = Math.round(clamp(maxPop(n) * .12, 500, 4000)); n.troops += v; what = 'ทหาร +' + fmt(v); }
+    else {
+      const port = buildings.find(b => b.kind === 'port' && b.owner === by), base = buildings.find(b => b.kind === 'air' && b.owner === by);
+      if (base && arnd() < .5){ addPlane({ kind: 'bomber', owner: by, st: 'idle', rd: 0 }, base); what = 'เครื่องบินทิ้งระเบิดฟรี'; }
+      else if (port && waterNb(port.cell).length){ const w = waterNb(port.cell)[0]; addUnit({ kind: 'bship', owner: by, path: [w], hp: SHIPS.bship.hp, home: w }); what = 'เรือประจัญบานฟรี'; }
+      else { v = 2500; n.gold += v; what = fmt(v) + ' 🪙'; }
+    }
+    n.st.crates++;
+    emit({ k: 'crate', id: c.id, by, kind: c.kind, what, x: cx_(c.cell), y: cy_(c.cell) });
+  }
+}
+const stormAt = (e, t) => [e.x + e.vx * (t - e.t0), e.y + e.vy * (t - e.t0)];
+function stepWorld(){
+  if (phase !== 'play' || tick < peaceEnd) return;
+  if (!evNext) evNext = Math.max(tick, peaceEnd) + 900;
+  if (wev && tick >= wev.t1){ emit({ k: 'wev', e: null, prev: wev.t }); wev = null; evNext = tick + 700 + Math.floor(arnd() * 700); }
+  if (!wev && tick >= evNext){
+    const r = evForce !== undefined ? evForce : arnd(); evForce = undefined;
+    if (r < .38){
+      for (let t = 0; t < 300; t++){
+        const c = Math.floor(arnd() * N), x = cx_(c), y = cy_(c);
+        if (terrain[c] !== T_WATER || x < 10 || y < 10 || x >= W - 10 || y >= H - 10) continue;
+        let water = 0; for (let k = 0; k < 16; k++){ const a = k / 16 * 6.28, xx = Math.round(x + Math.cos(a) * 8), yy = Math.round(y + Math.sin(a) * 8); if (terrain[yy * W + xx] === T_WATER) water++; }
+        if (water < 12) continue;
+        const a = arnd() * 6.28, sp = .06 + arnd() * .06;
+        wev = { t: 'storm', t0: tick, t1: tick + 450, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 8 + Math.round(arnd() * 5) };
+        break;
+      }
+    } else if (r < .62) wev = { t: 'gold', t0: tick, t1: tick + 300 };
+    else if (r < .8){
+      const v = nations.filter(n => n.id && n.alive).sort((a, b) => b.cells - a.cells)[0];
+      if (v){ v.troops *= .85; v.workers *= .85; emit({ k: 'wev', e: { t: 'plague', id: v.id }, once: 1 }); }
+      evNext = tick + 700 + Math.floor(arnd() * 700);
+    } else { for (let k = 0; k < 4; k++) spawnCrate(arnd() < .3); emit({ k: 'wev', e: { t: 'rain' }, once: 1 }); evNext = tick + 700 + Math.floor(arnd() * 700); }
+    if (wev) emit({ k: 'wev', e: wev });
+  }
+  if (wev && wev.t === 'storm' && tick % 5 === 0){
+    // keep the storm over open sea: turn away from coasts and map edges
+    const seaAt = (x, y) => x > 6 && y > 6 && x < W - 6 && y < H - 6 && terrain[Math.round(y) * W + Math.round(x)] === T_WATER;
+    const [nx, ny] = stormAt(wev, tick + 15);
+    if (!seaAt(nx, ny)){
+      const [cx, cy] = stormAt(wev, tick), sp = Math.hypot(wev.vx, wev.vy), a0 = Math.atan2(wev.vy, wev.vx);
+      for (let k = 1; k <= 12; k++){
+        const a = a0 + Math.PI * (k % 2 ? 1 : -1) * Math.ceil(k / 2) / 6;
+        if (seaAt(cx + Math.cos(a) * sp * 15, cy + Math.sin(a) * sp * 15)){ Object.assign(wev, { x: cx, y: cy, t0: tick, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp }); break; }
+        if (k === 12) Object.assign(wev, { x: cx, y: cy, t0: tick, vx: 0, vy: 0 });
+      }
+      emit({ k: 'wev', e: wev, upd: 1 });
+    }
+  }
+  if (wev && wev.t === 'storm'){
+    const [sx, sy] = stormAt(wev, tick), R2 = wev.r * wev.r;
+    for (const u of units){
+      if ((u.x - sx) ** 2 + (u.y - sy) ** 2 > R2) continue;
+      if (u.hp !== undefined){ u.hp -= AIR.has(u.kind) ? 6 : 4; u.lastHit = 0; }
+      else if (arnd() < .012) sinkUnit(u, 0);
+    }
+  }
+}
+function award(n, m){
+  if (n.med.includes(m)) return;
+  n.med.push(m);
+  emit({ k: 'medal', id: n.id, m });
+}
+function checkMedals(){
+  for (const n of nations){
+    if (!n.id || !n.alive) continue;
+    const f = n.cells / landCount, st = n.st;
+    if (f >= .1) award(n, 'l10'); if (f >= .25) award(n, 'l25'); if (f >= .5) award(n, 'l50');
+    if (st.sunk >= 5) award(n, 'sea'); if (st.shot >= 5) award(n, 'sky'); if (st.bombs >= 5) award(n, 'bomb');
+    if (st.nukes >= 3) award(n, 'nuke'); if (st.trade >= 10000) award(n, 'rich'); if (st.kills >= 3) award(n, 'conq'); if (st.crates >= 3) award(n, 'loot');
+  }
 }
 
 /* ---------- missiles & fallout ---------- */
@@ -1071,7 +1432,18 @@ function botThink(n){
     const enemySilo = buildings.some(b => b.kind === 'silo' && b.owner !== n.id && !isAlly(b.owner, n.id));
     if (enemySilo && can('sam') && n.cnt.sam < 1 + Math.floor(n.cnt.city / 2) && arnd() < .4){ const c = pickOwnCell(n, 3); if (c >= 0 && placeBuilding(n, 'sam', c, true)) return; }
     if (tick > peaceEnd + 900 && n.cells > 250 && can('silo') && n.cnt.silo < (n.cells > 1200 ? 2 : 1) && arnd() < .35){ const c = pickOwnCell(n, 4); if (c >= 0 && placeBuilding(n, 'silo', c, true)) return; }
-    if (n.cnt.port && can('war') && n.cnt.war < n.cnt.port * 2 && arnd() < .2){ if (buildWarship(n, n.lx >= 0 ? n.ly * W + n.lx : 0, true)) return; }
+    const home = n.lx >= 0 ? n.ly * W + n.lx : 0;
+    if (n.cnt.port && can('war') && n.cnt.war < n.cnt.port * 2 && arnd() < .2){ if (buildShip(n, 'war', home, true)) return; }
+    if (n.cnt.port && n.cells > 350 && can('bship') && n.cnt.bship < n.cnt.port && arnd() < .1){ if (buildShip(n, 'bship', home, true)) return; }
+    if (n.cnt.port && can('sub') && n.cnt.sub < n.cnt.port && arnd() < .1){ if (buildShip(n, 'sub', home, true)) return; }
+    if (n.cells > 220 && can('air') && n.cnt.air < (n.cells > 900 ? 2 : 1) && arnd() < .3){ const c = pickOwnCell(n, 3); if (c >= 0 && placeBuilding(n, 'air', c, true)) return; }
+    if (n.cnt.air){
+      const enemyAir = units.some(u => (u.kind === 'bomber' || u.kind === 'cargo') && hostile(u.owner, n.id));
+      if (can('fighter') && n.cnt.fighter < n.cnt.air * (enemyAir ? 3 : 1) && arnd() < .3 && buildPlane(n, 'fighter', home, true)) return;
+      if (can('bomber') && n.cnt.bomber < n.cnt.air * 2 && arnd() < .2 && buildPlane(n, 'bomber', home, true)) return;
+      if (units.some(u => u.owner === n.id && bomberReady(u)) && arnd() < .35){ const t = pickStrike(n); if (t >= 0 && strike(n, t, true)) return; }
+    }
+    if (arnd() < .04) aimFleet(n);
     if (n.cnt.silo){
       const tgt = pickNukeTarget(n);
       if (tgt){
@@ -1108,6 +1480,18 @@ function botThink(n){
   if (landTargets === 0 && fill > .85 && arnd() < .04){
     for (const o of nations) if (o.id && isAlly(o.id, n.id) && adj[n.id * NN + o.id]){ breakAlliance(n.id, o.id); return; }
   }
+  if (n.cnt.air && fill > .5 && arnd() < (best < 0 ? .3 : .04)){
+    const b = airbases(n.id)[0];
+    for (let t = 0; t < 40; t++){
+      const x = cx_(b.cell) + Math.round((arnd() - .5) * AIR_R * 1.4), y = cy_(b.cell) + Math.round((arnd() - .5) * AIR_R * 1.4);
+      if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) continue;
+      const c = y * W + x, o = owner[c];
+      if (terrain[c] === T_WATER || o === n.id || isAlly(o, n.id) || (o && nations[o].troops / Math.max(1, nations[o].cells) > myD)) continue;
+      if (adj[n.id * NN + o] && best >= 0 && arnd() < .7) continue;
+      if (paradrop(n, c, n.troops * .25, true)) return;
+      break;
+    }
+  }
   if (best < 0){
     if (fill > .5 && !units.some(u => u.kind === 'boat' && u.owner === n.id)){
       for (let t = 0; t < 40; t++){
@@ -1129,6 +1513,30 @@ function pickNukeTarget(n){
     if (s > bs){ bs = s; best = o; }
   }
   return best && best.cells > n.cells * .4 ? best : null;
+}
+function pickStrike(n){
+  const pri = { sam: 6, silo: 5, air: 4, fort: 3, port: 2, city: 2 };
+  let best = -1, bs = 0;
+  for (const b of buildings){
+    if (!hostile(n.id, b.owner) || !nearestBase(n.id, cx_(b.cell), cy_(b.cell), airR(n.id))) continue;
+    const s = (pri[b.kind] || 1) * (n.focus === b.owner && tick < n.focusT ? 2 : 1) * (attacks.some(a => a.from === b.owner && a.to === n.id) ? 1.6 : 1) + arnd();
+    if (s > bs){ bs = s; best = b.cell; }
+  }
+  return best;
+}
+// send battleships (and some destroyers) to shell the coast of the current enemy
+function aimFleet(n){
+  const ships = units.filter(u => u.owner === n.id && (u.kind === 'bship' || (u.kind === 'war' && arnd() < .5)));
+  if (!ships.length) return;
+  let foe = null, fs = -1;
+  for (const o of nations){ if (!o.id || !o.alive || !hostile(n.id, o.id)) continue; const s = (attacks.some(a => (a.from === n.id && a.to === o.id) || (a.from === o.id && a.to === n.id)) ? 3 : 1) * (n.focus === o.id ? 3 : 1) + arnd(); if (s > fs){ fs = s; foe = o; } }
+  if (!foe) return;
+  const sx = ships[0].x, sy = ships[0].y;
+  let best = -1, bd = 1e9;
+  for (const c of coastList){ if (owner[c] !== foe.id) continue; const d = (cx_(c) - sx) ** 2 + (cy_(c) - sy) ** 2; if (d < bd){ bd = d; best = c; } }
+  if (best < 0) return;
+  const w = waterNb(best)[0]; if (w === undefined) return;
+  for (const u of ships){ u.home = w; u.patrolT = 0; }
 }
 function nukeAim(t){ const cs = buildings.filter(b => b.owner === t.id && (b.kind === 'city' || b.kind === 'silo')); return cs.length ? cs[Math.floor(arnd() * cs.length)].cell : t.ly * W + t.lx; }
 function pickOwnCell(n, minDist, maxDist){
@@ -1228,15 +1636,19 @@ function handleCmd(nid, c){
     case 'tr': if (typeof c.r === 'number') n.tr = clamp(c.r, .1, 1); return;
     case 'build':
       if (!live || cell < 0) return;
-      if (c.kind === 'war') buildWarship(n, cell); else if (BKINDS.includes(c.kind)) placeBuilding(n, c.kind, cell);
+      if (SHIPS[c.kind]) buildShip(n, c.kind, cell);
+      else if (c.kind === 'fighter' || c.kind === 'bomber') buildPlane(n, c.kind, cell);
+      else if (BKINDS.includes(c.kind)) placeBuilding(n, c.kind, cell);
       return;
+    case 'strike': if (live && cell >= 0) strike(n, cell); return;
+    case 'para': if (live && cell >= 0) paradrop(n, cell, n.troops * r); return;
     case 'nuke': if (live && cell >= 0 && terrain[cell] !== T_WATER) fireNuke(n, c.kind, cell); return;
     case 'fleet': {
       if (!live || cell < 0 || terrain[cell] !== T_WATER) return;
-      const ws = units.filter(u => u.kind === 'war' && u.owner === nid);
+      const ws = units.filter(u => SHIPS[u.kind] && u.owner === nid && (!SHIPS[c.kind] || u.kind === c.kind));
       if (!ws.length){ tell(nid, 'คุณยังไม่มีเรือรบ', 'bad'); return; }
       for (const u of ws){ u.home = cell; u.patrolT = 0; }
-      tell(nid, `ส่งเรือรบ ${ws.length} ลำไปลาดตระเวนแล้ว`, 'good');
+      tell(nid, `ส่ง${SHIPS[c.kind] ? U_NAME[c.kind] : 'เรือรบ'} ${ws.length} ลำไปที่นั่นแล้ว`, 'good');
       return;
     }
     case 'ally': {
@@ -1289,19 +1701,25 @@ function handleCmd(nid, c){
 }
 
 /* ---------- network snapshot ---------- */
-const UKC = { boat: 1, trade: 2, war: 3 };
+// per-unit flag: subs = spotted by any enemy, bombers = ready to fly
+function unitFlag(u){
+  if (u.kind === 'sub'){ if (tick < (u.rev || 0)) return 1; for (const v of units) if (SHIPS[v.kind] && hostile(v.owner, u.owner) && d2u(v, u) <= (v.kind === 'war' ? 25 : 9)) return 1; return 0; }
+  if (u.kind === 'bomber') return bomberReady(u) ? 1 : 0;
+  return 0;
+}
 function sendTick(){
-  if (NET.role !== 'host'){ changes.length = 0; bldDirty = allyDirty = embDirty = false; return; }
+  if (NET.role !== 'host'){ changes.length = 0; bldDirty = allyDirty = embDirty = crDirty = false; return; }
   const m = { t: 'k', tk: tick, ph: phase, se: spawnEnd, pe: peaceEnd, ch: changes,
     n: nations.slice(1).map(n => [Math.round(n.troops), Math.round(n.workers), Math.round(n.gold), n.cells, n.alive ? 1 : 0, n.bot ? 1 : 0, n.spawned ? 1 : 0, n.deadAt, Math.round(n.peak * 1000), Math.round(n.tr * 100)]),
     a: attacks.map(a => [a.id, a.from, a.to, Math.round(a.troops)]),
-    u: units.map(u => [u.id, UKC[u.kind], u.owner, Math.round(u.x * 10), Math.round(u.y * 10), Math.round(u.kind === 'boat' ? u.troops : u.kind === 'war' ? u.hp : u.val)]),
+    u: units.map(u => [u.id, UKINDS.indexOf(u.kind) + 1, u.owner, Math.round(u.x * 10), Math.round(u.y * 10), Math.round(u.kind === 'boat' || u.kind === 'cargo' ? u.troops : u.hp !== undefined ? u.hp : u.val), unitFlag(u)]),
     rq: reqs.map(r => [r.from, r.to]) };
   if (bldDirty) m.bl = buildings.map(b => [b.id, BKINDS.indexOf(b.kind), b.cell, b.owner]);
   if (allyDirty) m.al = [...allies];
   if (embDirty) m.em = [...embargo];
+  if (crDirty) m.cr = crates.map(c => [c.id, c.cell, c.kind]);
   NET.bcast(m);
-  changes = []; bldDirty = allyDirty = embDirty = false;
+  changes = []; bldDirty = allyDirty = embDirty = crDirty = false;
 }
 function applyTick(m){
   tick = m.tk; phase = m.ph; spawnEnd = m.se; peaceEnd = m.pe; lastTickAt = performance.now();
@@ -1312,10 +1730,11 @@ function applyTick(m){
   attacks = m.a.map(a => ({ id: a[0], from: a[1], to: a[2], troops: a[3] }));
   const old = new Map(units.map(u => [u.id, u]));
   units = m.u.map(u => { const o = old.get(u[0]); const x = u[3] / 10, y = u[4] / 10, kind = UKINDS[u[1] - 1];
-    return { id: u[0], kind, owner: u[2], x, y, troops: u[5], hp: u[5], val: u[5], px: o ? o.x : x, py: o ? o.y : y, hd: o ? o.hd : 0 }; });
+    return { id: u[0], kind, owner: u[2], x, y, troops: u[5], hp: u[5], val: u[5], fl: u[6], px: o ? o.x : x, py: o ? o.y : y, hd: o ? o.hd : 0 }; });
   if (m.bl) buildings = m.bl.map(b => ({ id: b[0], kind: BKINDS[b[1]], cell: b[2], owner: b[3] }));
   if (m.al) allies = new Set(m.al);
   if (m.em) embargo = new Set(m.em);
+  if (m.cr) crates = m.cr.map(c => ({ id: c[0], cell: c[1], kind: c[2] }));
   reqs = m.rq.map(r => ({ from: r[0], to: r[1] }));
   countAssets();
   if (tick % 2 === 0) clientScan();
@@ -1480,7 +1899,7 @@ function drawBuilding(kind, ownerId, x, y, s, ghost){
   ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = r * .6; ctx.shadowOffsetY = r * .15;
   ctx.fillStyle = ghost === 'bad' ? '#ff5d6c' : col; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.2, r * .14);
   if (kind === 'fort'){ ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r*.92, -r*.55); ctx.lineTo(r*.8, r*.35); ctx.lineTo(0, r); ctx.lineTo(-r*.8, r*.35); ctx.lineTo(-r*.92, -r*.55); ctx.closePath(); }
-  else if (kind === 'silo' || kind === 'sam'){ ctx.beginPath(); ctx.rect(-r*.9, -r*.9, r*1.8, r*1.8); }
+  else if (kind === 'silo' || kind === 'sam' || kind === 'air'){ ctx.beginPath(); ctx.rect(-r*.9, -r*.9, r*1.8, r*1.8); }
   else { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); }
   ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
   ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, u * .9); ctx.lineCap = 'round';
@@ -1488,6 +1907,7 @@ function drawBuilding(kind, ownerId, x, y, s, ghost){
   else if (kind === 'fort'){ ctx.fillRect(-2.4*u, -1.2*u, 4.8*u, 3.4*u); for (let k = -2; k <= 1; k += 1.2) ctx.fillRect(k*u, -2.4*u, .9*u, 1.4*u); }
   else if (kind === 'port'){ ctx.beginPath(); ctx.moveTo(0, -2.8*u); ctx.lineTo(0, 2.6*u); ctx.moveTo(-1.6*u, -1.4*u); ctx.lineTo(1.6*u, -1.4*u); ctx.moveTo(-2.8*u, .6*u); ctx.quadraticCurveTo(-2.4*u, 2.8*u, 0, 2.8*u); ctx.quadraticCurveTo(2.4*u, 2.8*u, 2.8*u, .6*u); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -3.2*u, .8*u, 0, 7); ctx.stroke(); }
   else if (kind === 'silo'){ ctx.beginPath(); ctx.moveTo(0, -3.4*u); ctx.lineTo(1.3*u, -1*u); ctx.lineTo(1.3*u, 2*u); ctx.lineTo(2.2*u, 3.2*u); ctx.lineTo(-2.2*u, 3.2*u); ctx.lineTo(-1.3*u, 2*u); ctx.lineTo(-1.3*u, -1*u); ctx.closePath(); ctx.fill(); }
+  else if (kind === 'air'){ ctx.beginPath(); ctx.moveTo(0, -3.4*u); ctx.lineTo(.7*u, -1.2*u); ctx.lineTo(3.4*u, .4*u); ctx.lineTo(3.4*u, 1.2*u); ctx.lineTo(.7*u, .5*u); ctx.lineTo(.5*u, 2.2*u); ctx.lineTo(1.4*u, 3*u); ctx.lineTo(1.4*u, 3.5*u); ctx.lineTo(0, 3.1*u); ctx.lineTo(-1.4*u, 3.5*u); ctx.lineTo(-1.4*u, 3*u); ctx.lineTo(-.5*u, 2.2*u); ctx.lineTo(-.7*u, .5*u); ctx.lineTo(-3.4*u, 1.2*u); ctx.lineTo(-3.4*u, .4*u); ctx.lineTo(-.7*u, -1.2*u); ctx.closePath(); ctx.fill(); }
   else if (kind === 'sam'){ ctx.beginPath(); ctx.arc(-.5*u, -.5*u, 2.6*u, Math.PI*.15, Math.PI*1.15); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-.5*u, -.5*u); ctx.lineTo(2.2*u, -2.8*u); ctx.moveTo(-.3*u, 1.6*u); ctx.lineTo(-.3*u, 3.2*u); ctx.moveTo(-2*u, 3.2*u); ctx.lineTo(1.6*u, 3.2*u); ctx.stroke(); }
   ctx.restore();
 }
@@ -1502,6 +1922,17 @@ function drawShip(u, x, y, s){
     ctx.beginPath(); ctx.moveTo(s*1.3, 0); ctx.lineTo(s*.6, -s*.42); ctx.lineTo(-s*1, -s*.38); ctx.lineTo(-s*1.1, 0); ctx.lineTo(-s*1, s*.38); ctx.lineTo(s*.6, s*.42); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = n.color; ctx.fillRect(-s*.55, -s*.22, s*.9, s*.44);
     ctx.fillStyle = '#cfd8e3'; ctx.fillRect(s*.45, -s*.07, s*.6, s*.14);
+  } else if (u.kind === 'bship'){
+    ctx.fillStyle = '#4a5462';
+    ctx.beginPath(); ctx.moveTo(s*1.5, 0); ctx.quadraticCurveTo(s*1.1, -s*.5, s*.4, -s*.52); ctx.lineTo(-s*1.2, -s*.46); ctx.lineTo(-s*1.35, 0); ctx.lineTo(-s*1.2, s*.46); ctx.lineTo(s*.4, s*.52); ctx.quadraticCurveTo(s*1.1, s*.5, s*1.5, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = n.color; ctx.fillRect(-s*.35, -s*.26, s*.6, s*.52);
+    ctx.fillStyle = '#d6dee8';
+    for (const tx of [s*.75, s*.35, -s*.85]){ ctx.beginPath(); ctx.arc(tx, 0, s*.17, 0, 7); ctx.fill(); ctx.fillRect(tx, -s*.05, (tx < 0 ? -1 : 1) * s*.38, s*.1); }
+  } else if (u.kind === 'sub'){
+    ctx.globalAlpha = u.hidden ? .5 : 1;
+    ctx.fillStyle = '#1d2733';
+    ctx.beginPath(); ctx.ellipse(0, 0, s*1.15, s*.3, 0, 0, 7); ctx.fill(); ctx.strokeStyle = n.color; ctx.stroke();
+    ctx.fillStyle = n.color; ctx.fillRect(-s*.15, -s*.2, s*.4, s*.4);
   } else if (u.kind === 'trade'){
     ctx.fillStyle = '#f2ead8';
     ctx.beginPath(); ctx.moveTo(s*.9, 0); ctx.quadraticCurveTo(s*.7, -s*.45, 0, -s*.45); ctx.lineTo(-s*.8, -s*.4); ctx.lineTo(-s*.8, s*.4); ctx.lineTo(0, s*.45); ctx.quadraticCurveTo(s*.7, s*.45, s*.9, 0); ctx.closePath(); ctx.fill();
@@ -1513,7 +1944,31 @@ function drawShip(u, x, y, s){
   }
   ctx.restore();
 }
+function drawPlane(u, x, y, s, now){
+  const n = nations[u.owner]; if (!n) return;
+  ctx.save(); ctx.translate(x + s * .55, y + s * .8); ctx.rotate(u.hd || 0); ctx.fillStyle = 'rgba(0,0,0,.28)'; planePath(u.kind, s); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(u.hd || 0);
+  if (u.moving){ ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, s * .1); ctx.beginPath(); ctx.moveTo(-s * .8, -s * .25); ctx.lineTo(-s * 2.6, -s * .25); ctx.moveTo(-s * .8, s * .25); ctx.lineTo(-s * 2.6, s * .25); ctx.stroke(); }
+  ctx.fillStyle = u.kind === 'fighter' ? n.color : '#dfe6ee'; ctx.strokeStyle = u.kind === 'fighter' ? '#fff' : n.color; ctx.lineWidth = Math.max(1, s * .1);
+  planePath(u.kind, s); ctx.fill(); ctx.stroke();
+  if (u.kind !== 'fighter'){ ctx.fillStyle = n.color; ctx.fillRect(-s*.55, -s*.12, s*.9, s*.24); }
+  ctx.restore();
+}
+function planePath(kind, s){
+  ctx.beginPath();
+  if (kind === 'fighter'){ ctx.moveTo(s*1.1, 0); ctx.lineTo(-s*.2, -s*.75); ctx.lineTo(-s*.45, -s*.75); ctx.lineTo(-s*.25, -s*.15); ctx.lineTo(-s*.75, -s*.12); ctx.lineTo(-s*.9, -s*.4); ctx.lineTo(-s*1, -s*.4); ctx.lineTo(-s*.95, 0); ctx.lineTo(-s*1, s*.4); ctx.lineTo(-s*.9, s*.4); ctx.lineTo(-s*.75, s*.12); ctx.lineTo(-s*.25, s*.15); ctx.lineTo(-s*.45, s*.75); ctx.lineTo(-s*.2, s*.75); ctx.closePath(); }
+  else { const w = kind === 'bomber' ? 1.25 : 1; ctx.moveTo(s*1.1, 0); ctx.quadraticCurveTo(s*1, -s*.16, s*.7, -s*.17); ctx.lineTo(s*.25, -s*.17); ctx.lineTo(-s*.1, -s*1.1*w); ctx.lineTo(-s*.35, -s*1.1*w); ctx.lineTo(-s*.15, -s*.17); ctx.lineTo(-s*.8, -s*.14); ctx.lineTo(-s*1, -s*.5); ctx.lineTo(-s*1.12, -s*.5); ctx.lineTo(-s*1.05, 0); ctx.lineTo(-s*1.12, s*.5); ctx.lineTo(-s*1, s*.5); ctx.lineTo(-s*.8, s*.14); ctx.lineTo(-s*.15, s*.17); ctx.lineTo(-s*.35, s*1.1*w); ctx.lineTo(-s*.1, s*1.1*w); ctx.lineTo(s*.25, s*.17); ctx.lineTo(s*.7, s*.17); ctx.quadraticCurveTo(s*1, s*.16, s*1.1, 0); ctx.closePath(); }
+}
+const fxs = [];
+const nearestBaseAny = (nid, x, y) => { const R = airR(nid); return buildings.some(b => b.kind === 'air' && b.owner === nid && (cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2 <= R * R); };
+const subVisible = u => u.owner === myId || isAlly(u.owner, myId) || (authority() ? unitFlag(u) : u.fl);
+const readyBomber = u => authority() ? bomberReady(u) : u.fl === 1;
 function shipLabel(txt, x, y, s){ ctx.font = `700 ${Math.max(10, s*.7)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff'; ctx.strokeText(txt, x, y - s * 1.1); ctx.fillText(txt, x, y - s * 1.1); }
+function hpBar(u, x, y, s){
+  const mx = MAXHP[u.kind] * (u.kind in SHIPS && nations[u.owner] && nations[u.owner].doc === 'navy' ? 1.3 : 1); if (!mx || u.hp >= mx) return;
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x - s, y - s * 1.25, s * 2, 3);
+  ctx.fillStyle = u.hp > mx / 2 ? '#4fdc8e' : '#ff5d6c'; ctx.fillRect(x - s, y - s * 1.25, s * 2 * clamp(u.hp / mx, 0, 1), 3);
+}
 function missilePos(m, q, vx, vy, vs){
   const ax = m.sx + (m.tx - m.sx) * q, ay = m.sy + (m.ty - m.sy) * q;
   const hgt = Math.sin(q * Math.PI) * Math.hypot(m.tx - m.sx, m.ty - m.sy) * .35;
@@ -1564,6 +2019,12 @@ function draw(now){
     }
   }
 
+  // airbase operating radius while using air tools
+  if (mode === 'air' || mode === 'fighter' || mode === 'bomber' || mode === 'para'){
+    ctx.lineWidth = 1.5; ctx.setLineDash([8, 6]);
+    for (const b of buildings) if (b.kind === 'air' && b.owner === myId){ ctx.strokeStyle = 'rgba(140,200,255,.55)'; ctx.fillStyle = 'rgba(140,200,255,.05)'; ctx.beginPath(); ctx.arc(vx + (cx_(b.cell) + .5) * vs, vy + (cy_(b.cell) + .5) * vs, airR(myId) * vs, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
   // range rings while placing defences
   if (mode === 'fort' || mode === 'sam'){
     const R = mode === 'fort' ? FORT_R : SAM_R;
@@ -1582,17 +2043,63 @@ function draw(now){
 
   // ships
   const f = NET.role === 'client' ? Math.min(1, (now - lastTickAt) / TICK) : 1;
+  const planes = [];
   for (const u of units){
     if (u.px === undefined){ u.px = u.x; u.py = u.y; u.hd = 0; }
     const bx = u.px + (u.x - u.px) * f, by = u.py + (u.y - u.py) * f;
-    if (Math.abs(u.x - u.px) + Math.abs(u.y - u.py) > .01) u.hd = Math.atan2(u.y - u.py, u.x - u.px);
+    u.moving = Math.abs(u.x - u.px) + Math.abs(u.y - u.py) > .01;
+    if (u.moving) u.hd = Math.atan2(u.y - u.py, u.x - u.px);
     if (NET.role !== 'client'){ u.px = u.x; u.py = u.y; }
     const x = vx + (bx + .5) * vs, y = vy + (by + .5) * vs;
-    if (x < -40 || y < -40 || x > innerWidth + 40 || y > innerHeight + 40) continue;
-    const s = clamp(vs * (u.kind === 'war' ? 1.7 : 1.5), 7, 24);
+    if (x < -60 || y < -60 || x > innerWidth + 60 || y > innerHeight + 60) continue;
+    if (AIR.has(u.kind)){ planes.push([u, x, y]); continue; }
+    if (u.kind === 'sub'){ const seen = u.owner !== myId && !isAlly(u.owner, myId); if (seen && !subVisible(u)) continue; u.hidden = !seen && !(authority() ? unitFlag(u) : u.fl); }
+    const s = clamp(vs * (u.kind === 'bship' ? 1.9 : u.kind === 'war' ? 1.7 : 1.5), 7, 26);
     drawShip(u, x, y, s);
     if (u.kind === 'boat' && vs > 3.5) shipLabel(fmt(u.troops), x, y, s);
-    if (u.kind === 'war' && u.hp < 1000){ ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x - s, y - s * 1.2, s * 2, 3); ctx.fillStyle = u.hp > 500 ? '#4fdc8e' : '#ff5d6c'; ctx.fillRect(x - s, y - s * 1.2, s * 2 * Math.max(0, u.hp) / 1000, 3); }
+    hpBar(u, x, y, s);
+  }
+  for (const [u, x, y] of planes){
+    const s = clamp(vs * (u.kind === 'fighter' ? 1.3 : 1.7), 7, 24);
+    drawPlane(u, x, y, s, now);
+    if (u.kind === 'cargo' && vs > 3.5) shipLabel('🪂 ' + fmt(u.troops), x, y, s);
+    hpBar(u, x, y, s);
+  }
+  // storm
+  if (wev && wev.t === 'storm'){
+    const [sx, sy] = stormAt(wev, nowTick()), x = vx + (sx + .5) * vs, y = vy + (sy + .5) * vs, R = wev.r * vs;
+    const g = ctx.createRadialGradient(x, y, R * .1, x, y, R * 1.15);
+    g.addColorStop(0, 'rgba(25,32,48,.78)'); g.addColorStop(.6, 'rgba(60,72,96,.55)'); g.addColorStop(1, 'rgba(70,85,110,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 1.15, 0, 7); ctx.fill();
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 7; k++){ const a0 = now / 600 + k * .9; ctx.strokeStyle = `rgba(225,235,250,${.55 - k * .05})`; ctx.lineWidth = Math.max(2, vs * (.6 - k * .05)); ctx.beginPath(); ctx.arc(x, y, R * (.18 + k * .12), a0, a0 + 2.1); ctx.stroke(); }
+    if ((now / 140 | 0) % 23 === 0){ ctx.strokeStyle = 'rgba(255,255,210,.9)'; ctx.lineWidth = 2; ctx.beginPath(); let lx = x + (Math.random() - .5) * R, ly = y - R * .5; ctx.moveTo(lx, ly); for (let j = 0; j < 4; j++){ lx += (Math.random() - .5) * R * .3; ly += R * .25; ctx.lineTo(lx, ly); } ctx.stroke(); }
+  }
+  // supply crates
+  for (const c of crates){
+    const x = vx + (cx_(c.cell) + .5) * vs, y = vy + (cy_(c.cell) + .5) * vs + Math.sin(now / 300 + c.id) * 2;
+    if (x < -30 || y < -30 || x > innerWidth + 30 || y > innerHeight + 30) continue;
+    const s = clamp(vs * 1.8, 10, 22), pr = (now / 1200 + c.id * .3) % 1;
+    ctx.strokeStyle = `rgba(255,220,120,${.8 * (1 - pr)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, s * (.6 + pr * 1.4), 0, 7); ctx.stroke();
+    ctx.shadowColor = 'rgba(255,200,80,.9)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = '#c9862f'; ctx.fillRect(x - s/2, y - s/2.6, s, s/1.3);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffd36a'; ctx.fillRect(x - s/2, y - s/2.6, s, s * .16); ctx.fillRect(x - s * .09, y - s/2.6, s * .18, s/1.3);
+    ctx.strokeStyle = 'rgba(60,30,0,.6)'; ctx.lineWidth = 1; ctx.strokeRect(x - s/2, y - s/2.6, s, s/1.3);
+  }
+  // combat effects
+  for (let k = fxs.length - 1; k >= 0; k--){
+    const e = fxs[k], life = e.t === 'gun' ? 220 : e.t === 'aa' ? 300 : 520, age = (now - e.at) / life;
+    if (age > 1){ fxs.splice(k, 1); continue; }
+    const x0 = vx + (e.x0 + .5) * vs, y0 = vy + (e.y0 + .5) * vs, x1 = vx + (e.x1 + .5) * vs, y1 = vy + (e.y1 + .5) * vs;
+    ctx.lineCap = 'round';
+    if (e.t === 'gun'){ ctx.strokeStyle = `rgba(255,230,140,${1 - age})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    else if (e.t === 'torp'){ const q = Math.min(1, age * 1.4); ctx.strokeStyle = `rgba(150,230,255,${.9 - age * .8})`; ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q); ctx.stroke(); ctx.setLineDash([]); }
+    else if (e.t === 'shell' || e.t === 'aa'){
+      const q = Math.min(1, age * 1.6), h = e.t === 'shell' ? Math.sin(q * Math.PI) * Math.hypot(x1 - x0, y1 - y0) * .3 : 0;
+      ctx.fillStyle = e.t === 'shell' ? '#ffb347' : '#bfe6ff'; ctx.beginPath(); ctx.arc(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q - h, e.t === 'shell' ? 2.6 : 2, 0, 7); ctx.fill();
+      if (q >= 1){ const r = (age - .62) / .38; ctx.strokeStyle = e.t === 'shell' ? `rgba(255,150,60,${1 - r})` : `rgba(200,235,255,${1 - r})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x1, y1, 3 + r * (e.big ? 16 : 9), 0, 7); ctx.stroke(); }
+    }
   }
 
   // missiles
@@ -1622,6 +2129,7 @@ function draw(now){
   for (let k = booms.length - 1; k >= 0; k--){
     const b = booms[k], age = (now - b.t) / 1000;
     if (age > 1.4){ booms.splice(k, 1); continue; }
+    if (age < 0) continue;
     const x = vx + (b.x + .5) * vs, y = vy + (b.y + .5) * vs, R = b.r * vs;
     const g = ctx.createRadialGradient(x, y, 0, x, y, R * (1 + age));
     g.addColorStop(0, `rgba(255,255,230,${Math.max(0, 1 - age * 1.6)})`); g.addColorStop(.4, `rgba(255,150,40,${Math.max(0, .8 - age)})`); g.addColorStop(1, 'rgba(255,60,20,0)');
@@ -1653,7 +2161,7 @@ function draw(now){
   }
   // floating numbers (trade income etc.)
   for (let k = floats.length - 1; k >= 0; k--){
-    const t = floats[k], age = (now - t.t) / 1600; if (age > 1){ floats.splice(k, 1); continue; }
+    const t = floats[k], age = (now - t.t) / 1600; if (age > 1){ floats.splice(k, 1); continue; } if (age < 0) continue;
     ctx.globalAlpha = 1 - age; ctx.font = `700 13px ${FONT}`; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.fillStyle = t.c || '#ffd38a';
     const x = vx + (t.x + .5) * vs, y = vy + (t.y + .5) * vs - age * 26;
     ctx.strokeText(t.s, x, y); ctx.fillText(t.s, x, y); ctx.globalAlpha = 1;
@@ -1662,7 +2170,11 @@ function draw(now){
   // hover / aim
   if (hover >= 0 && (phase === 'play' || phase === 'spawn')){
     const hx = vx + (hover % W) * vs, hy = vy + ((hover / W) | 0) * vs;
-    if (NUKES[mode]){
+    if (mode === 'bomber' || mode === 'para'){
+      const ok = !!nearestBaseAny(myId, hover % W, (hover / W) | 0);
+      ctx.strokeStyle = ok ? 'rgba(140,200,255,.95)' : 'rgba(255,93,108,.8)'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.arc(hx + vs/2, hy + vs/2, (mode === 'bomber' ? 3 : 1.6) * vs, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    } else if (NUKES[mode]){
       const R = NUKES[mode].r * (mode === 'mirv' ? 7 : 1);
       ctx.strokeStyle = 'rgba(255,80,80,.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
       ctx.beginPath(); ctx.arc(hx + vs/2, hy + vs/2, R * vs, 0, 7); ctx.stroke(); ctx.setLineDash([]);
@@ -1692,6 +2204,8 @@ function drawMini(now){
   mctx.imageSmoothingEnabled = true;
   mctx.drawImage(bake, 0, 0, miniW, miniH); mctx.drawImage(ov, 0, 0, miniW, miniH);
   const k = miniW / W;
+  mctx.fillStyle = '#ffd36a'; for (const c of crates){ mctx.beginPath(); mctx.arc((cx_(c.cell) + .5) * k, (cy_(c.cell) + .5) * k, 2.2, 0, 7); mctx.fill(); }
+  if (wev && wev.t === 'storm'){ const [sx, sy] = stormAt(wev, tick); mctx.fillStyle = 'rgba(200,210,230,.45)'; mctx.beginPath(); mctx.arc((sx + .5) * k, (sy + .5) * k, wev.r * k, 0, 7); mctx.fill(); }
   for (const m of missiles){ mctx.fillStyle = '#ff5050'; mctx.beginPath(); mctx.arc((m.tx + .5) * k, (m.ty + .5) * k, Math.max(2, m.r * k), 0, 7); mctx.fill(); }
   mctx.strokeStyle = '#fff'; mctx.lineWidth = 1.5;
   mctx.strokeRect(-view.x / view.s * k, -view.y / view.s * k, innerWidth / view.s * k, innerHeight / view.s * k);
@@ -1714,11 +2228,17 @@ $('ratio').addEventListener('input', () => setRatio($('ratio').value));
 function syncTr(){ const v = +$('tr').value; $('trV').textContent = v + ' : ' + (100 - v); }
 $('tr').addEventListener('input', syncTr);
 $('tr').addEventListener('change', () => cmd({ k: 'tr', r: $('tr').value / 100 }));
-$('tools').innerHTML = TOOLS.map(t => `<button class="btn tool${t.weap ? ' weap' : ''}" data-t="${t.k}" title="${t.nm} (${t.key.toUpperCase()}) — ${t.tip}"><span class="k">${t.key}</span><span class="ic">${t.ic}</span>${t.nm}<span class="c" data-c="${t.k}">0</span></button>`).join('');
+$('tools').innerHTML = TOOLS.map(t => `<button class="btn tool${t.weap ? ' weap' : ''}" data-t="${t.k}" data-g="${t.g}" title="${t.nm} (${t.key.toUpperCase()}) — ${t.tip}"><span class="k">${t.key}</span><span class="ic">${t.ic}</span>${t.nm}<span class="c" data-c="${t.k}">0</span></button>`).join('');
+$('ttabs').innerHTML = TGROUPS.map(([g, ic, nm]) => `<button class="tt" data-g="${g}" title="${nm}"><span>${ic}</span>${nm}</button>`).join('');
+let tGroup = 'b';
+function setGroup(g){ tGroup = g; document.querySelectorAll('#ttabs .tt').forEach(b => b.classList.toggle('on', b.dataset.g === g)); document.querySelectorAll('#tools .tool').forEach(b => b.hidden = b.dataset.g !== g); }
+$('ttabs').addEventListener('click', e => { const b = e.target.closest('.tt'); if (b) setGroup(b.dataset.g); });
+setGroup('b');
 
 function toolBlock(p, k){
   if (p.gold < cost(p, k)) return 'ทองไม่พอ';
-  if (k === 'war' && !p.cnt.port) return 'ต้องมีท่าเรือ';
+  if (SHIPS[k] && !p.cnt.port) return 'ต้องมีท่าเรือ';
+  if ((k === 'fighter' || k === 'bomber' || k === 'para') && !p.cnt.air) return 'ต้องมีสนามบิน';
   if (NUKES[k] && !p.cnt.silo) return 'ต้องมีฐานยิง';
   return '';
 }
@@ -1736,28 +2256,36 @@ function hud(){
   $('clock').textContent = clock(tick / 10);
   $('sendV').textContent = fmt(p.troops * ratio()) + ' นาย';
   const tm = TOOLS.find(t => t.k === mode);
-  $('modeV').textContent = tm ? (tm.weap ? '🎯 เลือกเป้าหมาย' : 'แตะเพื่อวาง' + tm.nm) : '';
+  $('modeV').textContent = tm ? (tm.weap || mode === 'para' ? '🎯 เลือกเป้าหมาย' : mode === 'bomber' ? '🎯 แตะศัตรูเพื่อโจมตี' : 'แตะเพื่อวาง' + tm.nm) : '';
   document.querySelectorAll('.tool').forEach(b => { const k = b.dataset.t; b.classList.toggle('cant', !!toolBlock(p, k)); b.classList.toggle('on', mode === k); b.querySelector('.c').textContent = fmt(cost(p, k)); });
   const bn = $('banner');
   if (phase === 'spawn'){
     bn.hidden = false;
     bn.innerHTML = NET.role === 'solo' ? 'แตะบนแผ่นดินเพื่อเลือกจุดเริ่มต้นของคุณ' : `เลือกจุดเริ่มต้น — เหลือ <b>${Math.max(0, Math.ceil((spawnEnd - tick) / 10))}</b> วิ`;
   } else if (phase === 'play' && tick < peaceEnd){ bn.hidden = false; bn.innerHTML = `🕊️ สงบศึก <b>${Math.ceil((peaceEnd - tick) / 10)}</b> วิ — ยึดดินแดนว่างและวางเมืองให้ได้มากที่สุด`; }
+  else if (wev && wev.t === 'gold'){ bn.hidden = false; bn.innerHTML = `💰 ยุคทอง! รายได้ทอง ×2 — เหลือ <b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ`; }
+  else if (wev && wev.t === 'storm'){ bn.hidden = false; bn.innerHTML = `🌪️ พายุกลางทะเล — เลี่ยงเส้นทางเดินเรือ (<b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ)`; }
   else bn.hidden = true;
   const list = nations.slice(1).filter(n => n.spawned || phase === 'spawn').sort((a, b) => (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
   const now = performance.now();
   $('rows').innerHTML = list.map((n, k) => {
     const tags = (n.id !== myId && isAlly(n.id, myId) ? '<span class="i" title="พันธมิตร">🤝</span>' : '') + (embargoed(n.id, myId) ? '<span class="i" title="คว่ำบาตร">🚫</span>' : '') + (now < n.tgtT ? '<span class="i" title="เป้าหมายของพันธมิตร">🎯</span>' : '') + (!n.bot ? '<span class="i" title="ผู้เล่น">👤</span>' : '');
-    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
+    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="i" title="${DOCS[n.doc].nm}">${DOCS[n.doc].ic}</span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
   }).join('');
   const mine = attacks.filter(a => a.from === myId), mu = units.filter(u => u.owner === myId);
-  const boats = mu.filter(u => u.kind === 'boat'), wars = mu.filter(u => u.kind === 'war').length, trades = mu.filter(u => u.kind === 'trade').length;
+  const boats = mu.filter(u => u.kind === 'boat'), trades = mu.filter(u => u.kind === 'trade').length;
+  const cntK = k => mu.filter(u => u.kind === k).length, bReady = mu.filter(readyBomber).length;
+  const navy = ['war', 'bship', 'sub'].map(k => [k, cntK(k)]).filter(v => v[1]), paras = mu.filter(u => u.kind === 'cargo');
   $('ops').hidden = !mine.length && !mu.length;
   $('opl').innerHTML = mine.map(a => {
     const t = a.to === 0 ? { name: 'ดินแดนว่าง', color: '#d9cc9a' } : nations[a.to];
     return `<div class="o">⚔️ <span class="sw" style="background:${t.color}"></span>${esc(t.name)}<b>${fmt(a.troops)}</b><button data-r="${a.id}" title="ถอยทัพ (คืน 75%)">✕</button></div>`;
   }).join('') + boats.map(b => `<div class="o">⛵ ยกพลขึ้นบก<b>${fmt(b.troops)}</b></div>`).join('')
-    + (wars ? `<div class="o">🚢 เรือรบ<b>${wars}</b></div>` : '') + (trades ? `<div class="o">📦 เรือสินค้ากำลังเดินทาง<b>${trades}</b></div>` : '');
+    + paras.map(b => `<div class="o">🪂 พลร่มกำลังบิน<b>${fmt(b.troops)}</b></div>`).join('')
+    + navy.map(([k, v]) => `<div class="o">${TOOLS.find(t => t.k === k).ic} ${U_NAME[k]}<b>${v}</b></div>`).join('')
+    + (cntK('fighter') ? `<div class="o">🛩️ เครื่องบินขับไล่<b>${cntK('fighter')}</b></div>` : '')
+    + (cntK('bomber') ? `<div class="o">✈️ ทิ้งระเบิด (พร้อม ${bReady})<b>${cntK('bomber')}</b></div>` : '')
+    + (trades ? `<div class="o">📦 เรือสินค้ากำลังเดินทาง<b>${trades}</b></div>` : '');
   peak = Math.max(peak, p.cells / landCount);
   $('dead').hidden = !(phase === 'play' && p.spawned && !p.alive);
 }
@@ -1785,6 +2313,15 @@ function reqToast(from){
   $('toasts').prepend(t);
   setTimeout(() => t.remove(), 19000);
   sfx('req');
+}
+function showNews(msg){
+  const el = $('news'); el.textContent = msg; el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  clearTimeout(showNews.t); showNews.t = setTimeout(() => el.hidden = true, 5200);
+}
+function showMedal(ic, nm){
+  const el = $('medal'); el.innerHTML = `<div class="mi">${ic}</div><div><div class="ms">ได้รับเหรียญ</div><div class="mn">${esc(nm)}</div></div>`;
+  el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  clearTimeout(showMedal.t); showMedal.t = setTimeout(() => el.hidden = true, 3600); sfx('medal');
 }
 function chatLine(html, sys){
   const box = $('msgs'), d = document.createElement('div'); d.className = 'm' + (sys ? ' sys' : ''); d.innerHTML = html;
@@ -1825,10 +2362,29 @@ function onEvent(e){
       if (e.a === myId || e.b === myId){ floats.push({ x: e.x, y: e.y, s: '+' + fmt(e.v) + ' 🪙', t: performance.now() }); sfx('coin'); }
       break;
     case 'sunk':
-      if (e.owner === myId) toast(e.kind === 'trade' ? '📦 เรือสินค้าของคุณถูกจม!' : e.kind === 'war' ? '🚢 เรือรบของคุณถูกจม!' : '⛵ เรือยกพลของคุณถูกจม!', 'bad');
-      if (e.by === myId && e.kind !== 'boat') floats.push({ x: e.x, y: e.y, s: e.kind === 'trade' ? 'ยึดสินค้า!' : 'จมเรือรบ!', t: performance.now(), c: '#9fe0ff' });
+      booms.push({ x: e.x, y: e.y, r: .9, t: performance.now() });
+      if (e.owner === myId) toast(`${e.kind === 'trade' ? '📦' : e.kind === 'boat' ? '⛵' : '🚢'} ${U_NAME[e.kind]}ของคุณถูกจม!`, 'bad');
+      if (e.by === myId && e.kind !== 'boat') floats.push({ x: e.x, y: e.y, s: e.kind === 'trade' ? 'ยึดสินค้า!' : 'จม' + U_NAME[e.kind] + '!', t: performance.now(), c: '#9fe0ff' });
       if (e.owner === myId || e.by === myId) sfx('sunk');
       break;
+    case 'shot':
+      booms.push({ x: e.x, y: e.y, r: .8, t: performance.now() });
+      if (e.owner === myId) toast(`✈️ ${U_NAME[e.kind]}ของคุณถูกยิงตก!`, 'bad');
+      if (e.by === myId) floats.push({ x: e.x, y: e.y, s: 'ยิงตก!', t: performance.now(), c: '#bfe6ff' });
+      if (e.owner === myId || e.by === myId) sfx('sunk');
+      break;
+    case 'fx': {
+      const now = performance.now();
+      if (e.t === 'bomb'){
+        for (let j = 0; j < 6; j++) booms.push({ x: e.x0 + (Math.random() - .5) * 4, y: e.y0 + (Math.random() - .5) * 4, r: 1.1, t: now + j * 70 });
+        shake = Math.max(shake, 5); sfx('bombs');
+        if (e.to === myId) toast(`💣 ${nations[e.owner].name} ทิ้งระเบิดใส่คุณ${e.b ? ' — เสีย' + B_NAME[e.b] : ''}`, 'bad');
+        else if (e.owner === myId && e.b) floats.push({ x: e.x0, y: e.y0, s: 'ทำลาย' + B_NAME[e.b] + '!', t: now, c: '#ffb347' });
+      } else if (e.t === 'para'){
+        for (let j = 0; j < 4; j++) floats.push({ x: e.x0 + (j - 1.5) * 1.2, y: e.y0 - 1, s: '🪂', t: now + j * 90, c: '#fff' });
+      } else { fxs.push(Object.assign({ at: now }, e)); if (e.t === 'shell' && Math.random() < .3) sfx('gun'); }
+      break;
+    }
     case 'ms': {
       const m = e.m;
       if (NET.role === 'client') missiles.push(m);
@@ -1851,6 +2407,30 @@ function onEvent(e){
         for (const c of e.fo){ falloutUntil[c] = tick + FALLOUT_T; foQueue.push(c); markCell(c); }
       }
       shake = Math.min(24, 8 + e.r); sfx('boom'); break;
+    case 'crate': {
+      if (NET.role === 'client') crates = crates.filter(c => c.id !== e.id);
+      const n = nations[e.by]; if (!n) break;
+      floats.push({ x: e.x, y: e.y, s: CRATES[e.kind][0] + ' ' + e.what, t: performance.now(), c: '#ffe08a' });
+      if (e.by === myId){ toast(`${CRATES[e.kind][0]} เก็บหีบเสบียงได้ — ${e.what}`, 'good'); sfx('crate'); }
+      chatLine(`📦 ${nm(e.by)} เก็บหีบเสบียง (${esc(e.what)})`, true); break;
+    }
+    case 'wev': {
+      const v = e.e;
+      if (e.upd){ wev = Object.assign({}, v); break; }
+      if (!e.once) wev = v;
+      if (!v){ if (e.prev === 'gold') toast('ยุคทองสิ้นสุดลง'); else if (e.prev === 'storm') toast('พายุสลายตัวแล้ว'); break; }
+      const msg = v.t === 'storm' ? '🌪️ พายุใหญ่ก่อตัวกลางทะเล! เรือและเครื่องบินในพายุจะเสียหาย'
+        : v.t === 'gold' ? '💰 ยุคทอง! รายได้ทองทุกชาติ ×2 เป็นเวลา 30 วินาที'
+        : v.t === 'plague' ? `🦠 โรคระบาดใน ${nations[v.id].name}! ประชากรลดลง 15%`
+        : '🎁 ฝนเสบียง! หีบเสบียงตกลงมาทั่วโลก';
+      showNews(msg); chatLine('📰 ' + esc(msg), true); sfx('news'); break;
+    }
+    case 'medal': {
+      const n = nations[e.id], md = MEDALS[e.m]; if (!n || !md) break;
+      n.med = n.med || []; if (!n.med.includes(e.m)) n.med.push(e.m);
+      if (e.id === myId){ myMedals.push(e.m); showMedal(md[0], md[1]); }
+      if (!n.bot || e.m !== 'l10') chatLine(`🏅 ${nm(e.id)} ได้รับเหรียญ ${md[0]} ${esc(md[1])}`, true); break;
+    }
     case 'over': winners = e.w; endStats = e.st; phase = 'over'; showEnd(); break;
   }
 }
@@ -1861,8 +2441,10 @@ function openCtx(cell, sx, sy, forceId){
   if (phase !== 'play' || !nations[myId] || !nations[myId].alive) return;
   const me = nations[myId];
   if (cell >= 0 && terrain[cell] === T_WATER && !forceId){
-    if (!me.cnt.war){ box.hidden = true; return; }
-    box.innerHTML = `<div class="h">ทะเล</div><div class="s">เรือรบของคุณ ${me.cnt.war} ลำ</div><button class="btn" data-a="fleet">⚓ ส่งกองเรือรบมาลาดตระเวนที่นี่</button>`;
+    const nv = ['war', 'bship', 'sub'].filter(k => me.cnt[k]);
+    if (!nv.length){ box.hidden = true; return; }
+    box.innerHTML = `<div class="h">ทะเล</div><div class="s">${nv.map(k => TOOLS.find(t => t.k === k).ic + ' ' + me.cnt[k]).join(' · ')}</div><button class="btn" data-a="fleet">⚓ ส่งเรือรบทั้งหมดมาที่นี่</button>`
+      + (nv.length > 1 ? nv.map(k => `<button class="btn" data-a="fleet" data-k="${k}">${TOOLS.find(t => t.k === k).ic} ส่งเฉพาะ${U_NAME[k]}</button>`).join('') : '');
   } else {
     const o = forceId || (cell >= 0 ? owner[cell] : 0);
     if (o === myId){ box.hidden = true; return; }
@@ -1870,13 +2452,15 @@ function openCtx(cell, sx, sy, forceId){
     const ally = isAlly(o, myId);
     const land = cell >= 0 && adj[myId * NN + o];
     const pend = reqs.some(r => r.from === myId && r.to === o), incoming = reqs.some(r => r.from === o && r.to === myId);
-    let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ' 👤'}</div><div class="s">⚔️ ${fmt(n.troops)} · 🌍 ${(n.cells/landCount*100).toFixed(1)}% · 🏙 ${n.cnt.city} ⚓ ${n.cnt.port} 🏰 ${n.cnt.fort} 🚀 ${n.cnt.silo} 📡 ${n.cnt.sam}${ally ? ' · <span style="color:var(--ally)">พันธมิตร</span>' : ''}</div>`
+    let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ' 👤'}</div><div class="s">${DOCS[n.doc].ic} ${DOCS[n.doc].nm}${n.med && n.med.length ? ' · ' + n.med.map(m => MEDALS[m][0]).join('') : ''}<br>⚔️ ${fmt(n.troops)} · 🌍 ${(n.cells/landCount*100).toFixed(1)}% · 🏙 ${n.cnt.city} ⚓ ${n.cnt.port} 🏰 ${n.cnt.fort} 🚀 ${n.cnt.silo} 📡 ${n.cnt.sam} 🛫 ${n.cnt.air}<br>🚢 ${n.cnt.war + n.cnt.bship} 🛩️ ${n.cnt.fighter} ✈️ ${n.cnt.bomber}${ally ? ' · <span style="color:var(--ally)">พันธมิตร</span>' : ''}</div>`
               : `<div class="h">ดินแดนว่าง</div><div class="s">${cell >= 0 ? T_NAME[terrain[cell]] + (falloutUntil[cell] > tick ? ' · ☢️ กัมมันตรังสี' : '') : ''}</div>`;
     const acts = [];
     if (!ally && cell >= 0){
       acts.push(['atk', land ? `⚔️ บุก (${fmt(me.troops * ratio())} นาย)` : `⛵ ยกพลขึ้นบก (${fmt(me.troops * ratio())} นาย)`]);
       if (land) acts.push(['boat', '⛵ ส่งเรือไปขึ้นฝั่งแทน']);
+      if (me.cnt.air && terrain[cell] !== T_WATER) acts.push(['para', `🪂 ส่งพลร่ม (${fmt(Math.min(6000, me.troops * ratio()))} นาย · ${fmt(cost(me, 'para'))} 🪙)`]);
     }
+    if (n && !ally && cell >= 0 && me.cnt.bomber) acts.push(['strike', `✈️ ทิ้งระเบิด (พร้อม ${units.filter(u => u.owner === myId && readyBomber(u)).length} ลำ)`]);
     if (n){
       if (ally){ acts.push(['give', `🎁 ส่งทหาร ${fmt(me.troops * ratio())} นาย`]); acts.push(['giveGold', `🪙 ส่งทอง ${fmt(me.gold * ratio())}`]); acts.push(['unally', '💔 ยกเลิกพันธมิตร']); }
       else if (incoming) acts.push(['ally', '🤝 ตอบรับเป็นพันธมิตร']);
@@ -1893,12 +2477,14 @@ function openCtx(cell, sx, sy, forceId){
       if (a === 'atk') cmd({ k: 'atk', cell, r: ratio() });
       else if (a === 'boat') cmd({ k: 'atk', cell, r: ratio(), boat: 1 });
       else if (a.startsWith('nuke:')) cmd({ k: 'nuke', kind: a.slice(5), cell });
+      else if (a === 'para') cmd({ k: 'para', cell, r: ratio() });
+      else if (a === 'strike') cmd({ k: 'strike', cell });
       else if (a === 'give' || a === 'giveGold') cmd({ k: a, to: o, r: ratio() });
       else cmd({ k: a, to: o });
       box.hidden = true;
     };
   }
-  if (box.querySelector('[data-a=fleet]')) box.onclick = e => { if (e.target.closest('[data-a=fleet]')){ cmd({ k: 'fleet', cell }); box.hidden = true; } };
+  if (box.querySelector('[data-a=fleet]')) box.onclick = e => { const b = e.target.closest('[data-a=fleet]'); if (b){ cmd({ k: 'fleet', cell, kind: b.dataset.k || '' }); box.hidden = true; } };
   box.hidden = false;
   const r = box.getBoundingClientRect();
   box.style.left = clamp(sx, 8, innerWidth - r.width - 8) + 'px';
@@ -1915,11 +2501,16 @@ function updateTip(mx, my){
   const o = owner[hover], n = o ? nations[o] : null;
   let act = '';
   if (BKINDS.includes(mode)) act = placeCheck(nations[myId], mode, hover) || 'แตะเพื่อสร้าง';
-  else if (mode === 'war') act = 'แตะเพื่อต่อเรือรบที่ท่าเรือใกล้สุด';
+  else if (SHIPS[mode]) act = 'แตะเพื่อต่อ' + U_NAME[mode] + 'ที่ท่าเรือใกล้สุด';
+  else if (mode === 'fighter') act = 'แตะเพื่อสร้างเครื่องบินขับไล่ที่สนามบินใกล้สุด';
+  else if (mode === 'bomber') act = o && o !== myId && !isAlly(o, myId) ? '💣 แตะเพื่อทิ้งระเบิด' : 'แตะเพื่อสร้างเครื่องบินทิ้งระเบิด';
+  else if (mode === 'para') act = water ? 'ต้องเลือกแผ่นดิน' : '🪂 แตะเพื่อส่งพลร่ม';
   else if (NUKES[mode]) act = 'แตะเพื่อยิง';
-  else if (water) act = nations[myId].cnt.war ? 'คลิกขวาเพื่อสั่งกองเรือ' : '';
+  else if (water) act = nations[myId].cnt.war + nations[myId].cnt.bship + nations[myId].cnt.sub ? 'คลิกขวาเพื่อสั่งกองเรือ' : '';
   else if (o !== myId && nations[myId].alive){ act = isAlly(o, myId) ? 'พันธมิตร — คลิกขวาเพื่อตัวเลือก' : adj[myId * NN + o] ? '⚔️ คลิกเพื่อบุก · คลิกขวาเพื่อตัวเลือก' : '⛵ คลิกเพื่อส่งเรือ'; }
-  if (water && !act){ tip.hidden = true; return; }
+  if (water && !act && !crates.some(q => q.cell === hover)){ tip.hidden = true; return; }
+  const cr = crates.find(q => q.cell === hover);
+  if (cr) act = `${CRATES[cr.kind][0]} หีบเสบียง (${CRATES[cr.kind][1]}) — ${water ? 'ส่งเรือหรือเครื่องบินมาเก็บ' : 'ยึดช่องนี้เพื่อรับ'}`;
   tip.innerHTML = (water ? '<div class="h">ทะเล</div>' : n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}</div><div class="s">ทหาร ${fmt(n.troops)} · ${T_NAME[terrain[hover]]}${b ? ' · ' + B_NAME[b.kind] : ''}</div>`
                      : `<div class="h">ดินแดนว่าง</div><div class="s">${T_NAME[terrain[hover]]} · ใช้ทหาร ×${TC[terrain[hover]]}${falloutUntil[hover] > tick ? ' · ☢️ ×3' : ''}</div>`) + (act ? `<div class="a">${act}</div>` : '');
   tip.hidden = false;
@@ -1977,7 +2568,9 @@ function tap(sx, sy){
   const c = cellAt(sx, sy);
   if (phase === 'spawn'){ if (c >= 0) cmd({ k: 'spawn', cell: c }); return; }
   if (phase !== 'play' || !nations[myId] || !nations[myId].alive || c < 0) return;
-  if (mode === 'war'){ cmd({ k: 'build', kind: 'war', cell: c }); setMode(null); return; }
+  if (SHIPS[mode] || mode === 'fighter'){ cmd({ k: 'build', kind: mode, cell: c }); setMode(null); return; }
+  if (mode === 'bomber'){ const o = owner[c]; cmd(o && o !== myId && !isAlly(o, myId) ? { k: 'strike', cell: c } : { k: 'build', kind: 'bomber', cell: c }); setMode(null); return; }
+  if (mode === 'para'){ cmd({ k: 'para', cell: c, r: ratio() }); setMode(null); return; }
   if (BKINDS.includes(mode)){ cmd({ k: 'build', kind: mode, cell: c }); setMode(null); return; }
   if (NUKES[mode]){ cmd({ k: 'nuke', kind: mode, cell: c }); setMode(null); return; }
   if (terrain[c] === T_WATER) return;
@@ -2004,7 +2597,7 @@ addEventListener('keydown', e => {
   const key = e.key.toLowerCase();
   if (/^[0-9]$/.test(key)) setRatio(key === '0' ? 100 : +key * 10);
   else if (key === 'escape'){ setMode(null); $('ctx').hidden = true; }
-  else if (TOOLS.some(t => t.key === key) && phase === 'play') setMode(TOOLS.find(t => t.key === key).k);
+  else if (TOOLS.some(t => t.key === key) && phase === 'play'){ const t = TOOLS.find(t => t.key === key); setGroup(t.g); setMode(t.k); }
   else if (key === ' ' && NET.role === 'solo'){ e.preventDefault(); setSpeed(speed === 0 ? 1 : 0); }
   else if (key === 'enter' && NET.role !== 'solo'){ e.preventDefault(); $('chatIn').focus(); }
 });
@@ -2038,13 +2631,13 @@ function tone(f, dur, type, vol, delay, slide){
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .05);
 }
-function noise(dur, vol, freq){
+function noise(dur, vol, freq, delay){
   if (!AC || prof.mute) return;
   const len = AC.sampleRate * dur, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
   f.type = 'lowpass'; f.frequency.value = freq || 800; g.gain.value = vol || .4;
-  s.buffer = buf; s.connect(f).connect(g).connect(AC.destination); s.start();
+  s.buffer = buf; s.connect(f).connect(g).connect(AC.destination); s.start(AC.currentTime + (delay || 0));
 }
 let lastCoin = 0;
 function sfx(k){
@@ -2066,6 +2659,12 @@ function sfx(k){
     case 'launch': noise(.8, .2, 500); tone(200, .8, 'sawtooth', .04, 0, 900); break;
     case 'alarm': for (let i = 0; i < 3; i++) tone(880, .15, 'square', .06, i * .25, 600); break;
     case 'boom': noise(1.4, .6, 400); tone(80, 1, 'sine', .3, 0, 30); break;
+    case 'crate': [880, 1175, 1568].forEach((f, i) => tone(f, .12, 'triangle', .08, i * .07)); break;
+    case 'news': tone(523, .14, 'sine', .08); tone(784, .2, 'sine', .08, .13); break;
+    case 'medal': [659, 784, 988, 1318].forEach((f, i) => tone(f, .22, 'triangle', .1, i * .09)); break;
+    case 'jet': noise(.9, .12, 1800); tone(500, .8, 'sawtooth', .025, 0, 160); break;
+    case 'gun': noise(.18, .12, 900); break;
+    case 'bombs': for (let i = 0; i < 4; i++) noise(.35, .22, 350, i * .09); break;
   }
 }
 function syncMute(){ $('mute').textContent = prof.mute ? '🔇' : '🔊'; }
@@ -2079,12 +2678,13 @@ function setupGame(seedV, st, infos, nid){
   settings = Object.assign({}, settings, st);
   genMap(seedV, settings.size, settings.style);
   nations = [mkNation(0, 'ดินแดนว่าง', '#d9cc9a', false)];
-  for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid));
+  for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid, f.doc));
   myId = nid; NN = nations.length;
   adj = new Uint8Array(NN * NN); attackMap = new Array(NN * NN).fill(null);
   distBuf = new Uint16Array(N); bfsPrev = new Int32Array(N); bfsQ = new Int32Array(N); bfsStamp = new Int32Array(N); stampV = 0;
   falloutUntil = new Uint32Array(N); foQueue = [];
   attacks = []; units = []; buildings = []; missiles = []; allies = new Set(); embargo = new Set(); reqs = []; changes = [];
+  crates = []; crDirty = false; crNext = 0; wev = null; evNext = 0; firstBlood = false; myMedals = []; fxs.length = 0;
   flashes.length = 0; booms.length = 0; floats.length = 0; bursts.length = 0; hist = []; endStats = null;
   tick = 0; phase = 'spawn'; spawnEnd = 200; peaceEnd = 0; winners = null; peak = 0; mode = null;
   buildBake(); fit();
@@ -2094,7 +2694,7 @@ function setupGame(seedV, st, infos, nid){
   $('chat').classList.toggle('solo', NET.role === 'solo');
   $('speed').hidden = $('speedSep').hidden = NET.role !== 'solo';
   $('msgs').innerHTML = ''; $('ops').hidden = true;
-  $('meName').textContent = nations[myId] ? nations[myId].name : 'ผู้ชม'; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
+  $('meName').textContent = nations[myId] ? DOCS[nations[myId].doc].ic + ' ' + nations[myId].name : 'ผู้ชม'; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
   $('tr').value = 70; syncTr();
   if (innerWidth < 860) $('chat').classList.add('fold');
   setSpeed(1);
@@ -2134,6 +2734,7 @@ function showEnd(){
   $('eTime').textContent = clock(tick / 10); $('eRank').textContent = (rank || '-') + '/' + (nations.length - 1);
   $('ePeak').textContent = Math.round(Math.max(peak, me.peak || 0) * 100) + '%';
   const st = (endStats && endStats[myId]) || me.st || {};
+  $('eMedals').innerHTML = myMedals.length ? myMedals.map(m => `<span title="${esc(MEDALS[m][1])}">${MEDALS[m][0]} ${esc(MEDALS[m][1])}</span>`).join('') : '';
   $('eBuilt').textContent = st.built || 0; $('eKills').textContent = st.kills || 0; $('eTrade').textContent = fmt(st.trade || 0);
   $('bAgain').textContent = NET.role === 'solo' ? 'เล่นอีกครั้ง' : NET.role === 'host' ? 'กลับห้องรอ (ทุกคน)' : 'รอโฮสต์เริ่มรอบใหม่';
   $('bAgain').disabled = NET.role === 'client';
@@ -2146,6 +2747,12 @@ $('bAgain').onclick = () => {
   else { phase = 'menu'; lobbyRender(); showScreen('lobby'); }
 };
 $('bHome').onclick = () => goHome();
+$('ldocs').addEventListener('click', e => {
+  const b = e.target.closest('.doc'); if (!b) return;
+  const d = b.dataset.d; prof.doc = d; store('frontline-prof', prof);
+  if (NET.role === 'client') NET.send({ t: 'doc', doc: d });
+  else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.doc = d; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
+});
 $('bQuit2').onclick = () => goHome();
 
 /* ---------- simulation loop (timer-driven so a hidden host tab keeps running) ---------- */
@@ -2190,7 +2797,7 @@ const freeColor = (pref) => { const used = new Set(NET.players.map(p => p.color)
 function hostRoom(){
   NET.close(); NET.role = 'host'; NET.me = 'host';
   NET.code = Array.from({ length: 4 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
-  NET.players = [{ pid: 'host', name: myName(), color: prof.color }];
+  NET.players = [{ pid: 'host', name: myName(), color: prof.color, doc: prof.doc || 'army' }];
   $('homeErr').textContent = 'กำลังสร้างห้อง…';
   let peer;
   try { peer = new Peer(PREFIX + NET.code, peerOpts()); } catch (e) { $('homeErr').textContent = 'ระบบออนไลน์ใช้งานไม่ได้'; return; }
@@ -2214,11 +2821,12 @@ function hostRecv(conn, d){
     if (phase !== 'menu'){ conn.send({ t: 'deny', msg: 'เกมในห้องนี้เริ่มไปแล้ว รอรอบหน้านะ' }); setTimeout(() => conn.close(), 500); return; }
     if (NET.players.length >= MAX_PLAYERS && !NET.players.some(p => p.pid === pid)){ conn.send({ t: 'deny', msg: 'ห้องเต็มแล้ว' }); setTimeout(() => conn.close(), 500); return; }
     NET.conns.set(pid, conn);
-    if (!NET.players.some(p => p.pid === pid)) NET.players.push({ pid, name: clean(d.name) || 'ผู้เล่น', color: freeColor(Number.isInteger(d.color) ? d.color : -1) });
+    if (!NET.players.some(p => p.pid === pid)) NET.players.push({ pid, name: clean(d.name) || 'ผู้เล่น', color: freeColor(Number.isInteger(d.color) ? d.color : -1), doc: DOCS[d.doc] ? d.doc : 'army' });
     NET.pushLobby(); sfx('chat');
     return;
   }
   if (!NET.conns.has(pid)) return;
+  if (d.t === 'doc' && phase === 'menu'){ const p = NET.players.find(p => p.pid === pid); if (p && DOCS[d.doc]){ p.doc = d.doc; NET.pushLobby(); } return; }
   if (d.t === 'color' && phase === 'menu'){ const p = NET.players.find(p => p.pid === pid); if (p && Number.isInteger(d.color) && d.color >= 0 && d.color < COLORS.length && !NET.players.some(q => q.color === d.color)) { p.color = d.color; NET.pushLobby(); } return; }
   if (d.t === 'c' && (phase === 'spawn' || phase === 'play')){ const n = nations.find(n => n.pid === pid); if (n) handleCmd(n.id, d.c); }
 }
@@ -2243,7 +2851,7 @@ function joinRoom(code){
     NET.me = id;
     const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
     NET.host = conn;
-    conn.on('open', () => { clearTimeout(to); conn.send({ t: 'hello', name: myName(), color: prof.color }); });
+    conn.on('open', () => { clearTimeout(to); conn.send({ t: 'hello', name: myName(), color: prof.color, doc: prof.doc || 'army' }); });
     conn.on('data', clientRecv);
     conn.on('close', () => { if (NET.role === 'client'){ toast('การเชื่อมต่อกับโฮสต์หลุด', 'bad', 5000); goHome('โฮสต์ปิดห้องหรือการเชื่อมต่อหลุด'); } });
   });
@@ -2268,11 +2876,12 @@ function startGame(){
   const st = Object.assign({}, settings);
   const infos = [];
   const used = new Set();
-  NET.players.forEach((p, i) => { infos.push({ id: i + 1, name: p.name, color: COLORS[p.color], bot: false, pid: p.pid }); used.add(p.color); });
+  NET.players.forEach((p, i) => { infos.push({ id: i + 1, name: p.name, color: COLORS[p.color], bot: false, pid: p.pid, doc: DOCS[p.doc] ? p.doc : 'army' }); used.add(p.color); });
   const names = BOT_NAMES.slice().sort(() => Math.random() - .5);
   const cols = COLORS.map((c, i) => i).filter(i => !used.has(i)).sort(() => Math.random() - .5);
   const nb = Math.min(st.bots, 16 - infos.length);
-  for (let k = 0; k < nb; k++) infos.push({ id: infos.length + 1, name: names[k], color: COLORS[cols[k % cols.length]], bot: true, pid: null });
+  const dk = Object.keys(DOCS);
+  for (let k = 0; k < nb; k++) infos.push({ id: infos.length + 1, name: names[k], color: COLORS[cols[k % cols.length]], bot: true, pid: null, doc: dk[Math.floor(Math.random() * dk.length)] });
   if (NET.role === 'host') NET.bcast({ t: 'start', seed: seedV, settings: st, nations: infos });
   setupGame(seedV, st, infos, 1);
   if (NET.role !== 'solo') spawnEnd = tick + 200;
@@ -2291,7 +2900,7 @@ function lobbyRender(){
   const host = NET.role !== 'client';
   $('lobTitle').textContent = NET.role === 'solo' ? 'เล่นกับบอท' : 'ห้องเล่นกับเพื่อน';
   $('roomBox').hidden = NET.role === 'solo';
-  if (NET.role === 'solo') NET.players = [{ pid: 'local', name: myName(), color: prof.color }];
+  if (NET.role === 'solo') NET.players = [{ pid: 'local', name: myName(), color: prof.color, doc: prof.doc || 'army' }];
   if (NET.role !== 'solo'){
     $('rcode').textContent = NET.code;
     const url = joinUrl();
@@ -2301,7 +2910,7 @@ function lobbyRender(){
     }
   }
   $('pcount').textContent = NET.role === 'solo' ? '' : `(${NET.players.length}/${MAX_PLAYERS})`;
-  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b><span class="tagx">${i === 0 && NET.role !== 'solo' ? '👑 โฮสต์' : p.pid === NET.me ? 'คุณ' : ''}</span></div>`).join('')
+  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b> <span title="${DOCS[p.doc || 'army'].nm}">${DOCS[p.doc || 'army'].ic}</span><span class="tagx">${i === 0 && NET.role !== 'solo' ? '👑 โฮสต์' : p.pid === NET.me ? 'คุณ' : ''}</span></div>`).join('')
     + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ×${settings.bots}<span class="tagx">🤖</span></div>` : '');
   const mine = NET.players.find(p => p.pid === NET.me);
   colorPicker($('lcolors'), mine ? mine.color : prof.color, new Set(NET.players.filter(p => p.pid !== NET.me).map(p => p.color)), i => {
@@ -2309,6 +2918,9 @@ function lobbyRender(){
     if (NET.role === 'client') NET.send({ t: 'color', color: i });
     else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.color = i; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
   });
+  const myDoc = (mine && mine.doc) || prof.doc || 'army';
+  $('ldocs').innerHTML = Object.entries(DOCS).map(([k, d]) => `<button class="btn doc${k === myDoc ? ' on' : ''}" data-d="${k}" title="${d.tip}"><span>${d.ic}</span>${d.nm}</button>`).join('');
+  $('docTip').textContent = '— ' + DOCS[myDoc].tip;
   document.querySelectorAll('#sets .seg').forEach(seg => {
     const k = seg.dataset.k, v = settings[k];
     seg.classList.toggle('ro', !host);
@@ -2351,7 +2963,7 @@ prof.color = clamp(prof.color | 0, 0, COLORS.length - 1);
 homeRender();
 demoMap();
 if (URLP.get('room')){ $('jcode').value = URLP.get('room').slice(0, 4).toUpperCase(); $('homeErr').textContent = 'ใส่ชื่อแล้วกด "เข้าร่วม" เพื่อเข้าห้อง ' + $('jcode').value; }
-window.__fl = { get nations(){ return nations; }, get W(){ return W; }, get view(){ return view; }, get adj(){ return adj; }, get owner(){ return owner; }, get NN(){ return NN; }, get phase(){ return phase; }, get myId(){ return myId; }, get buildings(){ return buildings; }, get units(){ return units; }, get missiles(){ return missiles; }, get falloutUntil(){ return falloutUntil; }, get tick(){ return tick; }, cmd: c => cmd(c), get terrain(){ return terrain; }, get coastList(){ return coastList; } };
+window.__fl = { get nations(){ return nations; }, get W(){ return W; }, get view(){ return view; }, get adj(){ return adj; }, get owner(){ return owner; }, get NN(){ return NN; }, get phase(){ return phase; }, get myId(){ return myId; }, get buildings(){ return buildings; }, get units(){ return units; }, get missiles(){ return missiles; }, get falloutUntil(){ return falloutUntil; }, get tick(){ return tick; }, cmd: c => cmd(c), get terrain(){ return terrain; }, get coastList(){ return coastList; }, get crates(){ return crates; }, get wev(){ return wev; }, setEv(t, r){ evNext = t; evForce = r; } };
 requestAnimationFrame(frame);
 })();
 </script>
