@@ -3,336 +3,670 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="theme-color" content="#0a1622">
 <title>แนวหน้า — เกมยึดดินแดน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#0d1b2a;--panel:rgba(13,27,42,.86);--line:rgba(255,255,255,.14);--ink:#eef3f8;--mute:#9fb1c4;--act:#ffb547;--bad:#ff5d5d;--ok:#5ddf8a;--ui:'IBM Plex Sans Thai',Tahoma,sans-serif}
-*{box-sizing:border-box}
+/* VOICE: a war-room table map at night — calm glass instruments over a vivid, living continent
+   COLOUR: deep navy sea #0a1622, frosted glass panels, one amber command colour #ffb547, nation colours carry the map
+   TYPE: Bai Jamjuree for numbers and titles, IBM Plex Sans Thai for everything you read */
+:root{--bg:#0a1622;--glass:rgba(12,24,38,.78);--glass2:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--ink:#eef3f8;--mute:#93a6ba;--dim:#62788e;--act:#ffb547;--act2:#ff9a1f;--bad:#ff5d6c;--ok:#4fdc8e;--ally:#5fc8ff;--ui:'IBM Plex Sans Thai',Tahoma,sans-serif;--num:'Bai Jamjuree','IBM Plex Sans Thai',sans-serif;--r:14px}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-canvas#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#top{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:18px;padding:8px 16px;align-items:center;white-space:nowrap}
-#top .k{color:var(--mute);font-size:12px;display:block;line-height:1.1}
-#top .v{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
-#tbar{width:120px;height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:3px}
-#tbar i{display:block;height:100%;background:var(--act);width:0}
-#board{position:fixed;top:10px;right:10px;width:200px;padding:8px 10px;font-size:13px}
-#board h3{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.04em}
-#board .row{display:flex;align-items:center;gap:6px;padding:2px 0;font-variant-numeric:tabular-nums}
-#board .row.me{font-weight:700}
-#board .row.dead{opacity:.35;text-decoration:line-through}
-#board .sw{width:10px;height:10px;border-radius:3px;flex:none}
-#board .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#board .pc{color:var(--mute);width:42px;text-align:right}
-#bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 16px;display:flex;gap:16px;align-items:center;white-space:nowrap}
-#bottom label{color:var(--mute);font-size:12px}
-#ratio{width:180px;accent-color:var(--act)}
-#ratioV{font-weight:700;width:46px;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
-#sendV{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
-.btn{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
-.btn:hover{background:rgba(255,255,255,.16)}
-.btn.on{background:var(--act);color:#1b1206;border-color:var(--act);font-weight:700}
-.btn.big{font-size:18px;padding:12px 28px;background:var(--act);color:#1b1206;border:0;font-weight:700;border-radius:10px}
-.btn.big:hover{filter:brightness(1.08)}
-#atks{position:fixed;left:10px;bottom:12px;padding:8px 10px;font-size:13px;min-width:170px}
-#atks h3{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600}
-#atks .a{display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
-#atks .a b{margin-left:auto}
-#zoom{position:fixed;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-#zoom .btn{width:38px;height:38px;padding:0;font-size:20px;background:var(--panel)}
-#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);padding:8px 16px;font-weight:600;pointer-events:none;transition:opacity .3s;opacity:0}
-#toast.show{opacity:1}
-#hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);padding:10px 20px;font-size:17px;font-weight:600;pointer-events:none;border-color:var(--act)}
-.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.55);z-index:10;padding:16px}
-.card{width:min(460px,100%);padding:24px 26px;max-height:100%;overflow:auto}
-.card h1{margin:0;font-size:34px;letter-spacing:.02em}
-.card h1 span{color:var(--act)}
-.card p.sub{margin:4px 0 18px;color:var(--mute)}
-.field{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}
-.field label{color:var(--mute)}
-.field input[type=text]{font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:190px}
-.seg{display:flex;gap:4px}
-.seg .btn{padding:5px 10px;font-size:14px}
-.how{margin:16px 0 18px;padding:10px 14px;background:rgba(255,255,255,.05);border-radius:8px;font-size:13.5px;color:var(--mute)}
-.how b{color:var(--ink)}
-.how ul{margin:4px 0 0;padding-left:18px}
-.center{text-align:center}
-#endT{font-size:38px;margin:0 0 6px}
-#endS{color:var(--mute);margin:0 0 20px}
-@media (max-width:760px){
-  #board{width:150px;font-size:12px;top:auto;bottom:118px}
-  #board .pc{width:36px}
-  #top{gap:10px;padding:6px 10px;top:8px}
-  #top .v{font-size:15px}
-  #tbar{width:70px}
-  #bottom{flex-wrap:wrap;justify-content:center;gap:8px 12px;width:calc(100% - 20px);bottom:8px}
-  #ratio{width:140px}
-  #atks{bottom:auto;top:60px;left:56px;font-size:12px;min-width:0}
-  #toast,#hint{top:auto;bottom:150px;white-space:nowrap;font-size:14px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,button,select{font:inherit;color:inherit}
+canvas#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas#map.aim{cursor:crosshair}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(3,8,14,.55));z-index:1}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn{background:var(--glass2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;transition:background .15s,transform .1s,border-color .15s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.13);border-color:var(--line2)}
+.btn:active{transform:scale(.97)}
+.btn.on{background:var(--act);color:#201300;border-color:var(--act);font-weight:700}
+.btn.pri{background:linear-gradient(180deg,#ffc56a,#ff9f2a);color:#201300;border:0;font-weight:700;box-shadow:0 6px 20px rgba(255,160,40,.35)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.big{font-size:18px;padding:13px 26px;border-radius:12px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;display:flex;padding:18px;z-index:20;overflow:auto}
+.screen>*{margin:auto}
+.screen.dim{background:radial-gradient(ellipse at center,rgba(5,12,20,.35),rgba(5,12,20,.8))}
+#home .wrap{width:min(980px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.logo{font-family:var(--num);font-weight:700;font-size:clamp(54px,9vw,104px);line-height:.95;letter-spacing:-.01em;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.logo span{background:linear-gradient(180deg,#ffd38a,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:18px;color:#cfdbe7;margin:14px 0 22px;max-width:30em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.feats li{background:rgba(10,22,34,.65);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#d7e2ec;backdrop-filter:blur(6px)}
+.card{padding:22px 24px}
+.card h2{margin:0 0 14px;font-family:var(--num);font-size:22px}
+.lbl{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 6px;font-weight:600;letter-spacing:.02em}
+.inp{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .15s}
+.inp:focus{border-color:var(--act)}
+.colors{display:flex;flex-wrap:wrap;gap:7px}
+.colors button{width:28px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .1s}
+.colors button:hover{transform:scale(1.1)}
+.colors button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.colors button.taken{opacity:.18;pointer-events:none}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.row2{display:flex;gap:8px}
+.row2 .inp{flex:1;text-transform:uppercase;letter-spacing:.3em;font-family:var(--num);font-weight:700;text-align:center}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:4px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:var(--bad);font-size:13.5px;min-height:1.2em;margin-top:8px}
+details.how{margin-top:16px;font-size:13.5px;color:var(--mute)}
+details.how summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.how ul{margin:8px 0 0;padding-left:18px}
+details.how b{color:var(--ink)}
+
+#lobby .wrap{width:min(940px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lobhead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lobhead h2{margin:0;font-family:var(--num);font-size:28px}
+.room{display:flex;gap:16px;align-items:center}
+.room .code{font-family:var(--num);font-weight:700;font-size:44px;letter-spacing:.18em;line-height:1;color:var(--act)}
+.room .qr{background:#fff;border-radius:10px;padding:6px;width:112px;height:112px;flex:none}
+.room .qr img,.room .qr svg{width:100%;height:100%;display:block}
+.room small{color:var(--mute);display:block;margin-top:4px}
+.plist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:10px}
+.pl .sw{width:16px;height:16px;border-radius:5px}
+.pl .tagx{margin-left:auto;font-size:12px;color:var(--mute)}
+.pl.me{outline:1px solid var(--line2)}
+.set{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+.set>label{color:var(--mute);font-size:13.5px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg .btn{padding:5px 10px;font-size:13.5px;border-radius:8px}
+.seg.ro .btn:not(.on){display:none}
+.seg.ro .btn{pointer-events:none}
+.lobfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wait{color:var(--mute)}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#hud>*{pointer-events:auto}
+#me{position:fixed;top:10px;left:10px;padding:10px 14px;width:250px}
+#me .nm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
+#me .nm .sw{width:14px;height:14px}
+#me .big{font-family:var(--num);font-weight:700;font-size:28px;line-height:1}
+#me .big small{font-size:14px;color:var(--mute);font-weight:600}
+.bar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin:6px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a1f,#ffd38a);border-radius:4px;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px;color:var(--mute)}
+.stats b{display:block;color:var(--ink);font-family:var(--num);font-size:15px}
+#banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:600;text-align:center;white-space:nowrap}
+#banner b{color:var(--act);font-family:var(--num)}
+#board{position:fixed;top:10px;right:10px;width:230px;padding:10px 10px 8px;max-height:calc(100% - 260px);overflow:auto}
+.ptitle{font-size:11.5px;color:var(--mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 6px}
+#rows .r{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:13px}
+#rows .r:hover{background:rgba(255,255,255,.07)}
+#rows .r.me{background:rgba(255,181,71,.12)}
+#rows .r.dead{opacity:.35}
+#rows .r .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rows .r .p{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums;color:#cfdbe7}
+#rows .r .i{font-size:11px}
+#rows .r .rk{width:16px;color:var(--dim);font-family:var(--num);font-size:12px;text-align:right}
+#bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 12px;display:flex;gap:14px;align-items:center}
+.ratio{display:flex;flex-direction:column;gap:2px;min-width:190px}
+.ratio .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.ratio .t b{color:var(--ink);font-family:var(--num);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
+.sep{width:1px;align-self:stretch;background:var(--line)}
+.tools{display:flex;gap:6px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 10px;min-width:64px;font-size:12px;line-height:1.2}
+.tool .ic{font-size:20px;line-height:1}
+.tool .c{font-family:var(--num);color:var(--act);font-weight:600}
+.tool.on{background:rgba(255,181,71,.18);border-color:var(--act)}
+.tool.cant .c{color:var(--dim)}
+#speed .btn{padding:6px 9px;font-family:var(--num);font-weight:600}
+#ops{position:fixed;left:10px;bottom:12px;padding:10px 12px;width:220px}
+#ops .o{display:flex;align-items:center;gap:7px;font-size:13px;padding:3px 0}
+#ops .o b{margin-left:auto;font-family:var(--num)}
+#ops .o button{background:none;border:0;color:var(--mute);cursor:pointer;padding:0 2px;font-size:15px}
+#ops .o button:hover{color:var(--bad)}
+#chat{position:fixed;right:10px;bottom:12px;width:280px;padding:10px}
+#msgs{max-height:150px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:2px;margin-bottom:8px;user-select:text;-webkit-user-select:text}
+#msgs .m b{font-weight:700}
+#msgs .m.sys{color:var(--mute);font-style:italic}
+#emos{display:flex;gap:2px;margin-bottom:6px}
+#emos button{background:none;border:0;font-size:20px;cursor:pointer;padding:2px 3px;border-radius:6px;transition:transform .1s}
+#emos button:hover{transform:scale(1.2);background:rgba(255,255,255,.08)}
+#chatIn{width:100%;padding:7px 10px;font-size:13.5px}
+#zoom{position:fixed;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+#zoom .btn{width:40px;height:40px;padding:0;font-size:18px;background:var(--glass);backdrop-filter:blur(8px)}
+#toasts{position:fixed;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:8}
+.toast{padding:7px 16px;font-weight:600;font-size:14px;animation:tin .25s ease-out;transition:opacity .4s,transform .4s;pointer-events:auto}
+.toast.bad{color:#ffb3ba;border-color:rgba(255,93,108,.5)}
+.toast.good{color:#bdf5d4;border-color:rgba(79,220,142,.5)}
+.toast.out{opacity:0;transform:translateY(-8px)}
+.toast.req{display:flex;gap:10px;align-items:center;border-color:var(--ally)}
+.toast.req .btn{padding:4px 10px;font-size:13px}
+@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+#tip{position:fixed;pointer-events:none;padding:7px 11px;font-size:13px;z-index:9;white-space:nowrap;transform:translate(14px,14px)}
+#tip .h{display:flex;align-items:center;gap:6px;font-weight:700}
+#tip .s{color:var(--mute);font-size:12px}
+#tip .a{color:var(--act);font-size:12px;font-weight:600}
+#ctx{position:fixed;z-index:15;padding:10px;width:230px}
+#ctx .h{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 2px 2px}
+#ctx .s{color:var(--mute);font-size:12.5px;margin:0 2px 8px}
+#ctx .btn{display:block;width:100%;text-align:left;margin-top:5px;font-size:14px}
+#dead{position:fixed;top:62px;left:50%;transform:translateX(-50%);padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:7}
+#end .card{width:min(460px,100%);text-align:center;padding:30px 28px}
+#endT{font-family:var(--num);font-size:46px;margin:0;line-height:1.1}
+#endS{color:var(--mute);margin:8px 0 18px}
+.estats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.estats div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 4px;font-size:12px;color:var(--mute)}
+.estats b{display:block;font-family:var(--num);font-size:22px;color:var(--ink)}
+#endBtns{display:flex;flex-direction:column;gap:8px;align-items:center}
+#mute{position:fixed;left:10px;top:calc(50% + 116px);width:40px;height:40px;padding:0;background:var(--glass);z-index:5}
+
+@media (max-width:860px){
+  #home .wrap{grid-template-columns:1fr;gap:14px}
+  .feats{display:none}
+  .logo{font-size:60px}
+  .tag{font-size:16px;margin:10px 0 14px}
+  #lobby .wrap{grid-template-columns:1fr}
+  .room .code{font-size:34px}
+  #me{width:auto;padding:7px 10px;top:8px;left:8px}
+  #me .big{font-size:20px}
+  #me .stats{display:none}
+  #me .bar{margin:4px 0 0;width:130px}
+  #board{top:8px;right:8px;width:150px;max-height:40vh;padding:6px}
+  #rows .r{font-size:11.5px;padding:2px 4px;gap:5px}
+  #rows .r .rk{display:none}
+  #banner{top:auto;bottom:150px;font-size:13px;padding:6px 12px}
+  #bar{bottom:8px;left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
+  .ratio{min-width:0;flex:1 1 100%}
+  .sep{display:none}
+  .tool{min-width:54px;padding:4px 6px}
+  #ops{bottom:auto;top:auto;left:8px;width:170px;bottom:172px;padding:7px 9px}
+  #chat{width:200px;bottom:172px;right:8px;padding:7px}
+  #chat.fold #msgs,#chat.fold #chatIn{display:none}
+  #msgs{max-height:90px}
+  #zoom{top:auto;bottom:250px;transform:none;left:auto;right:8px}
+  #zoom .btn{width:36px;height:36px}
+  #mute{top:auto;bottom:250px;left:8px;width:36px;height:36px}
+  #toasts{top:auto;bottom:190px}
+  #tip{display:none}
 }
 </style>
 </head>
 <body>
 <canvas id="map"></canvas>
+<div id="vig"></div>
 
-<div id="zoom" hidden>
-  <button class="btn" id="zin" title="ซูมเข้า">+</button>
-  <button class="btn" id="zout" title="ซูมออก">−</button>
-  <button class="btn" id="zfit" title="พอดีจอ" style="font-size:15px">⤢</button>
-</div>
-
-<div id="top" class="panel" hidden>
-  <div><span class="k">กำลังพล</span><span class="v" id="tTroops">0</span><div id="tbar"><i></i></div></div>
-  <div><span class="k">รายได้/วิ</span><span class="v" id="tInc">0</span></div>
-  <div><span class="k">ดินแดน</span><span class="v" id="tLand">0%</span></div>
-  <div><span class="k">เวลา</span><span class="v" id="tTime">0:00</span></div>
-</div>
-
-<div id="board" class="panel" hidden><h3>อันดับ</h3><div id="rows"></div></div>
-<div id="atks" class="panel" hidden><h3>การโจมตีของคุณ</h3><div id="alist"></div></div>
-
-<div id="bottom" class="panel" hidden>
-  <div>
-    <label for="ratio">ส่งกำลัง</label>
-    <input type="range" id="ratio" min="5" max="100" step="5" value="30">
-    <span id="ratioV">30%</span>
-    <div id="sendV">= 0 นาย</div>
-  </div>
-  <div class="seg" id="speed">
-    <button class="btn" data-s="0">⏸</button>
-    <button class="btn on" data-s="1">1×</button>
-    <button class="btn" data-s="2">2×</button>
-    <button class="btn" data-s="4">4×</button>
-  </div>
-</div>
-
-<div id="hint" class="panel" hidden>แตะบนแผ่นดินเพื่อเลือกจุดเริ่มต้นของคุณ</div>
-<div id="toast" class="panel"></div>
-
-<div id="menu" class="overlay">
-  <div class="card panel">
-    <h1>แนว<span>หน้า</span></h1>
-    <p class="sub">เกมยึดดินแดนแบบเรียลไทม์ ขยายพรมแดน ผลักแนวหน้า ครองทั้งทวีป</p>
-    <div class="field"><label for="pname">ชื่อประเทศ</label><input type="text" id="pname" maxlength="14" value="ไทยแลนด์"></div>
-    <div class="field"><label>จำนวนคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="4">4</button><button class="btn on" data-v="7">7</button><button class="btn" data-v="11">11</button><button class="btn" data-v="15">15</button></div></div>
-    <div class="field"><label>ความยาก</label><div class="seg" data-k="diff"><button class="btn" data-v="0.75">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.3">ยาก</button></div></div>
-    <div class="field"><label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div></div>
-    <div class="how">
-      <b>วิธีเล่น</b>
-      <ul>
-        <li>เลือกจุดเกิด แล้ว<b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก</li>
-        <li>แถบ <b>ส่งกำลัง</b> กำหนดว่าส่งกี่ % ของกำลังพลที่มี (คีย์ลัด 1–9, 0 = 100%)</li>
-        <li>ดินแดนยิ่งใหญ่ กำลังพลยิ่งโตเร็ว แต่ศัตรูที่มีทหารหนาแน่นจะบุกยาก</li>
-        <li>ป่า 🌲 และภูเขา ⛰ ใช้ทหารมากกว่าที่ราบ — ทะเลข้ามไม่ได้</li>
-        <li>45 วินาทีแรกบอทจะยังไม่บุกใคร รีบขยายดินแดนให้ได้มากที่สุด</li>
-        <li>ยึดแผ่นดิน 75% หรือกำจัดคู่แข่งทั้งหมดเพื่อชนะ</li>
+<!-- ============ HOME ============ -->
+<section id="home" class="screen dim">
+  <div class="wrap">
+    <div>
+      <h1 class="logo">แนว<span>หน้า</span></h1>
+      <p class="tag">เกมยึดดินแดนแบบเรียลไทม์ ผลักแนวหน้า ส่งเรือข้ามทะเล สร้างเมือง จับมือเป็นพันธมิตร แล้วครองทั้งโลกกับเพื่อนของคุณ</p>
+      <ul class="feats">
+        <li>⚔️ แนวหน้าแบบเรียลไทม์</li><li>🌐 เล่นออนไลน์กับเพื่อน 8 คน</li><li>⛵ ยกพลขึ้นบก</li><li>🏙️ เมืองและป้อม</li><li>🚀 ขีปนาวุธ</li><li>🤝 พันธมิตรและทรยศ</li><li>💬 แชทและอีโมจิ</li>
       </ul>
     </div>
-    <div class="center"><button class="btn big" id="start">เริ่มเกม</button></div>
+    <div class="glass card">
+      <label class="lbl" for="pname" style="margin-top:0">ชื่อประเทศของคุณ</label>
+      <input class="inp" id="pname" maxlength="14" placeholder="เช่น สยามใหม่" autocomplete="off">
+      <label class="lbl">สีประจำชาติ</label>
+      <div class="colors" id="pcolors"></div>
+      <div class="stack">
+        <button class="btn pri big" id="bSolo">เล่นกับบอท</button>
+        <button class="btn big" id="bHost">🌐 สร้างห้องเล่นกับเพื่อน</button>
+        <div class="or">หรือเข้าห้องเพื่อน</div>
+        <div class="row2"><input class="inp" id="jcode" maxlength="4" placeholder="รหัส" autocomplete="off"><button class="btn" id="bJoin">เข้าร่วม</button></div>
+      </div>
+      <div class="err" id="homeErr"></div>
+      <details class="how">
+        <summary>วิธีเล่น</summary>
+        <ul>
+          <li><b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก แถบด้านล่างกำหนดว่าส่งกี่ % (คีย์ 1–9, 0 = 100%)</li>
+          <li>แตะดินแดนที่อยู่<b>ข้ามทะเล</b> ระบบจะส่งเรือยกพลขึ้นบกให้อัตโนมัติ</li>
+          <li>ทหารเพิ่มตามขนาดดินแดน แต่ยิ่งใกล้เต็มยิ่งโตช้า ส่งไปรบไว้ดีกว่าเก็บ</li>
+          <li>ทองใช้สร้าง <b>🏙 เมือง</b> (เพิ่มเพดานทหารและรายได้) <b>🏰 ป้อม</b> (ศัตรูบุกยากขึ้น 2 เท่า) และ <b>🚀 ขีปนาวุธ</b> (ต้องมีเมือง)</li>
+          <li>คลิกขวา/กดค้าง บนประเทศอื่นเพื่อขอเป็น<b>พันธมิตร</b> ส่งทหารช่วย หรือยกเลิกพันธมิตร</li>
+          <li>ป่าและภูเขาบุกยากกว่าที่ราบ — ชนะเมื่อยึดแผ่นดินได้ตามเป้า หรือเหลือแต่พันธมิตร</li>
+        </ul>
+      </details>
+    </div>
   </div>
-</div>
+</section>
 
-<div id="end" class="overlay" hidden>
-  <div class="card panel center">
-    <h2 id="endT">ชนะ!</h2>
+<!-- ============ LOBBY ============ -->
+<section id="lobby" class="screen dim" hidden>
+  <div class="wrap">
+    <div class="lobhead">
+      <h2 id="lobTitle">ตั้งค่าเกม</h2>
+      <button class="btn ghost" id="bLeave">← ออก</button>
+    </div>
+    <div class="glass card">
+      <div class="room" id="roomBox" hidden>
+        <div class="qr" id="qr"></div>
+        <div>
+          <div class="ptitle" style="margin:0 0 4px">รหัสห้อง</div>
+          <div class="code" id="rcode">----</div>
+          <small>ให้เพื่อนสแกน QR หรือกรอกรหัสในหน้าแรก</small>
+          <button class="btn" id="bCopy" style="margin-top:8px;padding:5px 10px;font-size:13px">คัดลอกลิงก์</button>
+        </div>
+      </div>
+      <div class="ptitle" style="margin-top:16px">ผู้เล่น <span id="pcount"></span></div>
+      <div class="plist" id="plist"></div>
+      <label class="lbl">เปลี่ยนสีของคุณ</label>
+      <div class="colors" id="lcolors"></div>
+    </div>
+    <div class="glass card">
+      <h2>กติกา</h2>
+      <div class="set" id="sets">
+        <label>บอทคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="0">0</button><button class="btn" data-v="3">3</button><button class="btn on" data-v="6">6</button><button class="btn" data-v="10">10</button><button class="btn" data-v="15">15</button></div>
+        <label>ความเก่งบอท</label><div class="seg" data-k="diff"><button class="btn" data-v="0.7">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.35">โหด</button></div>
+        <label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div>
+        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button></div>
+        <label>สงบศึกตอนเริ่ม</label><div class="seg" data-k="peace"><button class="btn" data-v="0">ไม่มี</button><button class="btn on" data-v="45">45 วิ</button><button class="btn" data-v="90">90 วิ</button><button class="btn" data-v="180">3 นาที</button></div>
+        <label>เป้าหมายชนะ</label><div class="seg" data-k="win"><button class="btn" data-v="0.6">60%</button><button class="btn on" data-v="0.8">80%</button><button class="btn" data-v="1">ทั้งหมด</button></div>
+      </div>
+    </div>
+    <div class="lobfoot">
+      <span class="wait" id="lobWait"></span>
+      <button class="btn pri big" id="bStart">เริ่มเกม ⚔️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <div id="me" class="glass">
+    <div class="nm"><span class="sw" id="meSw"></span><span id="meName"></span></div>
+    <div class="big num" id="meTroops">0</div>
+    <div class="bar"><i id="meBar"></i></div>
+    <div class="stats">
+      <div>ทหาร/วิ<b id="meInc">0</b></div>
+      <div>ทอง 🪙<b id="meGold">0</b></div>
+      <div>ดินแดน<b id="meLand">0%</b></div>
+    </div>
+  </div>
+  <div id="banner" class="glass" hidden></div>
+  <div id="board" class="glass"><div class="ptitle">อันดับ · <span id="clock" class="num">0:00</span></div><div id="rows"></div></div>
+  <div id="bar" class="glass">
+    <div class="ratio">
+      <div class="t"><span>ส่งกำลัง</span><b id="ratioV">30%</b></div>
+      <input type="range" id="ratio" min="5" max="100" step="5" value="30">
+      <div class="t"><span id="sendV" class="num">0 นาย</span><span id="modeV"></span></div>
+    </div>
+    <div class="sep"></div>
+    <div class="tools">
+      <button class="btn tool" data-t="city" title="สร้างเมือง (C)"><span class="ic">🏙️</span>เมือง<span class="c" id="cCity">0</span></button>
+      <button class="btn tool" data-t="fort" title="สร้างป้อม (F)"><span class="ic">🏰</span>ป้อม<span class="c" id="cFort">0</span></button>
+      <button class="btn tool" data-t="nuke" title="ยิงขีปนาวุธ (N)"><span class="ic">🚀</span>มิสไซล์<span class="c" id="cNuke">0</span></button>
+    </div>
+    <div class="sep" id="speedSep"></div>
+    <div class="seg" id="speed">
+      <button class="btn" data-s="0" title="หยุด (Space)">❚❚</button>
+      <button class="btn on" data-s="1">1×</button>
+      <button class="btn" data-s="2">2×</button>
+      <button class="btn" data-s="4">4×</button>
+    </div>
+  </div>
+  <div id="ops" class="glass" hidden><div class="ptitle">ปฏิบัติการ</div><div id="opl"></div></div>
+  <div id="chat" class="glass" hidden>
+    <div class="ptitle" id="chatHead" style="cursor:pointer">แชท</div>
+    <div id="msgs"></div>
+    <div id="emos"></div>
+    <input class="inp" id="chatIn" maxlength="80" placeholder="พิมพ์ข้อความ… (Enter)" autocomplete="off">
+  </div>
+  <div id="zoom">
+    <button class="btn" id="zin" title="ซูมเข้า">＋</button>
+    <button class="btn" id="zout" title="ซูมออก">－</button>
+    <button class="btn" id="zme" title="ไปที่ประเทศของฉัน">◎</button>
+    <button class="btn" id="zfit" title="ทั้งแผนที่">⤢</button>
+    <button class="btn" id="bExit" title="ออกจากเกม">⏏</button>
+  </div>
+  <button class="btn" id="mute" title="เสียง">🔊</button>
+  <div id="dead" class="glass" hidden><span>💀 ประเทศของคุณถูกยึดแล้ว — กำลังชมเกม</span><button class="btn" id="bQuit2">ออก</button></div>
+</div>
+<div id="toasts"></div>
+<div id="tip" class="glass" hidden></div>
+<div id="ctx" class="glass" hidden></div>
+
+<!-- ============ END ============ -->
+<section id="end" class="screen dim" hidden>
+  <div class="glass card">
+    <h2 id="endT">ชัยชนะ</h2>
     <p id="endS"></p>
-    <button class="btn big" id="again">เล่นอีกครั้ง</button>
-    <div style="margin-top:12px"><button class="btn" id="watch">ดูแผนที่ต่อ</button></div>
+    <div class="estats"><div>เวลา<b id="eTime">0:00</b></div><div>อันดับ<b id="eRank">1</b></div><div>ดินแดนสูงสุด<b id="ePeak">0%</b></div></div>
+    <div id="endBtns">
+      <button class="btn pri big" id="bAgain">เล่นอีกครั้ง</button>
+      <button class="btn" id="bWatch">ดูแผนที่</button>
+      <button class="btn ghost" id="bHome">กลับหน้าแรก</button>
+    </div>
   </div>
-</div>
+</section>
 
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
 <script>
 (() => {
 'use strict';
 
-// ---------- helpers ----------
+/* =========================================================
+   helpers
+   ========================================================= */
 const $ = id => document.getElementById(id);
-let seed = (Date.now() ^ 0x9e3779b9) >>> 0;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f​-‏‪-‮]/g, '').trim().slice(0, n || 14);
+const fmt = n => { n = Math.max(0, n); return n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e4 ? Math.round(n/1e3)+'k' : n >= 1e3 ? (n/1e3).toFixed(1)+'k' : Math.floor(n)+''; };
+const clock = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const hexRgb = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let seed = 1;
 function rnd(){ seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
-const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e4 ? Math.round(n/1e3)+'k' : n >= 1e3 ? (n/1e3).toFixed(1)+'k' : Math.floor(n)+'';
-const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+let aiSeed = (Date.now() ^ 0x5bd1e995) >>> 0;   // gameplay randomness, host only, separate from map seed
+function arnd(){ aiSeed = (aiSeed + 0x6D2B79F5) >>> 0; let t = aiSeed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 
-// ---------- settings ----------
-const settings = { bots: 7, diff: 1, size: 'm' };
-document.querySelectorAll('.seg[data-k]').forEach(seg => {
-  seg.addEventListener('click', e => {
-    const b = e.target.closest('.btn'); if (!b) return;
-    seg.querySelectorAll('.btn').forEach(x => x.classList.toggle('on', x === b));
-    const k = seg.dataset.k; settings[k] = k === 'size' ? b.dataset.v : parseFloat(b.dataset.v);
-  });
-});
-
-// ---------- constants ----------
-const SIZES = { s: [150, 95], m: [210, 130], l: [290, 180] };
+/* =========================================================
+   constants
+   ========================================================= */
+const COLORS = ['#3d8bff','#ff4d5e','#ffc43d','#2ecc71','#a66bff','#ff8a3d','#1fd1e6','#ff5fb4','#9be03c','#c08a5a','#6270ff','#ecec6a','#e6e6f0','#8a3fb0','#2f8f6a','#5d7086'];
+const BOT_NAMES = ['อาณาจักรเหนือ','สหพันธ์ทราย','จักรวรรดิเหล็ก','สาธารณรัฐคลื่น','แคว้นภูผา','นครหมอก','ดินแดนอำพัน','สมาพันธ์ป่า','ราชรัฐเกลือ','เผ่าลมหนาว','อาณาจักรทอง','แคว้นดาวเหนือ','นครหินอ่อน','สหภาพบึง','จักรวรรดิไฟ','มหานครเงา','ราชอาณาจักรหยก'];
+const EMOJIS = ['👍','😂','😡','🤝','🔥','😱','💀','👋'];
+const SIZES = { s: [160, 100], m: [220, 136], l: [300, 186] };
 const T_WATER = 0, T_PLAIN = 1, T_FOREST = 2, T_MOUNT = 3;
-const TERRAIN_COST = [0, 1, 1.6, 2.6];
-const TICK = 100; // ms
-const PEACE = 450; // ticks (45 s) before bots attack other nations
-const COLORS = ['#3d8bff','#e94b4b','#f2c230','#3fc07a','#b05cf0','#ff8a3d','#22c4d6','#ff5fae','#8bd13b','#a07246','#6c7cff','#d6d63a','#e07070','#e4e4ee','#7c4a9c','#5d7086'];
-const BOT_NAMES = ['อาณาจักรเหนือ','สหพันธ์ทราย','จักรวรรดิเหล็ก','สาธารณรัฐคลื่น','แคว้นภูผา','นครหมอก','ดินแดนอำพัน','สมาพันธ์ป่า','ราชรัฐเกลือ','เผ่าลมหนาว','อาณาจักรทอง','แคว้นดาวเหนือ','นครหินอ่อน','สหภาพบึง','จักรวรรดิไฟ'];
+const TC = [0, 1, 1.7, 2.8];
+const T_NAME = ['ทะเล', 'ที่ราบ', 'ป่า', 'ภูเขา'];
+const TICK = 100;
+const SC = 4;                 // render sub-pixels per cell
+const PREFIX = 'frontline-th-v1-';
+const MAX_PLAYERS = 8;
+const BOAT_SPEED = 1.6;       // cells per tick
+const NUKE_R = 6;
 
-// ---------- state ----------
-let W, H, N, terrain, owner, elev, landCount;
-let nations = [];       // index 0 = neutral placeholder
-let attacks = [];
-let phase = 'menu';     // menu | spawn | play | over
-let speed = 1, tickAcc = 0, lastT = 0, ticks = 0;
-let me = 1, dirty = true, ended = false;
-const view = { s: 4, x: 0, y: 0 };
+/* =========================================================
+   state
+   ========================================================= */
+let W = 0, H = 0, N = 0, WT = .36;
+let EF = null, FF = null, DN = null;
+let terrain, elev, forest, owner, comp, compSize, coastList, landCount = 1;
+let nations = [], attacks = [], boats = [], buildings = [], missiles = [];
+let allies = new Set(), reqs = [];
+let tick = 0, phase = 'menu', spawnEnd = 0, peaceEnd = 0, winners = null;
+let myId = 0, NN = 1, adj = new Uint8Array(1);
+let settings = { bots: 6, diff: 1, size: 'm', style: 'c', peace: 45, win: .8 };
+let speed = 1, changes = [], bldDirty = false, allyDirty = false, nextId = 1;
+let lastTickAt = 0, peak = 0;
+const prof = Object.assign({ name: '', color: 0, mute: false }, load('frontline-prof') || {});
 
-// ---------- map generation ----------
+const allyKey = (a, b) => a < b ? a + ',' + b : b + ',' + a;
+const isAlly = (a, b) => a > 0 && b > 0 && allies.has(allyKey(a, b));
+const authority = () => NET.role !== 'client';
+
+/* =========================================================
+   map generation (deterministic from seed)
+   ========================================================= */
 function makeNoise(gw, gh){
-  const g = new Float32Array((gw+1)*(gh+1)); for (let i = 0; i < g.length; i++) g[i] = rnd();
-  return (x, y) => { // x,y in grid units
+  const g = new Float32Array((gw+2)*(gh+2)); for (let i = 0; i < g.length; i++) g[i] = rnd();
+  const s = gw + 2;
+  return (x, y) => {
     const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
     const sx = xf*xf*(3-2*xf), sy = yf*yf*(3-2*yf);
-    const a = g[yi*(gw+1)+xi], b = g[yi*(gw+1)+xi+1], c = g[(yi+1)*(gw+1)+xi], d = g[(yi+1)*(gw+1)+xi+1];
+    const a = g[yi*s+xi], b = g[yi*s+xi+1], c = g[(yi+1)*s+xi], d = g[(yi+1)*s+xi+1];
     return a + (b-a)*sx + (c-a)*sy + (a-b-c+d)*sx*sy;
   };
 }
 function fractal(oct, base){
-  const layers = []; for (let o = 0; o < oct; o++){ const f = base * (1<<o); layers.push([makeNoise(Math.ceil(f)+1, Math.ceil(f*H/W)+2), f, 1/(1<<o)]); }
-  return (x, y) => { let s = 0, t = 0; for (const [n, f, a] of layers){ s += n(x/W*f, y/W*f) * a; t += a; } return s / t; };
+  const L = [];
+  for (let o = 0; o < oct; o++){ const f = base * (1 << o); L.push([makeNoise(Math.ceil(f)+1, Math.ceil(f*H/W)+1), f, 1/(1 << o)]); }
+  return (x, y) => { let s = 0, t = 0; for (const [n, f, a] of L){ s += n(x/W*f, y/W*f) * a; t += a; } return s / t; };
 }
-function genMap(){
-  [W, H] = SIZES[settings.size]; N = W*H;
-  terrain = new Uint8Array(N); owner = new Uint8Array(N); elev = new Float32Array(N);
-  const hN = fractal(5, 3), fN = fractal(3, 5);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
-    const i = y*W+x;
-    const dx = (x/W - .5)*2, dy = (y/H - .5)*2;
-    const fall = Math.max(Math.abs(dx), Math.abs(dy))**3 * .55 + (dx*dx+dy*dy)*.12;
-    const e = hN(x, y) - fall;
-    elev[i] = e;
-    if (e < .36) terrain[i] = T_WATER;
-    else if (e > .66) terrain[i] = T_MOUNT;
-    else terrain[i] = fN(x, y) > .55 ? T_FOREST : T_PLAIN;
-  }
-  // keep only the largest landmass so everything is reachable
-  const comp = new Int32Array(N).fill(-1); let best = -1, bestSize = 0, cid = 0; const q = new Int32Array(N);
-  for (let i = 0; i < N; i++){
-    if (terrain[i] === T_WATER || comp[i] >= 0) continue;
-    let h = 0, t = 0; q[t++] = i; comp[i] = cid;
-    while (h < t){ const c = q[h++]; const cx = c % W;
-      for (const n of [c-W, c+W, cx>0?c-1:-1, cx<W-1?c+1:-1]) if (n >= 0 && n < N && comp[n] < 0 && terrain[n] !== T_WATER){ comp[n] = cid; q[t++] = n; } }
-    if (t > bestSize){ bestSize = t; best = cid; } cid++;
-  }
-  landCount = 0;
-  for (let i = 0; i < N; i++){ if (terrain[i] !== T_WATER && comp[i] !== best) terrain[i] = T_WATER; if (terrain[i] !== T_WATER) landCount++; }
-  if (landCount < N * .3) return genMap(); // too small, retry
-}
-
-// ---------- nations ----------
-function makeNation(id, name, color, bot){
-  return { id, name, color, rgb: hex(color), bot, troops: 0, cells: 0, alive: true, sx: 0, sy: 0, aiNext: 0, aggro: .3 + rnd()*.5, deadAt: 0 };
-}
-function claimSpawn(n, cx, cy){
-  const r = 3;
-  for (let y = cy-r; y <= cy+r; y++) for (let x = cx-r; x <= cx+r; x++){
-    if (x < 0 || y < 0 || x >= W || y >= H) continue;
-    const i = y*W+x;
-    if ((x-cx)**2 + (y-cy)**2 <= r*r+1 && terrain[i] !== T_WATER && owner[i] === 0) owner[i] = n.id;
-  }
-  n.troops = 600;
-}
-function spawnOk(x, y, minD){
-  if (terrain[y*W+x] === T_WATER || terrain[y*W+x] === T_MOUNT) return false;
-  for (const n of nations) if (n && n.spawn && Math.hypot(n.spawn[0]-x, n.spawn[1]-y) < minD) return false;
-  return true;
-}
-function placeBots(){
-  const minD0 = Math.sqrt(landCount / (nations.length)) * .9;
-  for (const n of nations){
-    if (!n || !n.bot) continue;
-    let minD = minD0, placed = false;
-    for (let tries = 0; !placed; tries++){
-      const x = Math.floor(rnd()*W), y = Math.floor(rnd()*H);
-      if (spawnOk(x, y, minD)){ n.spawn = [x, y]; claimSpawn(n, x, y); placed = true; }
-      if (tries % 300 === 299) minD *= .8;
+function genMap(seedV, size, style){
+  seed = seedV >>> 0;
+  [W, H] = SIZES[size] || SIZES.m; N = W*H;
+  const P = style === 'i' ? { thr: .5, base: 5.5, fall: .3, min: .18 } : style === 'p' ? { thr: .3, base: 2.2, fall: .8, min: .4 } : { thr: .38, base: 3, fall: .55, min: .3 };
+  WT = P.thr;
+  terrain = new Uint8Array(N); owner = new Uint8Array(N); elev = new Float32Array(N); forest = new Float32Array(N);
+  comp = new Int32Array(N); compSize = [];
+  for (let attempt = 0; attempt < 30; attempt++){
+    const hN = fractal(5, P.base), fN = fractal(3, 5), rN = fractal(2, 8);
+    EF = (x, y) => {
+      const dx = (x/W - .5)*2, dy = (y/H - .5)*2;
+      const fall = Math.max(Math.abs(dx), Math.abs(dy))**3 * P.fall + (dx*dx + dy*dy) * .12;
+      let e = hN(x, y) - fall;
+      if (e > P.thr + .1) e += Math.max(0, (1 - Math.abs(rN(x, y) - .5) * 2) - .75) * .45;   // mountain ranges
+      return e;
+    };
+    FF = fN;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+      const i = y*W+x, e = EF(x, y);
+      elev[i] = e; forest[i] = fN(x, y);
+      terrain[i] = e < P.thr ? T_WATER : e > P.thr + .29 ? T_MOUNT : forest[i] > .56 ? T_FOREST : T_PLAIN;
+      if (x === 0 || y === 0 || x === W-1 || y === H-1){ terrain[i] = T_WATER; elev[i] = Math.min(e, P.thr - .05); }
     }
+    // components: drop specks, keep islands
+    comp.fill(-1); compSize.length = 0;
+    const q = new Int32Array(N);
+    for (let i = 0; i < N; i++){
+      if (terrain[i] === T_WATER || comp[i] >= 0) continue;
+      const id = compSize.length; let h = 0, t = 0; q[t++] = i; comp[i] = id;
+      while (h < t){ const c = q[h++], cx = c % W;
+        if (c >= W && comp[c-W] < 0 && terrain[c-W]) { comp[c-W] = id; q[t++] = c-W; }
+        if (c < N-W && comp[c+W] < 0 && terrain[c+W]) { comp[c+W] = id; q[t++] = c+W; }
+        if (cx > 0 && comp[c-1] < 0 && terrain[c-1]) { comp[c-1] = id; q[t++] = c-1; }
+        if (cx < W-1 && comp[c+1] < 0 && terrain[c+1]) { comp[c+1] = id; q[t++] = c+1; }
+      }
+      compSize.push(t);
+    }
+    landCount = 0;
+    for (let i = 0; i < N; i++){
+      if (terrain[i] !== T_WATER && compSize[comp[i]] < 40){ terrain[i] = T_WATER; elev[i] = Math.min(elev[i], P.thr - .01); comp[i] = -1; }
+      if (terrain[i] !== T_WATER) landCount++;
+    }
+    if (landCount >= N * P.min) break;
+  }
+  DN = fractal(2, 26);   // render-only detail
+  coastList = [];
+  for (let i = 0; i < N; i++){
+    if (terrain[i] === T_WATER) continue;
+    const x = i % W;
+    if (terrain[i-W] === T_WATER || terrain[i+W] === T_WATER || (x > 0 && terrain[i-1] === T_WATER) || (x < W-1 && terrain[i+1] === T_WATER)) coastList.push(i);
   }
 }
 
-// ---------- simulation ----------
-let NN, adj, attackMap, candBuf;
-function maxTroops(n){ return 400 + n.cells * 22; }
+/* =========================================================
+   nations
+   ========================================================= */
+function mkNation(id, name, color, bot, pid){
+  return { id, name, color, rgb: hexRgb(color), bot, pid: pid || null, troops: 0, gold: 0, cells: 0, alive: true, deadAt: 0, spawned: false, spawn: null,
+           aggro: .3 + arnd()*.5, aiNext: 0, cities: 0, forts: 0, nukes: 0, sx: 0, sy: 0,
+           lx: -1, ly: -1, ld: 0, dx: -1, dy: -1, emo: null, emoT: 0, peak: 0 };
+}
+const maxTroops = n => 500 + n.cells * 20 + n.cities * 2500;
 function income(n){
   const m = maxTroops(n), fill = n.troops / m;
-  let r = (6 + n.cells * .42 + Math.sqrt(n.cells) * 2) * Math.max(0, 1 - fill) * (fill < .15 ? .7 + fill*2 : 1);
-  if (n.bot) r *= settings.diff;
-  return r;
+  let r = (6 + n.cells * .4 + Math.sqrt(n.cells) * 2 + n.cities * 12) * Math.max(0, 1 - fill) * (fill < .15 ? .7 + fill * 2 : 1);
+  return n.bot ? r * settings.diff : r;
 }
+const goldInc = n => (4 + n.cells * .05 + n.cities * 3) * (n.bot ? settings.diff : 1);
+const cityCost = n => Math.round(800 * Math.pow(1.7, n.cities));
+const fortCost = n => Math.round(500 * Math.pow(1.5, n.forts));
+const nukeCost = n => Math.round(4000 * Math.pow(1.4, n.nukes));
 
-function launch(from, target, amount){
+/* =========================================================
+   simulation (host / solo only)
+   ========================================================= */
+let attackMap = [], distBuf, bfsPrev, bfsQ;
+
+function setOwner(c, o){
+  owner[c] = o; changes.push(c, o); markCell(c, true);
+  const b = buildingAt(c);
+  if (b){ if (o === 0) removeBuilding(b); else { b.owner = o; bldDirty = true; } }
+}
+const buildingAt = c => { for (const b of buildings) if (b.cell === c) return b; return null; };
+function removeBuilding(b){ const i = buildings.indexOf(b); if (i >= 0){ buildings.splice(i, 1); bldDirty = true; } }
+
+function emit(ev, to){
+  if (to === undefined){ onEvent(ev); if (NET.role === 'host') NET.bcast({ t: 'e', e: ev }); return; }
+  if (to === myId) onEvent(ev);
+  else if (NET.role === 'host'){ const n = nations[to]; if (n && n.pid) NET.sendTo(n.pid, { t: 'e', e: ev }); }
+}
+const tell = (nid, msg, kind) => emit({ k: 'toast', msg, kind }, nid);
+
+function launchAttack(from, to, amount){
   const a = nations[from];
   amount = Math.floor(Math.min(amount, a.troops));
   if (amount < 1) return false;
   a.troops -= amount;
-  const ex = attacks.find(t => t.from === from && t.to === target);
-  if (ex) ex.troops += amount; else attacks.push({ from, to: target, troops: amount, cand: [] });
+  const ex = attacks.find(t => t.from === from && t.to === to);
+  if (ex) ex.troops += amount; else attacks.push({ id: nextId++, from, to, troops: amount, cand: [] });
   return true;
 }
 
-function step(){
-  ticks++;
-  // growth
-  for (let k = 1; k < nations.length; k++){ const n = nations[k]; if (n.alive) n.troops += income(n) * TICK/1000; }
+function nearestCoast(o, T){
+  const tx = T % W, ty = (T / W) | 0;
+  let best = -1, bd = 1e9;
+  for (const c of coastList){ if (owner[c] !== o) continue; const d = (c % W - tx)**2 + (((c / W) | 0) - ty)**2; if (d < bd){ bd = d; best = c; } }
+  return best;
+}
+function seaPath(nid, L){
+  bfsPrev.fill(-2);
+  let h = 0, t = 0;
+  const push = (j, p) => { if (j >= 0 && j < N && terrain[j] === T_WATER && bfsPrev[j] === -2){ bfsPrev[j] = p; bfsQ[t++] = j; } };
+  const lx = L % W;
+  push(L-W, -1); push(L+W, -1); if (lx > 0) push(L-1, -1); if (lx < W-1) push(L+1, -1);
+  while (h < t){
+    const c = bfsQ[h++], cx = c % W;
+    const nb = [c-W, c+W, cx > 0 ? c-1 : -1, cx < W-1 ? c+1 : -1];
+    for (const k of nb){
+      if (k >= 0 && k < N && terrain[k] !== T_WATER && owner[k] === nid){
+        const path = [k]; let p = c; while (p !== -1){ path.push(p); p = bfsPrev[p]; } path.push(L);
+        return path;
+      }
+    }
+    for (const k of nb) push(k, c);
+  }
+  return null;
+}
+function launchBoat(nid, T, amount, quiet){
+  const n = nations[nid];
+  if (boats.filter(b => b.owner === nid).length >= 3){ if (!quiet) tell(nid, 'มีเรือออกทะเลได้พร้อมกันสูงสุด 3 ลำ', 'bad'); return false; }
+  const o = owner[T];
+  const L = nearestCoast(o, T);
+  if (L < 0){ if (!quiet) tell(nid, 'ไม่มีชายฝั่งให้ขึ้นบก', 'bad'); return false; }
+  const path = seaPath(nid, L);
+  if (!path){ if (!quiet) tell(nid, coastList.some(c => owner[c] === nid) ? 'ไม่มีเส้นทางทะเลไปถึงที่นั่น' : 'ต้องยึดชายฝั่งให้ได้ก่อนจึงจะส่งเรือได้', 'bad'); return false; }
+  amount = Math.floor(Math.min(amount, n.troops));
+  if (amount < 10){ if (!quiet) tell(nid, 'ทหารไม่พอส่งเรือ', 'bad'); return false; }
+  n.troops -= amount;
+  boats.push({ id: nextId++, owner: nid, troops: amount, path, p: 0, x: path[0] % W, y: (path[0] / W) | 0, to: o });
+  if (nid === myId) sfx('boat');
+  return true;
+}
+function captureCost(def, cell, density){
+  const tc = TC[terrain[cell]];
+  if (def === 0) return 3 * tc;
+  let c = tc * (2.5 + density * 1.15);
+  const x = cell % W, y = (cell / W) | 0;
+  for (const b of buildings) if (b.kind === 'fort' && b.owner === def){ const bx = b.cell % W, by = (b.cell / W) | 0; if ((bx-x)**2 + (by-y)**2 <= 49){ c *= 2.2; break; } }
+  return c;
+}
+function claimSpawn(n, cx, cy){
+  for (let y = cy-3; y <= cy+3; y++) for (let x = cx-3; x <= cx+3; x++){
+    if (x < 1 || y < 1 || x >= W-1 || y >= H-1) continue;
+    const i = y*W + x;
+    if ((x-cx)**2 + (y-cy)**2 <= 10 && terrain[i] !== T_WATER && owner[i] === 0) setOwner(i, n.id);
+  }
+  n.spawned = true; n.spawn = [cx, cy];
+}
+function spawnOk(x, y, minD, self){
+  const i = y*W + x;
+  if (terrain[i] === T_WATER || terrain[i] === T_MOUNT || compSize[comp[i]] < 120) return false;
+  if (owner[i] !== 0 && owner[i] !== self) return false;
+  for (const n of nations) if (n.id && n.id !== self && n.spawn && Math.hypot(n.spawn[0]-x, n.spawn[1]-y) < minD) return false;
+  return true;
+}
+function autoSpawn(n){
+  let minD = Math.sqrt(landCount / Math.max(2, nations.length - 1)) * .85;
+  for (let tries = 0; tries < 6000; tries++){
+    const x = 1 + Math.floor(arnd()*(W-2)), y = 1 + Math.floor(arnd()*(H-2));
+    if (spawnOk(x, y, minD, n.id)){ claimSpawn(n, x, y); return; }
+    if (tries % 250 === 249) minD *= .8;
+  }
+}
+function beginPlay(){
+  for (const n of nations) if (n.id && !n.spawned) autoSpawn(n);
+  for (const n of nations) if (n.id){ n.troops = n.bot ? 650 : 700; n.gold = 200; n.aiNext = 10 + Math.floor(arnd()*20); }
+  phase = 'play'; peaceEnd = tick + settings.peace * 10;
+  emit({ k: 'start' });
+}
 
-  // index attacks
+function scan(){
   attackMap.fill(null);
   for (const at of attacks){ at.cand.length = 0; attackMap[at.from*NN + at.to] = at; }
   adj.fill(0);
-  for (let k = 0; k < nations.length; k++){ const n = nations[k]; n.cells = 0; n.sx = 0; n.sy = 0; }
-
-  // scan the grid once: territory sizes, borders, attack candidates
-  const seen = [0,0,0,0];
-  for (let i = 0; i < N; i++){
+  for (const n of nations){ n.cells = 0; n.sx = 0; n.sy = 0; n.cities = 0; n.forts = 0; }
+  for (const b of buildings){ const n = nations[b.owner]; if (n){ if (b.kind === 'city') n.cities++; else n.forts++; } }
+  const seen = [0,0,0,0,0,0,0,0];
+  for (let i = W; i < N - W; i++){
     if (terrain[i] === T_WATER) continue;
-    const o = owner[i], x = i % W, y = (i / W) | 0;
-    const n = nations[o]; n.cells++; n.sx += x; n.sy += y;
+    const o = owner[i];
+    nations[o].cells++;
     let ns = 0;
-    const nb0 = y > 0 ? i-W : -1, nb1 = y < H-1 ? i+W : -1, nb2 = x > 0 ? i-1 : -1, nb3 = x < W-1 ? i+1 : -1;
-    for (const j of [nb0, nb1, nb2, nb3]){
-      if (j < 0 || terrain[j] === T_WATER) continue;
+    for (let d = 0; d < 4; d++){
+      const j = d === 0 ? i-W : d === 1 ? i+W : d === 2 ? i-1 : i+1;
+      if (terrain[j] === T_WATER) continue;
       const a = owner[j]; if (a === o) continue;
       adj[a*NN + o] = 1;
       let dup = false; for (let s = 0; s < ns; s += 2) if (seen[s] === a){ seen[s+1]++; dup = true; break; }
-      if (!dup && ns < 8){ seen[ns] = a; seen[ns+1] = 1; ns += 2; }
+      if (!dup){ seen[ns] = a; seen[ns+1] = 1; ns += 2; }
     }
     for (let s = 0; s < ns; s += 2){ const at = attackMap[seen[s]*NN + o]; if (at) at.cand.push(i, seen[s+1]); }
   }
+}
 
-  // clashes: opposing attacks cancel out
+function step(){
+  tick++;
+  if (phase === 'spawn'){
+    if (NET.role !== 'solo'){
+      const humans = nations.filter(n => n.id && !n.bot);
+      if (humans.every(n => n.spawned) && spawnEnd - tick > 25) spawnEnd = tick + 25;
+      if (tick >= spawnEnd) beginPlay();
+    }
+    sendTick(); return;
+  }
+  if (phase !== 'play'){ sendTick(); return; }
+  const dt = TICK / 1000;
+  for (const n of nations){ if (!n.id || !n.alive) continue; const m = maxTroops(n); if (n.troops < m) n.troops = Math.min(m, n.troops + income(n) * dt); n.gold += goldInc(n) * dt; }
+
+  scan();
+
+  // opposing attacks clash first
   for (const at of attacks){
     const rev = attackMap[at.to*NN + at.from];
     if (rev && rev.troops > 0 && at.troops > 0){ const m = Math.min(rev.troops, at.troops); rev.troops -= m; at.troops -= m; }
   }
-
-  // advance fronts
+  // fronts
   const done = [];
   for (const at of attacks){
     const att = nations[at.from], def = nations[at.to];
-    if (!att.alive || at.troops <= 0 || at.cand.length === 0){ done.push(at); continue; }
-    const c = at.cand, cnt = c.length / 2;
-    // order: cells surrounded by more attacker land first (smooth fronts), with jitter
-    const idx = []; for (let k = 0; k < cnt; k++) idx.push(k);
-    const sc = new Float32Array(cnt); for (let k = 0; k < cnt; k++) sc[k] = c[k*2+1] + rnd()*2.6;
+    if (!att.alive || at.troops < 1 || at.cand.length === 0 || isAlly(at.from, at.to)){ done.push(at); continue; }
+    const c = at.cand, cnt = c.length >> 1;
+    const sc = new Float32Array(cnt), idx = new Array(cnt);
+    for (let k = 0; k < cnt; k++){ idx[k] = k; sc[k] = c[k*2+1] + arnd() * 2.6 - TC[terrain[c[k*2]]] * .4; }
     idx.sort((p, q) => sc[q] - sc[p]);
     const density = at.to === 0 ? 0 : def.troops / Math.max(1, def.cells);
-    let budget = Math.max(1, Math.min(cnt, Math.floor(Math.sqrt(at.troops) / 2.2) + 1));
-    for (let k = 0; k < idx.length && budget > 0; k++){
+    let budget = Math.max(1, Math.min(cnt, Math.floor(Math.sqrt(at.troops) / 2.1) + 1));
+    for (let k = 0; k < cnt && budget > 0; k++){
       const cell = c[idx[k]*2];
       if (owner[cell] !== at.to) continue;
-      const tc = TERRAIN_COST[terrain[cell]];
-      const cost = at.to === 0 ? 3 * tc : tc * (2.5 + density * 1.15);
+      const cost = captureCost(at.to, cell, density);
       if (at.troops < cost){ at.troops = 0; break; }
       at.troops -= cost;
       if (at.to !== 0){ def.troops = Math.max(0, def.troops - density * .85); def.cells--; }
-      owner[cell] = at.from; att.cells++;
-      budget--; dirty = true;
+      setOwner(cell, at.from); att.cells++;
+      budget--;
     }
     if (at.troops < 1) done.push(at);
   }
@@ -341,304 +675,1141 @@ function step(){
     if (nations[at.from].alive) nations[at.from].troops += Math.max(0, at.troops);
   }
 
-  // deaths
-  for (let k = 1; k < nations.length; k++){
-    const n = nations[k];
-    if (n.alive && n.cells <= 0){
-      n.alive = false; n.troops = 0; n.deadAt = ticks;
-      attacks = attacks.filter(a => a.from !== k);
-      if (k === me) toast('ประเทศของคุณล่มสลาย…', true);
-      else toast(n.name + ' ถูกกำจัดแล้ว');
+  // boats
+  for (let k = boats.length - 1; k >= 0; k--){
+    const b = boats[k];
+    b.p += BOAT_SPEED;
+    const L = b.path.length - 1;
+    if (b.p >= L){
+      boats.splice(k, 1);
+      const cell = b.path[L], o = owner[cell], me = nations[b.owner];
+      if (!me.alive) continue;
+      if (o === b.owner || isAlly(o, b.owner)){ me.troops += b.troops; continue; }
+      if (o !== 0 && tick < peaceEnd){ me.troops += b.troops; continue; }
+      const d = o === 0 ? 0 : nations[o].troops / Math.max(1, nations[o].cells);
+      const cost = captureCost(o, cell, d);
+      if (b.troops < cost){ tell(b.owner, 'การยกพลขึ้นบกล้มเหลว', 'bad'); continue; }
+      b.troops -= cost;
+      if (o) nations[o].troops = Math.max(0, nations[o].troops - d * .85);
+      setOwner(cell, b.owner);
+      if (b.troops >= 1){ const ex = attacks.find(t => t.from === b.owner && t.to === o); if (ex) ex.troops += b.troops; else attacks.push({ id: nextId++, from: b.owner, to: o, troops: b.troops, cand: [] }); }
+      if (b.owner === myId) sfx('land');
+    } else {
+      const i0 = b.path[Math.floor(b.p)], i1 = b.path[Math.min(L, Math.floor(b.p) + 1)], f = b.p - Math.floor(b.p);
+      b.x = (i0 % W) * (1-f) + (i1 % W) * f; b.y = ((i0 / W) | 0) * (1-f) + ((i1 / W) | 0) * f;
     }
   }
 
-  // bots
-  for (let k = 1; k < nations.length; k++){ const n = nations[k]; if (n.bot && n.alive && ticks >= n.aiNext) botThink(n); }
+  // missiles
+  for (let k = missiles.length - 1; k >= 0; k--){
+    const m = missiles[k];
+    if (tick >= m.t1){ missiles.splice(k, 1); nukeImpact(m); }
+  }
+
+  // deaths
+  for (const n of nations){
+    if (!n.id || !n.alive || !n.spawned) continue;
+    n.peak = Math.max(n.peak, n.cells / landCount);
+    if (n.cells <= 0){
+      n.alive = false; n.troops = 0; n.deadAt = tick;
+      attacks = attacks.filter(a => a.from !== n.id);
+      boats = boats.filter(b => b.owner !== n.id);
+      for (const k of [...allies]) if (k.split(',').some(v => +v === n.id)){ allies.delete(k); allyDirty = true; }
+      emit({ k: 'elim', id: n.id });
+    }
+  }
+
+  // AI
+  for (const n of nations) if (n.id && n.bot && n.alive && tick >= n.aiNext) botThink(n);
+  reqs = reqs.filter(r => r.until > tick);
 
   checkEnd();
+  sendTick();
+}
+
+function nukeImpact(m){
+  const victims = new Map();
+  for (let y = m.ty - NUKE_R; y <= m.ty + NUKE_R; y++) for (let x = m.tx - NUKE_R; x <= m.tx + NUKE_R; x++){
+    if (x < 1 || y < 1 || x >= W-1 || y >= H-1) continue;
+    const d2 = (x-m.tx)**2 + (y-m.ty)**2; if (d2 > NUKE_R*NUKE_R) continue;
+    const c = y*W + x, o = owner[c];
+    if (terrain[c] === T_WATER) continue;
+    const b = buildingAt(c); if (b && b.owner !== m.from) removeBuilding(b);
+    if (o === 0 || o === m.from || isAlly(o, m.from)) continue;
+    if (d2 > (NUKE_R-1.5)**2 && arnd() < .5) continue;   // ragged edge
+    victims.set(o, (victims.get(o) || 0) + 1);
+    setOwner(c, 0);
+  }
+  for (const [o, cnt] of victims){ const v = nations[o]; const d = v.troops / Math.max(1, v.cells); v.troops = Math.max(0, v.troops - cnt * d * 1.2); }
+  emit({ k: 'boom', x: m.tx, y: m.ty });
 }
 
 function botThink(n){
-  n.aiNext = ticks + 8 + Math.floor(rnd() * 22 / settings.diff);
+  n.aiNext = tick + 8 + Math.floor(arnd() * 22 / settings.diff);
   const m = maxTroops(n), fill = n.troops / m;
+  const peace = tick < peaceEnd;
+  // economy
+  if (n.gold >= cityCost(n) && n.cities < 1 + n.cells / 160 && arnd() < .7){ const c = pickOwnCell(n, 3); if (c >= 0){ placeBuilding(n, 'city', c); return; } }
+  const threatened = attacks.some(a => a.to === n.id && a.troops > n.troops * .2);
+  if (threatened && n.gold >= fortCost(n) && n.forts < 4 && arnd() < .5){ const c = pickOwnCell(n, 1, 2); if (c >= 0){ placeBuilding(n, 'fort', c); return; } }
+  if (!peace && n.cities > 0 && n.gold >= nukeCost(n) * 1.15 && tick > peaceEnd + 900 && arnd() < .3){
+    let tgt = null; for (const o of nations) if (o.id && o.alive && o.id !== n.id && !isAlly(o.id, n.id) && o.lx >= 0 && (!tgt || o.cells > tgt.cells)) tgt = o;
+    if (tgt && tgt.cells > n.cells * .5){ fireNuke(n, tgt.ly * W + tgt.lx, true); return; }
+  }
   const mine = attacks.filter(a => a.from === n.id).length;
   if (mine >= 3) return;
-  // neutral land first
   if (adj[n.id*NN + 0]){
-    if (fill > .22 || n.troops > 300) launch(n.id, 0, n.troops * (.25 + n.aggro*.3));
+    if (fill > .2 || n.troops > 300) launchAttack(n.id, 0, n.troops * (.25 + n.aggro * .3));
     return;
   }
-  if (ticks < PEACE) return; // early peace: bots only grab empty land
-  if (fill < .45 - n.aggro*.2) return;
-  // pick weakest neighbour (by density), with some bias against the human on easy
-  let best = -1, bestScore = -1e9;
-  const myD = n.troops / Math.max(1, n.cells);
-  for (let k = 1; k < nations.length; k++){
-    if (k === n.id || !nations[k].alive || !adj[n.id*NN + k]) continue;
-    const o = nations[k], d = o.troops / Math.max(1, o.cells);
-    let s = (myD - d) + rnd()*4 + (k === me ? (settings.diff - 1) * 6 : 0);
-    if (attacks.some(a => a.from === k && a.to === n.id)) s += 8; // retaliate
-    if (s > bestScore){ bestScore = s; best = k; }
+  // diplomacy
+  if (!peace && arnd() < .03){
+    for (const o of nations){
+      if (!o.id || o.bot || !o.alive || o.id === n.id || isAlly(o.id, n.id) || !adj[n.id*NN + o.id]) continue;
+      if (o.cells > n.cells * 1.4 && !reqs.some(r => r.from === n.id)){ reqs.push({ from: n.id, to: o.id, until: tick + 200 }); emit({ k: 'req', from: n.id }, o.id); break; }
+    }
   }
-  if (best < 0) return;
+  const myD = n.troops / Math.max(1, n.cells);
+  let best = -1, bestScore = -1e9, landTargets = 0;
+  for (const o of nations){
+    if (!o.id || o.id === n.id || !o.alive || !adj[n.id*NN + o.id]) continue;
+    if (isAlly(o.id, n.id)) continue;
+    landTargets++;
+    const d = o.troops / Math.max(1, o.cells);
+    let s = (myD - d) + arnd() * 4 + (!o.bot ? (settings.diff - 1) * 6 : 0);
+    if (attacks.some(a => a.from === o.id && a.to === n.id)) s += 8;
+    if (s > bestScore){ bestScore = s; best = o.id; }
+  }
+  if (peace) return;
+  // betrayal when boxed in by allies only
+  if (landTargets === 0 && fill > .85 && arnd() < .04){
+    for (const o of nations) if (o.id && isAlly(o.id, n.id) && adj[n.id*NN + o.id]){ breakAlliance(n.id, o.id); return; }
+  }
+  if (best < 0){
+    if (fill > .5 && !boats.some(b => b.owner === n.id)){
+      for (let t = 0; t < 40; t++){
+        const c = coastList[Math.floor(arnd() * coastList.length)], o = owner[c];
+        if (o !== n.id && !isAlly(o, n.id) && launchBoat(n.id, c, n.troops * .5, true)) break;
+      }
+    }
+    return;
+  }
+  if (fill < .45 - n.aggro * .2) return;
   if (bestScore < -6 && fill < .9) return;
-  launch(n.id, best, n.troops * (.3 + n.aggro*.4));
+  launchAttack(n.id, best, n.troops * (.3 + n.aggro * .4));
+}
+function pickOwnCell(n, minDist, maxDist){
+  for (let t = 0; t < 400; t++){
+    const c = Math.floor(arnd() * N);
+    if (owner[c] !== n.id) continue;
+    const d = distBuf[c];
+    if (d < minDist || (maxDist && d > maxDist)) continue;
+    if (buildingNear(c, 3)) continue;
+    return c;
+  }
+  return -1;
+}
+function buildingNear(c, r){ const x = c % W, y = (c / W) | 0; for (const b of buildings){ if (Math.abs(b.cell % W - x) <= r && Math.abs(((b.cell / W) | 0) - y) <= r) return true; } return false; }
+function placeBuilding(n, kind, c){
+  const cost = kind === 'city' ? cityCost(n) : fortCost(n);
+  if (n.gold < cost){ tell(n.id, 'ทองไม่พอ', 'bad'); return false; }
+  if (owner[c] !== n.id){ tell(n.id, 'ต้องสร้างในดินแดนของคุณ', 'bad'); return false; }
+  if (buildingNear(c, 3)){ tell(n.id, 'ใกล้สิ่งก่อสร้างอื่นเกินไป', 'bad'); return false; }
+  n.gold -= cost;
+  buildings.push({ id: nextId++, kind, cell: c, owner: n.id, t: tick });
+  if (kind === 'city') n.cities++; else n.forts++;
+  bldDirty = true;
+  if (n.id === myId) sfx('build');
+  return true;
+}
+function fireNuke(n, c, quiet){
+  if (tick < peaceEnd){ if (!quiet) tell(n.id, 'ยังอยู่ในช่วงสงบศึก', 'bad'); return false; }
+  const cost = nukeCost(n);
+  if (n.gold < cost){ if (!quiet) tell(n.id, 'ทองไม่พอ', 'bad'); return false; }
+  const o = owner[c];
+  if (o === n.id || isAlly(o, n.id)){ if (!quiet) tell(n.id, 'เลือกเป้าหมายที่ไม่ใช่ของคุณหรือพันธมิตร', 'bad'); return false; }
+  const tx = c % W, ty = (c / W) | 0;
+  let src = null, bd = 1e9;
+  for (const b of buildings) if (b.owner === n.id && b.kind === 'city'){ const d = Math.hypot(b.cell % W - tx, ((b.cell / W) | 0) - ty); if (d < bd){ bd = d; src = b; } }
+  if (!src){ if (!quiet) tell(n.id, 'ต้องมีเมืองอย่างน้อย 1 เมืองเพื่อยิงขีปนาวุธ', 'bad'); return false; }
+  n.gold -= cost; n.nukes++;
+  const m = { id: nextId++, from: n.id, sx: src.cell % W, sy: (src.cell / W) | 0, tx, ty, t0: tick, t1: tick + 15 + Math.round(bd / 6) };
+  missiles.push(m);
+  emit({ k: 'ms', m: { id: m.id, from: m.from, sx: m.sx, sy: m.sy, tx, ty, t0: m.t0, t1: m.t1 } });
+  return true;
+}
+function formAlliance(a, b){
+  allies.add(allyKey(a, b)); allyDirty = true;
+  reqs = reqs.filter(r => !((r.from === a && r.to === b) || (r.from === b && r.to === a)));
+  for (const at of [...attacks]) if ((at.from === a && at.to === b) || (at.from === b && at.to === a)){ nations[at.from].troops += at.troops; attacks.splice(attacks.indexOf(at), 1); }
+  emit({ k: 'ally', a, b });
+}
+function breakAlliance(a, b){
+  if (!allies.delete(allyKey(a, b))) return;
+  allyDirty = true;
+  emit({ k: 'betray', a, b });
 }
 
 function checkEnd(){
-  if (ended) return;
-  const p = nations[me];
-  const others = nations.filter((n, k) => k > 0 && k !== me && n.alive).length;
-  if (!p.alive){ finish(false); return; }
-  if (others === 0 || p.cells / landCount >= .75){ finish(true); }
+  if (phase !== 'play') return;
+  const alive = nations.filter(n => n.id && n.alive);
+  let w = null;
+  const top = alive.reduce((p, n) => !p || n.cells > p.cells ? n : p, null);
+  if (alive.length <= 1) w = alive.map(n => n.id);
+  else if (settings.win < 1 && top && top.cells / landCount >= settings.win) w = [top.id, ...alive.filter(n => isAlly(n.id, top.id)).map(n => n.id)];
+  else if (alive.every(a => alive.every(b => a === b || isAlly(a.id, b.id)))) w = alive.map(n => n.id);
+  if (w){ phase = 'over'; winners = w; emit({ k: 'over', w }); }
 }
-function finish(win){
-  ended = true;
-  const sec = Math.floor(ticks * TICK / 1000);
-  const rank = 1 + nations.filter((n, k) => k > 0 && k !== me && (n.alive ? n.cells > nations[me].cells : n.deadAt > nations[me].deadAt)).length;
-  $('endT').textContent = win ? 'ชัยชนะ! 🏆' : 'พ่ายแพ้';
-  $('endT').style.color = win ? 'var(--act)' : 'var(--bad)';
-  $('endS').textContent = win
-    ? `${nations[me].name} ครองแผ่นดิน ${Math.round(nations[me].cells/landCount*100)}% ในเวลา ${clock(sec)}`
-    : `อยู่รอดได้ ${clock(sec)} — อันดับที่ ${rank} จาก ${nations.length - 1}`;
-  setTimeout(() => { $('end').hidden = false; }, 600);
-}
-const clock = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 
-// ---------- rendering ----------
+/* ---------- commands from players ---------- */
+function handleCmd(nid, c){
+  const n = nations[nid];
+  if (!n || !c || typeof c.k !== 'string') return;
+  const cell = Number.isInteger(c.cell) && c.cell >= 0 && c.cell < N ? c.cell : -1;
+  const r = typeof c.r === 'number' ? clamp(c.r, .01, 1) : .3;
+  const to = Number.isInteger(c.to) && c.to > 0 && c.to < nations.length && c.to !== nid ? c.to : 0;
+  switch (c.k){
+    case 'spawn': {
+      if (phase !== 'spawn' || cell < 0) return;
+      const x = cell % W, y = (cell / W) | 0;
+      if (!spawnOk(x, y, 9, nid)){ tell(nid, terrain[cell] === T_WATER ? 'ต้องเลือกบนแผ่นดิน' : 'ตรงนี้เกิดไม่ได้ ลองที่อื่น', 'bad'); return; }
+      if (n.spawned) for (let i = 0; i < N; i++) if (owner[i] === nid) setOwner(i, 0);
+      claimSpawn(n, x, y);
+      if (NET.role === 'solo') beginPlay();
+      return;
+    }
+    case 'atk': {
+      if (phase !== 'play' || !n.alive || cell < 0 || terrain[cell] === T_WATER) return;
+      const o = owner[cell];
+      if (o === nid) return;
+      if (isAlly(o, nid)){ tell(nid, nations[o].name + ' เป็นพันธมิตรของคุณ', 'bad'); return; }
+      if (o !== 0 && tick < peaceEnd){ tell(nid, 'ยังอยู่ในช่วงสงบศึก ยึดได้แค่ดินแดนว่าง', 'bad'); return; }
+      const amt = n.troops * r;
+      if (amt < 5){ tell(nid, 'ทหารไม่พอ', 'bad'); return; }
+      if (adj[nid*NN + o] && !c.boat){ launchAttack(nid, o, amt); if (nid === myId) sfx('atk'); }
+      else launchBoat(nid, cell, amt);
+      return;
+    }
+    case 'retreat': {
+      const at = attacks.find(a => a.id === c.id && a.from === nid);
+      if (at){ attacks.splice(attacks.indexOf(at), 1); n.troops += at.troops * .75; }
+      return;
+    }
+    case 'build': if (phase === 'play' && n.alive && cell >= 0 && (c.kind === 'city' || c.kind === 'fort')) placeBuilding(n, c.kind, cell); return;
+    case 'nuke': if (phase === 'play' && n.alive && cell >= 0 && terrain[cell] !== T_WATER) fireNuke(n, cell); return;
+    case 'ally': {
+      if (phase !== 'play' || !to || !n.alive || !nations[to].alive || isAlly(nid, to)) return;
+      const t = nations[to];
+      if (reqs.some(q => q.from === to && q.to === nid)){ formAlliance(nid, to); return; }
+      if (t.bot){
+        const ok = n.cells < t.cells * 2.5 && !attacks.some(a => (a.from === nid && a.to === to) || (a.from === to && a.to === nid)) && arnd() < .7 && [...allies].filter(k => k.split(',').includes(String(to))).length < 2;
+        if (ok) formAlliance(nid, to); else tell(nid, t.name + ' ปฏิเสธการเป็นพันธมิตร', 'bad');
+        return;
+      }
+      if (reqs.some(q => q.from === nid && q.to === to)){ tell(nid, 'ส่งคำขอไปแล้ว รอคำตอบ'); return; }
+      reqs.push({ from: nid, to, until: tick + 200 });
+      emit({ k: 'req', from: nid }, to);
+      tell(nid, 'ส่งคำขอเป็นพันธมิตรถึง ' + t.name + ' แล้ว');
+      return;
+    }
+    case 'allyNo': {
+      const q = reqs.find(q => q.from === to && q.to === nid);
+      if (q){ reqs.splice(reqs.indexOf(q), 1); tell(to, n.name + ' ปฏิเสธการเป็นพันธมิตร', 'bad'); }
+      return;
+    }
+    case 'unally': if (to) breakAlliance(nid, to); return;
+    case 'give': {
+      if (!to || !isAlly(nid, to) || !n.alive) return;
+      const amt = Math.floor(n.troops * r); if (amt < 1) return;
+      n.troops -= amt; nations[to].troops += amt;
+      tell(to, n.name + ' ส่งทหารมาช่วย ' + fmt(amt) + ' นาย', 'good');
+      tell(nid, 'ส่งทหาร ' + fmt(amt) + ' นายให้ ' + nations[to].name, 'good');
+      return;
+    }
+    case 'emo': if (EMOJIS.includes(c.e)) emit({ k: 'emo', id: nid, e: c.e }); return;
+    case 'chat': { const t = clean(c.text, 80); if (t) emit({ k: 'chat', id: nid, text: t }); return; }
+  }
+}
+
+/* ---------- network snapshot ---------- */
+function sendTick(){
+  if (NET.role !== 'host'){ changes.length = 0; bldDirty = allyDirty = false; return; }
+  const m = { t: 'k', tk: tick, ph: phase, se: spawnEnd, pe: peaceEnd, ch: changes,
+    n: nations.slice(1).map(n => [Math.round(n.troops), Math.round(n.gold), n.cells, n.alive ? 1 : 0, n.cities, n.forts, n.nukes, n.bot ? 1 : 0, n.spawned ? 1 : 0, n.deadAt, Math.round(n.peak*1000)]),
+    a: attacks.map(a => [a.id, a.from, a.to, Math.round(a.troops)]),
+    b: boats.map(b => [b.id, b.owner, Math.round(b.x*10), Math.round(b.y*10), Math.round(b.troops)]) };
+  if (bldDirty) m.bl = buildings.map(b => [b.id, b.kind === 'city' ? 1 : 2, b.cell, b.owner]);
+  if (allyDirty) m.al = [...allies];
+  m.rq = reqs.map(r => [r.from, r.to]);
+  NET.bcast(m);
+  changes = []; bldDirty = allyDirty = false;
+}
+function applyTick(m){
+  tick = m.tk; phase = m.ph; spawnEnd = m.se; peaceEnd = m.pe; lastTickAt = performance.now();
+  const ch = m.ch;
+  for (let k = 0; k < ch.length; k += 2){ const c = ch[k], o = ch[k+1]; if (owner[c] !== o){ owner[c] = o; markCell(c, true); } }
+  m.n.forEach((v, k) => { const n = nations[k+1]; if (!n) return;
+    [n.troops, n.gold, n.cells, n.alive, n.cities, n.forts, n.nukes, n.bot, n.spawned, n.deadAt] = v; n.alive = !!n.alive; n.bot = !!n.bot; n.spawned = !!n.spawned; n.peak = v[10] / 1000; });
+  attacks = m.a.map(a => ({ id: a[0], from: a[1], to: a[2], troops: a[3] }));
+  const old = new Map(boats.map(b => [b.id, b]));
+  boats = m.b.map(b => { const o = old.get(b[0]); return { id: b[0], owner: b[1], x: b[2]/10, y: b[3]/10, troops: b[4], px: o ? o.x : b[2]/10, py: o ? o.y : b[3]/10, hd: o ? o.hd : 0 }; });
+  if (m.bl) buildings = m.bl.map(b => ({ id: b[0], kind: b[1] === 1 ? 'city' : 'fort', cell: b[2], owner: b[3] }));
+  if (m.al) allies = new Set(m.al);
+  reqs = m.rq.map(r => ({ from: r[0], to: r[1] }));
+  if (tick % 2 === 0) clientScan();
+}
+function clientScan(){
+  adj.fill(0);
+  for (let i = W; i < N - W; i++){
+    if (terrain[i] === T_WATER) continue;
+    const o = owner[i];
+    for (let d = 0; d < 4; d++){ const j = d === 0 ? i-W : d === 1 ? i+W : d === 2 ? i-1 : i+1; if (terrain[j] !== T_WATER && owner[j] !== o) adj[owner[j]*NN + o] = 1; }
+  }
+}
+
+/* =========================================================
+   rendering
+   ========================================================= */
 const cv = $('map'), ctx = cv.getContext('2d');
-let off, offCtx, img, dpr = 1;
-let terrCol;
-function buildTerrainColors(){
-  terrCol = new Uint8ClampedArray(N*3);
-  for (let i = 0; i < N; i++){
-    const e = elev[i], x = i % W, y = (i/W)|0;
-    const j = ((x*7 + y*13) % 5) * 2 - 4; // subtle grain
-    let c;
-    if (terrain[i] === T_WATER){ const d = Math.max(0, Math.min(1, (.36 - e) / .25)); c = [30 - d*14, 70 - d*30, 104 - d*30]; }
-    else if (terrain[i] === T_PLAIN) c = [196 + j, 186 + j, 140 + j];
-    else if (terrain[i] === T_FOREST) c = [120 + j, 150 + j, 100 + j];
-    else { const h = Math.min(1, (e - .66) / .12); c = [140 + h*60 + j, 132 + h*60 + j, 124 + h*64 + j]; }
-    terrCol[i*3] = c[0]; terrCol[i*3+1] = c[1]; terrCol[i*3+2] = c[2];
+let dpr = 1, bake = null, ov = null, ovCtx = null, ovImg = null, landSub = null;
+let dirtyMark = null, dirtyList = [];
+const flashes = [], booms = [];
+let shake = 0;
+const view = { s: 4, x: 0, y: 0 };
+
+function hash2(x, y){ let h = Math.imul(x, 374761393) + Math.imul(y, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function buildBake(){
+  const SW = W * SC, SH = H * SC;
+  bake = document.createElement('canvas'); bake.width = SW; bake.height = SH;
+  const bctx = bake.getContext('2d'), im = bctx.createImageData(SW, SH), d = im.data;
+  const E = new Float32Array(SW * SH), F = new Float32Array(SW * SH);
+  landSub = new Uint8Array(SW * SH);
+  const nearLand = (cx, cy) => { for (let y = cy-1; y <= cy+1; y++) for (let x = cx-1; x <= cx+1; x++){ if (x >= 0 && y >= 0 && x < W && y < H && terrain[y*W+x] !== T_WATER) return true; } return false; };
+  for (let py = 0; py < SH; py++) for (let px = 0; px < SW; px++){
+    const nx = Math.max(0, (px + .5) / SC - .5), ny = Math.max(0, (py + .5) / SC - .5), k = py*SW + px;
+    let e = EF(nx, ny) + (DN(nx, ny) - .5) * .035;
+    const cx = (px / SC) | 0, cy = (py / SC) | 0;
+    if (e >= WT && !nearLand(cx, cy)) e = WT - .004;
+    if (e < WT && terrain[cy*W + cx] !== T_WATER && Math.abs(e - WT) < .03) e = WT + .001;   // keep playable cells visibly land
+    E[k] = e; F[k] = FF(nx, ny);
+  }
+  const thrM = WT + .29;
+  for (let py = 0; py < SH; py++) for (let px = 0; px < SW; px++){
+    const k = py*SW + px, e = E[k], p = k*4;
+    const g = hash2(px, py);
+    let r, gg, b;
+    if (e < WT){
+      const dd = clamp((WT - e) / .13, 0, 1) ** .8;
+      r = 46 + (10 - 46) * dd; gg = 120 + (34 - 120) * dd; b = 156 + (64 - 156) * dd;
+      if (e > WT - .01){ const f = (1 - (WT - e) / .01) * .6; r += (170 - r) * f; gg += (220 - gg) * f; b += (228 - b) * f; }
+      const w = Math.sin(px * .09 + Math.sin(py * .05) * 2.2) * Math.sin(py * .07) ; r += w * 2.5; gg += w * 3.5; b += w * 4;
+    } else {
+      landSub[k] = 1;
+      const fo = F[k];
+      if (e < WT + .012){ r = 226; gg = 210; b = 158; }
+      else if (e > thrM){ const m = clamp((e - thrM) / .14, 0, 1); r = 142 + 100*m; gg = 128 + 108*m; b = 112 + 122*m; }
+      else if (fo > .56){ const t = clamp((e - WT) / .3, 0, 1); r = 74 - 14*t; gg = 122 - 20*t; b = 64 - 8*t; if (g < .28){ r *= .78; gg *= .8; b *= .78; } else if (g > .9){ r *= 1.12; gg *= 1.1; b *= 1.05; } }
+      else { const t = clamp((e - WT) / .3, 0, 1); r = 170 - 46*t; gg = 196 - 38*t; b = 108 - 24*t; }
+      const eL = E[k - (px > 0 ? 1 : 0)], eR = E[k + (px < SW-1 ? 1 : 0)], eU = E[k - (py > 0 ? SW : 0)], eD = E[k + (py < SH-1 ? SW : 0)];
+      const sh = clamp(1 + ((eL - eR) + (eU - eD)) * 34, .6, 1.4);
+      r *= sh; gg *= sh; b *= sh;
+      const n = (g - .5) * 10; r += n; gg += n; b += n;
+    }
+    d[p] = r; d[p+1] = gg; d[p+2] = b; d[p+3] = 255;
+  }
+  bctx.putImageData(im, 0, 0);
+  ov = document.createElement('canvas'); ov.width = SW; ov.height = SH;
+  ovCtx = ov.getContext('2d'); ovImg = ovCtx.createImageData(SW, SH);
+  dirtyMark = new Uint8Array(N); dirtyList = [];
+  for (let i = 0; i < N; i++) paintCell(i);
+  ovCtx.putImageData(ovImg, 0, 0);
+}
+function paintCell(i){
+  const o = owner[i], d = ovImg.data, SW = W * SC;
+  const x = i % W, y = (i / W) | 0, bx = x * SC, by = y * SC;
+  if (o === 0 || terrain[i] === T_WATER && o === 0){
+    for (let sy = 0; sy < SC; sy++){ let p = ((by + sy) * SW + bx) * 4; for (let sx = 0; sx < SC; sx++, p += 4) d[p+3] = 0; }
+    return;
+  }
+  const rgb = nations[o] ? nations[o].rgb : [255,255,255];
+  const L = x > 0 && owner[i-1] !== o && terrain[i-1] !== T_WATER, R = x < W-1 && owner[i+1] !== o && terrain[i+1] !== T_WATER;
+  const U = y > 0 && owner[i-W] !== o && terrain[i-W] !== T_WATER, D = y < H-1 && owner[i+W] !== o && terrain[i+W] !== T_WATER;
+  const mineC = o === myId;
+  for (let sy = 0; sy < SC; sy++){
+    let p = ((by + sy) * SW + bx) * 4, k = (by + sy) * SW + bx;
+    for (let sx = 0; sx < SC; sx++, p += 4, k++){
+      if (!landSub[k]){ d[p+3] = 0; continue; }
+      const edge = (L && sx === 0) || (R && sx === SC-1) || (U && sy === 0) || (D && sy === SC-1);
+      const inner = !edge && ((L && sx === 1) || (R && sx === SC-2) || (U && sy === 1) || (D && sy === SC-2));
+      if (edge){ const f = mineC ? 1.15 : .7; d[p] = Math.min(255, rgb[0]*f); d[p+1] = Math.min(255, rgb[1]*f); d[p+2] = Math.min(255, rgb[2]*f); d[p+3] = 245; }
+      else { d[p] = rgb[0]; d[p+1] = rgb[1]; d[p+2] = rgb[2]; d[p+3] = inner ? 185 : 132; }
+    }
   }
 }
-function setupRender(){
-  off = document.createElement('canvas'); off.width = W; off.height = H;
-  offCtx = off.getContext('2d'); img = offCtx.createImageData(W, H);
-  buildTerrainColors(); dirty = true;
+function markCell(c, flash){
+  if (!dirtyMark) return;
+  const add = j => { if (j >= 0 && j < N && !dirtyMark[j]){ dirtyMark[j] = 1; dirtyList.push(j); } };
+  add(c); add(c-W); add(c+W); if (c % W) add(c-1); if (c % W < W-1) add(c+1);
+  if (flash && phase === 'play'){ flashes.push(c, performance.now()); if (flashes.length > 1600) flashes.splice(0, 400); }
 }
-function paint(){
-  const d = img.data;
-  for (let i = 0; i < N; i++){
-    const p = i*4, o = owner[i], t = i*3;
-    if (terrain[i] === T_WATER || o === 0){ d[p] = terrCol[t]; d[p+1] = terrCol[t+1]; d[p+2] = terrCol[t+2]; d[p+3] = 255; continue; }
-    const x = i % W, y = (i/W)|0;
-    let border = false;
-    if (x > 0 && owner[i-1] !== o && terrain[i-1] !== T_WATER) border = true;
-    else if (x < W-1 && owner[i+1] !== o && terrain[i+1] !== T_WATER) border = true;
-    else if (y > 0 && owner[i-W] !== o && terrain[i-W] !== T_WATER) border = true;
-    else if (y < H-1 && owner[i+W] !== o && terrain[i+W] !== T_WATER) border = true;
-    const rgb = nations[o].rgb;
-    if (border){ d[p] = rgb[0]*.55; d[p+1] = rgb[1]*.55; d[p+2] = rgb[2]*.55; }
-    else { const k = .62; d[p] = rgb[0]*k + terrCol[t]*(1-k); d[p+1] = rgb[1]*k + terrCol[t+1]*(1-k); d[p+2] = rgb[2]*k + terrCol[t+2]*(1-k); }
-    d[p+3] = 255;
+function flushDirty(){
+  if (!dirtyList.length) return;
+  let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (const i of dirtyList){ paintCell(i); dirtyMark[i] = 0; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  dirtyList.length = 0;
+  ovCtx.putImageData(ovImg, 0, 0, x0*SC, y0*SC, (x1-x0+1)*SC, (y1-y0+1)*SC);
+}
+function repaintAll(){ if (!ovImg) return; for (let i = 0; i < N; i++) paintCell(i); ovCtx.putImageData(ovImg, 0, 0); }
+
+function computeLabels(){
+  if (!distBuf || distBuf.length !== N){ distBuf = new Uint16Array(N); }
+  const q = bfsQ; let h = 0, t = 0;
+  distBuf.fill(0);
+  for (let i = W; i < N - W; i++){
+    if (terrain[i] === T_WATER) continue;
+    const o = owner[i];
+    if (owner[i-W] !== o || owner[i+W] !== o || owner[i-1] !== o || owner[i+1] !== o || terrain[i-W] === T_WATER || terrain[i+W] === T_WATER || terrain[i-1] === T_WATER || terrain[i+1] === T_WATER){ distBuf[i] = 1; q[t++] = i; }
   }
-  offCtx.putImageData(img, 0, 0);
-  dirty = false;
+  while (h < t){
+    const c = q[h++], dv = distBuf[c] + 1;
+    for (const j of [c-W, c+W, c-1, c+1]) if (terrain[j] !== T_WATER && distBuf[j] === 0){ distBuf[j] = dv; q[t++] = j; }
+  }
+  const best = new Int32Array(NN).fill(-1), bd = new Uint16Array(NN);
+  for (let i = W; i < N - W; i++){ const o = owner[i]; if (o && distBuf[i] > bd[o]){ bd[o] = distBuf[i]; best[o] = i; } }
+  for (const n of nations){
+    if (!n.id) continue;
+    if (best[n.id] < 0){ n.lx = -1; continue; }
+    n.lx = best[n.id] % W; n.ly = (best[n.id] / W) | 0; n.ld = bd[n.id];
+    if (n.dx < 0){ n.dx = n.lx; n.dy = n.ly; }
+  }
 }
-function resize(){
-  dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+
+function resize(){ dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+function fit(){ if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H) * .98; view.s = s; view.x = (innerWidth - W*s) / 2; view.y = (innerHeight - H*s) / 2; }
+function focusMe(){
+  const n = nations[myId]; if (!n || n.lx < 0) return;
+  view.s = Math.max(view.s, Math.min(innerWidth, innerHeight) / 55);
+  view.x = innerWidth/2 - (n.lx + .5) * view.s; view.y = innerHeight/2 - (n.ly + .5) * view.s;
 }
-function fit(){
-  if (!W) return;
-  const s = Math.min(innerWidth / W, innerHeight / H) * .96;
-  view.s = s; view.x = (innerWidth - W*s) / 2; view.y = (innerHeight - H*s) / 2;
+function zoomAt(sx, sy, f){
+  const ns = clamp(view.s * f, Math.min(innerWidth / W, innerHeight / H) * .6, 70); f = ns / view.s;
+  view.x = sx - (sx - view.x) * f; view.y = sy - (sy - view.y) * f; view.s = ns;
 }
-function draw(){
+const nowTick = () => tick + Math.min(1, (performance.now() - lastTickAt) / (TICK / Math.max(.25, speed || 1)));
+const FONT = "'Bai Jamjuree','IBM Plex Sans Thai',sans-serif";
+
+function drawBuilding(b, x, y, s){
+  const n = nations[b.owner]; if (!n) return;
+  const r = s * .5;
+  ctx.save(); ctx.translate(x, y);
+  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = r * .6; ctx.shadowOffsetY = r * .15;
+  ctx.fillStyle = n.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.2, r * .14);
+  if (b.kind === 'city'){
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
+    ctx.fillStyle = '#fff';
+    const u = r / 5;
+    ctx.fillRect(-3.4*u, -.6*u, 1.8*u, 3*u); ctx.fillRect(-1.2*u, -2.8*u, 2.2*u, 5.2*u); ctx.fillRect(1.4*u, -1.6*u, 2*u, 4*u);
+  } else {
+    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r*.92, -r*.55); ctx.lineTo(r*.8, r*.35); ctx.lineTo(0, r); ctx.lineTo(-r*.8, r*.35); ctx.lineTo(-r*.92, -r*.55); ctx.closePath();
+    ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
+    ctx.fillStyle = '#fff'; const u = r / 5;
+    ctx.fillRect(-2.4*u, -1.2*u, 4.8*u, 3.4*u);
+    for (let k = -2; k <= 1; k += 1.2) ctx.fillRect(k*u, -2.4*u, .9*u, 1.4*u);
+  }
+  ctx.restore();
+}
+
+let menuT = 0;
+function draw(now){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#0b1622'; ctx.fillRect(0, 0, innerWidth, innerHeight);
-  if (!W) return;
-  if (dirty) paint();
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(off, view.x, view.y, W*view.s, H*view.s);
-  // labels
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let k = 1; k < nations.length; k++){
-    const n = nations[k]; if (!n.alive || n.cells === 0) continue;
-    const cx = view.x + (n.sx / n.cells + .5) * view.s, cy = view.y + (n.sy / n.cells + .5) * view.s;
-    const fs = Math.max(9, Math.min(34, Math.sqrt(n.cells) * view.s * .22));
-    if (fs < 9.5 && k !== me) continue;
-    ctx.font = `700 ${fs}px ${getComputedStyle(document.body).fontFamily}`;
-    ctx.lineWidth = Math.max(2, fs/5); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.fillStyle = '#fff';
-    ctx.strokeText(n.name, cx, cy - fs*.55); ctx.fillText(n.name, cx, cy - fs*.55);
-    ctx.font = `600 ${fs*.85}px ${getComputedStyle(document.body).fontFamily}`;
-    ctx.strokeText(fmt(n.troops), cx, cy + fs*.45); ctx.fillText(fmt(n.troops), cx, cy + fs*.45);
-    if (k === me){ ctx.fillStyle = '#ffb547'; ctx.beginPath(); ctx.arc(cx, cy - fs*1.35, Math.max(3, fs*.18), 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#081420'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  if (!bake) return;
+  if (phase === 'menu'){ // slow cinematic drift behind menus
+    menuT += 1/60;
+    const base = Math.max(innerWidth / W, innerHeight / H) * 1.25;
+    view.s = base * (1 + Math.sin(menuT * .05) * .06);
+    view.x = (innerWidth - W*view.s) / 2 + Math.sin(menuT * .07) * W * view.s * .06;
+    view.y = (innerHeight - H*view.s) / 2 + Math.cos(menuT * .05) * H * view.s * .05;
   }
-  // hover highlight
-  if (hover >= 0 && phase === 'play'){
-    const o = owner[hover];
-    if (terrain[hover] !== T_WATER && o !== me){
-      ctx.strokeStyle = adj[me*NN + o] ? 'rgba(255,181,71,.95)' : 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
-      const hx = hover % W, hy = (hover/W)|0;
-      ctx.strokeRect(view.x + hx*view.s, view.y + hy*view.s, view.s, view.s);
+  flushDirty();
+  let ox = 0, oy = 0;
+  if (shake > 0){ ox = (Math.random() - .5) * shake; oy = (Math.random() - .5) * shake; shake *= .9; if (shake < .3) shake = 0; }
+  const vx = view.x + ox, vy = view.y + oy, vs = view.s;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bake, vx, vy, W*vs, H*vs);
+  ctx.imageSmoothingEnabled = vs < SC * 1.6;
+  ctx.drawImage(ov, vx, vy, W*vs, H*vs);
+  ctx.imageSmoothingEnabled = true;
+
+  // capture flashes
+  if (flashes.length){
+    ctx.globalCompositeOperation = 'lighter';
+    let cut = 0;
+    for (let k = 0; k < flashes.length; k += 2){
+      const age = now - flashes[k+1];
+      if (age > 600){ cut = k + 2; continue; }
+      const c = flashes[k];
+      ctx.fillStyle = `rgba(255,240,200,${(1 - age/600) * .55})`;
+      ctx.fillRect(vx + (c % W) * vs, vy + ((c / W) | 0) * vs, vs, vs);
+    }
+    if (cut) flashes.splice(0, cut);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // spawn ghosts
+  if (phase === 'spawn'){
+    for (const n of nations) if (n.id && n.spawn && !n.bot){
+      const x = vx + (n.spawn[0] + .5) * vs, y = vy + (n.spawn[1] + .5) * vs, pr = (now / 900) % 1;
+      ctx.strokeStyle = n.color; ctx.globalAlpha = 1 - pr; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(x, y, vs * (3 + pr * 5), 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  }
+
+  // buildings
+  const bs = clamp(vs * 2.6, 14, 32);
+  for (const b of buildings) drawBuilding(b, vx + (b.cell % W + .5) * vs, vy + (((b.cell / W) | 0) + .5) * vs, bs);
+
+  // boats
+  for (const b of boats){
+    const n = nations[b.owner]; if (!n) continue;
+    if (b.px === undefined){ b.px = b.x; b.py = b.y; b.hd = 0; }
+    const f = NET.role === 'client' ? Math.min(1, (now - lastTickAt) / TICK) : 1;
+    const bx = b.px + (b.x - b.px) * f, by = b.py + (b.y - b.py) * f;
+    if (Math.abs(b.x - b.px) + Math.abs(b.y - b.py) > .01) b.hd = Math.atan2(b.y - b.py, b.x - b.px);
+    if (NET.role !== 'client'){ b.px = b.x; b.py = b.y; }
+    const x = vx + (bx + .5) * vs, y = vy + (by + .5) * vs, s = clamp(vs * 1.6, 7, 22);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(b.hd || 0);
+    ctx.fillStyle = 'rgba(255,255,255,.25)';
+    for (let k = 1; k <= 3; k++){ ctx.beginPath(); ctx.arc(-s * (.6 + k*.5), 0, s * (.18 + k*.06), 0, 7); ctx.fill(); }
+    ctx.fillStyle = n.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, s * .12);
+    ctx.beginPath(); ctx.moveTo(s*.9, 0); ctx.lineTo(s*.3, -s*.45); ctx.lineTo(-s*.7, -s*.4); ctx.lineTo(-s*.7, s*.4); ctx.lineTo(s*.3, s*.45); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    if (vs > 3.5){ ctx.font = `700 ${Math.max(10, s*.7)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff'; ctx.strokeText(fmt(b.troops), x, y - s); ctx.fillText(fmt(b.troops), x, y - s); }
+  }
+
+  // missiles
+  const nt = nowTick();
+  for (const m of missiles){
+    const p = clamp((nt - m.t0) / (m.t1 - m.t0), 0, 1);
+    const pos = q => { const ax = m.sx + (m.tx - m.sx) * q, ay = m.sy + (m.ty - m.sy) * q; const hgt = Math.sin(q * Math.PI) * Math.hypot(m.tx - m.sx, m.ty - m.sy) * .35; return [vx + (ax + .5) * vs, vy + (ay + .5 - hgt) * vs]; };
+    // target marker
+    const tx = vx + (m.tx + .5) * vs, ty = vy + (m.ty + .5) * vs;
+    ctx.strokeStyle = `rgba(255,80,80,${.5 + .5 * Math.sin(now / 90)})`; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.arc(tx, ty, NUKE_R * vs, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 14; k++){
+      const q0 = Math.max(0, p - k * .02), q1 = Math.max(0, p - (k+1) * .02);
+      const [x0, y0] = pos(q0), [x1, y1] = pos(q1);
+      ctx.strokeStyle = `rgba(255,${200 - k*10},${120 - k*8},${.85 - k * .06})`; ctx.lineWidth = Math.max(1, 5 - k * .3);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    const [hx, hy] = pos(p);
+    ctx.fillStyle = '#fff'; ctx.shadowColor = '#ffb547'; ctx.shadowBlur = 16; ctx.beginPath(); ctx.arc(hx, hy, 4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  }
+  // explosions
+  for (let k = booms.length - 1; k >= 0; k--){
+    const b = booms[k], age = (now - b.t) / 1000;
+    if (age > 1.4){ booms.splice(k, 1); continue; }
+    const x = vx + (b.x + .5) * vs, y = vy + (b.y + .5) * vs, R = NUKE_R * vs;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R * (1 + age));
+    g.addColorStop(0, `rgba(255,255,230,${Math.max(0, 1 - age * 1.6)})`); g.addColorStop(.4, `rgba(255,150,40,${Math.max(0, .8 - age)})`); g.addColorStop(1, 'rgba(255,60,20,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * (1 + age), 0, 7); ctx.fill();
+    ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, .8 - age * .7)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, R * (.3 + age * 1.8), 0, 7); ctx.stroke();
+  }
+
+  // labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (const n of nations){
+    if (!n.id || !n.alive || n.lx < 0) continue;
+    n.dx += (n.lx - n.dx) * .12; n.dy += (n.ly - n.dy) * .12;
+    const x = vx + (n.dx + .5) * vs, y = vy + (n.dy + .5) * vs;
+    const fs = clamp(n.ld * vs * .42, 0, 34);
+    if (fs < 8 && n.id !== myId) continue;
+    const f = Math.max(fs, 10);
+    const ally = isAlly(n.id, myId);
+    ctx.font = `700 ${f}px ${FONT}`;
+    ctx.lineWidth = Math.max(2.5, f / 4.5); ctx.strokeStyle = 'rgba(5,12,20,.72)'; ctx.fillStyle = '#fff';
+    const name = (ally ? '🤝 ' : '') + n.name;
+    ctx.strokeText(name, x, y - f * .5); ctx.fillText(name, x, y - f * .5);
+    ctx.font = `600 ${f * .82}px ${FONT}`;
+    ctx.fillStyle = n.id === myId ? '#ffd38a' : '#e5edf5';
+    ctx.strokeText(fmt(n.troops), x, y + f * .48); ctx.fillText(fmt(n.troops), x, y + f * .48);
+    if (n.emo && now < n.emoT){
+      const a = Math.min(1, (n.emoT - now) / 400), bob = Math.sin(now / 150) * 3;
+      ctx.globalAlpha = a; ctx.font = `${Math.max(22, f * 1.4)}px sans-serif`; ctx.fillText(n.emo, x, y - f * 1.6 - 12 + bob); ctx.globalAlpha = 1;
+    }
+  }
+
+  // hover / aim
+  if (hover >= 0 && (phase === 'play' || phase === 'spawn')){
+    const hx = vx + (hover % W) * vs, hy = vy + ((hover / W) | 0) * vs;
+    if (mode === 'nuke'){
+      ctx.strokeStyle = 'rgba(255,80,80,.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.arc(hx + vs/2, hy + vs/2, NUKE_R * vs, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    } else if (terrain[hover] !== T_WATER){
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.5; ctx.strokeRect(hx, hy, vs, vs);
+      if (phase === 'spawn'){ ctx.strokeStyle = 'rgba(255,181,71,.8)'; ctx.beginPath(); ctx.arc(hx + vs/2, hy + vs/2, vs * 3.2, 0, 7); ctx.stroke(); }
     }
   }
 }
 
-// ---------- HUD ----------
-let hudNext = 0;
-function hud(){
-  const p = nations[me]; if (!p) return;
-  const m = maxTroops(p);
-  $('tTroops').textContent = fmt(p.troops) + ' / ' + fmt(m);
-  $('tbar').firstElementChild.style.width = Math.min(100, p.troops / m * 100) + '%';
-  $('tInc').textContent = '+' + fmt(income(p));
-  $('tLand').textContent = (p.cells / landCount * 100).toFixed(1) + '%';
-  $('tTime').textContent = clock(Math.floor(ticks * TICK / 1000));
-  $('sendV').textContent = '= ' + fmt(p.troops * ratio()) + ' นาย';
-  const list = nations.slice(1).sort((a, b) => (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
-  $('rows').innerHTML = list.slice(0, 16).map(n =>
-    `<div class="row${n.id === me ? ' me' : ''}${n.alive ? '' : ' dead'}"><span class="sw" style="background:${n.color}"></span><span class="nm">${esc(n.name)}</span><span class="pc">${(n.cells/landCount*100).toFixed(1)}%</span></div>`).join('');
-  const mine = attacks.filter(a => a.from === me);
-  $('atks').hidden = mine.length === 0;
-  $('alist').innerHTML = mine.map(a => {
-    const t = a.to === 0 ? { name: 'ดินแดนว่าง', color: '#c4ba8c' } : nations[a.to];
-    return `<div class="a"><span class="sw" style="width:9px;height:9px;border-radius:2px;background:${t.color};display:inline-block"></span>${esc(t.name)}<b>${fmt(a.troops)}</b></div>`;
-  }).join('');
-}
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+/* =========================================================
+   HUD
+   ========================================================= */
+let mode = null;            // null | 'city' | 'fort' | 'nuke'
 const ratio = () => $('ratio').value / 100;
-$('ratio').addEventListener('input', () => { $('ratioV').textContent = $('ratio').value + '%'; });
+function setRatio(v){ $('ratio').value = v; $('ratioV').textContent = v + '%'; }
+$('ratio').addEventListener('input', () => setRatio($('ratio').value));
 
-let toastT = 0;
-function toast(msg, bad){
-  const t = $('toast'); t.textContent = msg; t.style.color = bad ? 'var(--bad)' : ''; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+function hud(){
+  const p = nations[myId]; if (!p) return;
+  const m = maxTroops(p);
+  $('meTroops').innerHTML = fmt(p.troops) + ' <small>/ ' + fmt(m) + '</small>';
+  $('meBar').style.width = Math.min(100, p.troops / m * 100) + '%';
+  $('meInc').textContent = '+' + fmt(income(p));
+  $('meGold').textContent = fmt(p.gold);
+  $('meLand').textContent = (p.cells / landCount * 100).toFixed(1) + '%';
+  $('clock').textContent = clock(tick / 10);
+  $('sendV').textContent = fmt(p.troops * ratio()) + ' นาย';
+  $('modeV').textContent = mode === 'city' ? 'แตะเพื่อสร้างเมือง' : mode === 'fort' ? 'แตะเพื่อสร้างป้อม' : mode === 'nuke' ? 'เลือกเป้าหมาย' : '';
+  const costs = { city: cityCost(p), fort: fortCost(p), nuke: nukeCost(p) };
+  $('cCity').textContent = fmt(costs.city); $('cFort').textContent = fmt(costs.fort); $('cNuke').textContent = fmt(costs.nuke);
+  document.querySelectorAll('.tool').forEach(b => { const t = b.dataset.t; b.classList.toggle('cant', p.gold < costs[t] || (t === 'nuke' && !p.cities)); b.classList.toggle('on', mode === t); });
+  // banner
+  const bn = $('banner');
+  if (phase === 'spawn'){
+    bn.hidden = false;
+    bn.innerHTML = NET.role === 'solo' ? 'แตะบนแผ่นดินเพื่อเลือกจุดเริ่มต้นของคุณ' : `เลือกจุดเริ่มต้น — เหลือ <b>${Math.max(0, Math.ceil((spawnEnd - tick) / 10))}</b> วิ`;
+  } else if (phase === 'play' && tick < peaceEnd){ bn.hidden = false; bn.innerHTML = `🕊️ สงบศึก <b>${Math.ceil((peaceEnd - tick) / 10)}</b> วิ — ยึดดินแดนว่างให้ได้มากที่สุด`; }
+  else bn.hidden = true;
+  // board
+  const list = nations.slice(1).filter(n => n.spawned || phase === 'spawn').sort((a, b) => (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
+  $('rows').innerHTML = list.map((n, k) => {
+    const tags = (n.id === myId ? '' : isAlly(n.id, myId) ? '<span class="i" title="พันธมิตร">🤝</span>' : '') + (!n.bot ? '<span class="i" title="ผู้เล่น">👤</span>' : '');
+    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
+  }).join('');
+  // operations
+  const mine = attacks.filter(a => a.from === myId), mb = boats.filter(b => b.owner === myId);
+  $('ops').hidden = !mine.length && !mb.length;
+  $('opl').innerHTML = mine.map(a => {
+    const t = a.to === 0 ? { name: 'ดินแดนว่าง', color: '#d9cc9a' } : nations[a.to];
+    return `<div class="o">⚔️ <span class="sw" style="background:${t.color}"></span>${esc(t.name)}<b>${fmt(a.troops)}</b><button data-r="${a.id}" title="ถอยทัพ">✕</button></div>`;
+  }).join('') + mb.map(b => `<div class="o">⛵ ยกพลขึ้นบก<b>${fmt(b.troops)}</b></div>`).join('');
+  peak = Math.max(peak, p.cells / landCount);
+  $('dead').hidden = !(phase === 'play' && p.spawned && !p.alive);
+}
+$('opl').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b) cmd({ k: 'retreat', id: +b.dataset.r }); });
+$('rows').addEventListener('click', e => {
+  const r = e.target.closest('.r'); if (!r) return;
+  const n = nations[+r.dataset.id]; if (!n || n.id === myId || !n.alive) return;
+  const rect = r.getBoundingClientRect();
+  openCtx(n.lx >= 0 ? n.ly * W + n.lx : -1, rect.left - 240, rect.top, n.id);
+});
+
+function toast(msg, kind, ms){
+  const t = document.createElement('div'); t.className = 'toast glass' + (kind ? ' ' + kind : ''); t.textContent = msg;
+  const box = $('toasts'); box.prepend(t);
+  while (box.children.length > 4) box.lastChild.remove();
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, ms || 2600);
+}
+function reqToast(from){
+  const n = nations[from]; if (!n) return;
+  const t = document.createElement('div'); t.className = 'toast glass req';
+  t.innerHTML = `<span><span class="sw" style="background:${n.color}"></span> <b>${esc(n.name)}</b> ขอเป็นพันธมิตร</span><button class="btn pri">ตกลง</button><button class="btn">ปฏิเสธ</button>`;
+  const [yes, no] = t.querySelectorAll('button');
+  yes.onclick = () => { cmd({ k: 'ally', to: from }); t.remove(); };
+  no.onclick = () => { cmd({ k: 'allyNo', to: from }); t.remove(); };
+  $('toasts').prepend(t);
+  setTimeout(() => t.remove(), 19000);
+  sfx('req');
+}
+function chatLine(html, sys){
+  const box = $('msgs'), d = document.createElement('div'); d.className = 'm' + (sys ? ' sys' : ''); d.innerHTML = html;
+  box.append(d); while (box.children.length > 60) box.firstChild.remove(); box.scrollTop = box.scrollHeight;
 }
 
-// ---------- input ----------
-let hover = -1;
-const pointers = new Map(); let dragStart = null, moved = false, pinch = null;
+/* ---------- events (all roles) ---------- */
+function onEvent(e){
+  const nm = id => nations[id] ? esc(nations[id].name) : '?';
+  switch (e.k){
+    case 'toast': toast(e.msg, e.kind); break;
+    case 'start': toast(settings.peace ? `เริ่มเกม! สงบศึก ${settings.peace} วินาที` : 'เริ่มเกม! บุกได้ทันที', 'good'); sfx('start'); setTimeout(focusMe, 50); break;
+    case 'elim':
+      if (e.id === myId){ toast('ประเทศของคุณล่มสลาย…', 'bad', 4000); sfx('lose'); }
+      else { toast(nations[e.id].name + ' ถูกกำจัดแล้ว'); sfx('elim'); }
+      chatLine(`💀 ${nm(e.id)} ถูกกำจัด`, true); break;
+    case 'req': reqToast(e.from); break;
+    case 'ally':
+      if (e.a === myId || e.b === myId){ toast('🤝 เป็นพันธมิตรกับ ' + nations[e.a === myId ? e.b : e.a].name + ' แล้ว', 'good'); sfx('ally'); }
+      chatLine(`🤝 ${nm(e.a)} และ ${nm(e.b)} เป็นพันธมิตรกัน`, true); break;
+    case 'betray':
+      if (e.b === myId){ toast('⚠️ ' + nations[e.a].name + ' ยกเลิกพันธมิตรกับคุณ!', 'bad', 4000); sfx('req'); }
+      else if (e.a === myId) toast('ยกเลิกพันธมิตรกับ ' + nations[e.b].name + ' แล้ว');
+      chatLine(`💔 ${nm(e.a)} ยกเลิกพันธมิตรกับ ${nm(e.b)}`, true); break;
+    case 'emo': { const n = nations[e.id]; if (n){ n.emo = e.e; n.emoT = performance.now() + 3200; chatLine(`<b style="color:${n.color}">${nm(e.id)}</b> ${esc(e.e)}`); } break; }
+    case 'chat': { const n = nations[e.id]; if (n){ chatLine(`<b style="color:${n.color}">${nm(e.id)}:</b> ${esc(e.text)}`); if (e.id !== myId) sfx('chat'); } break; }
+    case 'ms':
+      if (NET.role === 'client') missiles.push(e.m);
+      if (e.m.from === myId) sfx('launch');
+      else { const o = owner[e.m.ty * W + e.m.tx]; if (o === myId){ toast('🚀 ขีปนาวุธกำลังพุ่งมาหาคุณ!', 'bad', 3500); sfx('alarm'); } }
+      chatLine(`🚀 ${nm(e.m.from)} ยิงขีปนาวุธ`, true); break;
+    case 'boom':
+      booms.push({ x: e.x, y: e.y, t: performance.now() });
+      if (NET.role === 'client'){ const i = missiles.findIndex(m => m.tx === e.x && m.ty === e.y); if (i >= 0) missiles.splice(i, 1); }
+      shake = 14; sfx('boom'); break;
+    case 'over': winners = e.w; phase = 'over'; showEnd(); break;
+  }
+}
+
+/* ---------- context menu ---------- */
+function openCtx(cell, sx, sy, forceId){
+  const box = $('ctx');
+  const o = forceId || (cell >= 0 ? owner[cell] : 0);
+  if (phase !== 'play' || !nations[myId].alive) return;
+  if (o === myId){ box.hidden = true; return; }
+  const n = o ? nations[o] : null;
+  const me = nations[myId];
+  const ally = isAlly(o, myId);
+  const land = cell >= 0 && adj[myId*NN + o];
+  const pend = reqs.some(r => r.from === myId && r.to === o), incoming = reqs.some(r => r.from === o && r.to === myId);
+  let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ' 👤'}</div><div class="s">ทหาร ${fmt(n.troops)} · ดินแดน ${(n.cells/landCount*100).toFixed(1)}% · 🏙 ${n.cities} 🏰 ${n.forts}${ally ? ' · <span style="color:var(--ally)">พันธมิตร</span>' : ''}</div>`
+            : `<div class="h">ดินแดนว่าง</div><div class="s">${cell >= 0 ? T_NAME[terrain[cell]] : ''}</div>`;
+  const acts = [];
+  if (!ally && cell >= 0){
+    acts.push(['atk', land ? `⚔️ บุก (${fmt(me.troops * ratio())} นาย)` : `⛵ ยกพลขึ้นบก (${fmt(me.troops * ratio())} นาย)`]);
+    if (land) acts.push(['boat', '⛵ ส่งเรือไปขึ้นฝั่งแทน']);
+  }
+  if (n){
+    if (ally){ acts.push(['give', `🎁 ส่งทหารช่วย ${fmt(me.troops * ratio())} นาย`]); acts.push(['unally', '💔 ยกเลิกพันธมิตร']); }
+    else if (incoming) acts.push(['ally', '🤝 ตอบรับเป็นพันธมิตร']);
+    else acts.push(['ally', pend ? '⏳ รอคำตอบพันธมิตร…' : '🤝 ขอเป็นพันธมิตร']);
+    if (!ally && cell >= 0 && me.cities > 0) acts.push(['nuke', `🚀 ยิงขีปนาวุธ (${fmt(nukeCost(me))} ทอง)`]);
+  }
+  if (!acts.length){ box.hidden = true; return; }
+  h += acts.map(([k, t]) => `<button class="btn${k === 'unally' ? ' danger' : ''}" data-a="${k}">${t}</button>`).join('');
+  box.innerHTML = h; box.hidden = false;
+  const r = box.getBoundingClientRect();
+  box.style.left = clamp(sx, 8, innerWidth - r.width - 8) + 'px';
+  box.style.top = clamp(sy, 8, innerHeight - r.height - 8) + 'px';
+  box.onclick = e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'atk') cmd({ k: 'atk', cell, r: ratio() });
+    else if (a === 'boat') cmd({ k: 'atk', cell, r: ratio(), boat: 1 });
+    else if (a === 'nuke') cmd({ k: 'nuke', cell });
+    else if (a === 'give') cmd({ k: 'give', to: o, r: ratio() });
+    else cmd({ k: a, to: o });
+    box.hidden = true;
+  };
+}
+addEventListener('pointerdown', e => { if (!$('ctx').hidden && !e.target.closest('#ctx') && !e.target.closest('#rows')) $('ctx').hidden = true; }, true);
+
+/* ---------- tooltip ---------- */
+function updateTip(mx, my){
+  const tip = $('tip');
+  if (hover < 0 || phase !== 'play' || terrain[hover] === T_WATER || pointers.size){ tip.hidden = true; return; }
+  const o = owner[hover], n = o ? nations[o] : null;
+  let act = '';
+  if (mode === 'city' || mode === 'fort') act = o === myId ? 'แตะเพื่อสร้าง' : 'ต้องสร้างในดินแดนของคุณ';
+  else if (mode === 'nuke') act = 'แตะเพื่อยิง';
+  else if (o !== myId && nations[myId].alive){ act = isAlly(o, myId) ? 'พันธมิตร — คลิกขวาเพื่อตัวเลือก' : adj[myId*NN + o] ? '⚔️ คลิกเพื่อบุก' : '⛵ คลิกเพื่อส่งเรือ'; }
+  tip.innerHTML = (n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}</div><div class="s">ทหาร ${fmt(n.troops)} · ${T_NAME[terrain[hover]]}</div>`
+                     : `<div class="h">ดินแดนว่าง</div><div class="s">${T_NAME[terrain[hover]]} · ใช้ทหาร ×${TC[terrain[hover]]}</div>`) + (act ? `<div class="a">${act}</div>` : '');
+  tip.hidden = false;
+  tip.style.left = Math.min(mx, innerWidth - 220) + 'px'; tip.style.top = Math.min(my, innerHeight - 90) + 'px';
+}
+
+/* =========================================================
+   input
+   ========================================================= */
+let hover = -1, lpTimer = 0;
+const pointers = new Map(); let drag = null, moved = false, pinch = null;
 function cellAt(sx, sy){
   const x = Math.floor((sx - view.x) / view.s), y = Math.floor((sy - view.y) / view.s);
   if (x < 0 || y < 0 || x >= W || y >= H) return -1;
   return y*W + x;
 }
-function zoomAt(sx, sy, f){
-  const ns = Math.max(1, Math.min(60, view.s * f)); f = ns / view.s;
-  view.x = sx - (sx - view.x) * f; view.y = sy - (sy - view.y) * f; view.s = ns;
-}
-cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); if (phase !== 'menu') zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0016)); }, { passive: false });
+cv.addEventListener('contextmenu', e => { e.preventDefault(); const c = cellAt(e.clientX, e.clientY); if (c >= 0 && terrain[c] !== T_WATER) openCtx(c, e.clientX + 6, e.clientY + 6); });
 cv.addEventListener('pointerdown', e => {
+  if (phase === 'menu') return;
+  if (e.button === 2) return;
   cv.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pointers.size === 1){ dragStart = [e.clientX, e.clientY, view.x, view.y]; moved = false; }
-  else if (pointers.size === 2){ const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0]-b[0], a[1]-b[1]), s: view.s }; moved = true; }
+  if (pointers.size === 1){
+    drag = [e.clientX, e.clientY, view.x, view.y]; moved = false;
+    clearTimeout(lpTimer);
+    if (e.pointerType !== 'mouse') lpTimer = setTimeout(() => { if (!moved && pointers.size === 1){ moved = true; const c = cellAt(e.clientX, e.clientY); if (c >= 0 && terrain[c] !== T_WATER){ openCtx(c, e.clientX - 115, e.clientY - 150); if (navigator.vibrate) navigator.vibrate(15); } } }, 480);
+  } else if (pointers.size === 2){ clearTimeout(lpTimer); const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0]-b[0], a[1]-b[1]), s: view.s }; moved = true; }
 });
 cv.addEventListener('pointermove', e => {
-  if (e.pointerType === 'mouse') hover = cellAt(e.clientX, e.clientY);
+  if (e.pointerType === 'mouse'){ hover = cellAt(e.clientX, e.clientY); updateTip(e.clientX, e.clientY); }
   if (!pointers.has(e.pointerId)) return;
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
   if (pointers.size === 2 && pinch){
-    const [a, b] = [...pointers.values()];
-    const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    const [a, b] = [...pointers.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
     zoomAt((a[0]+b[0])/2, (a[1]+b[1])/2, (pinch.s * d / pinch.d) / view.s);
-  } else if (dragStart){
-    const dx = e.clientX - dragStart[0], dy = e.clientY - dragStart[1];
-    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-    if (moved){ view.x = dragStart[2] + dx; view.y = dragStart[3] + dy; }
+  } else if (drag){
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+    if (Math.abs(dx) + Math.abs(dy) > 7){ moved = true; clearTimeout(lpTimer); }
+    if (moved){ view.x = drag[2] + dx; view.y = drag[3] + dy; }
   }
 });
 function up(e){
   if (!pointers.has(e.pointerId)) return;
-  pointers.delete(e.pointerId);
-  if (pointers.size === 0){
-    if (!moved && dragStart) tap(e.clientX, e.clientY);
-    dragStart = null; pinch = null;
-  } else if (pointers.size === 1){ const [p] = [...pointers.values()]; dragStart = [p[0], p[1], view.x, view.y]; pinch = null; }
+  pointers.delete(e.pointerId); clearTimeout(lpTimer);
+  if (pointers.size === 0){ if (!moved && drag) tap(e.clientX, e.clientY); drag = null; pinch = null; }
+  else if (pointers.size === 1){ const [p] = [...pointers.values()]; drag = [p[0], p[1], view.x, view.y]; pinch = null; }
 }
-cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); dragStart = null; pinch = null; });
-cv.addEventListener('pointerleave', () => { hover = -1; });
+cv.addEventListener('pointerup', up);
+cv.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); drag = null; pinch = null; clearTimeout(lpTimer); });
+cv.addEventListener('pointerleave', () => { hover = -1; $('tip').hidden = true; });
 
+function cmd(c){ if (NET.role === 'client') NET.send({ t: 'c', c }); else handleCmd(myId, c); }
 function tap(sx, sy){
+  audioOn();
   const c = cellAt(sx, sy);
-  if (phase === 'spawn'){
-    if (c < 0 || terrain[c] === T_WATER){ toast('เลือกบนแผ่นดินนะ', true); return; }
-    const x = c % W, y = (c/W)|0;
-    if (owner[c] !== 0){ toast('ตรงนี้มีเจ้าของแล้ว', true); return; }
-    nations[me].spawn = [x, y]; claimSpawn(nations[me], x, y);
-    placeBots();
-    phase = 'play'; $('hint').hidden = true; dirty = true;
-    toast('เริ่มขยายดินแดน! แตะพื้นที่ติดพรมแดนเพื่อบุก');
-    return;
-  }
-  if (phase !== 'play' || ended || !nations[me].alive) return;
-  if (c < 0 || terrain[c] === T_WATER) return;
+  if (phase === 'spawn'){ if (c >= 0) cmd({ k: 'spawn', cell: c }); return; }
+  if (phase !== 'play' || !nations[myId].alive || c < 0) return;
+  if (mode === 'city' || mode === 'fort'){ cmd({ k: 'build', kind: mode, cell: c }); setMode(null); return; }
+  if (mode === 'nuke'){ cmd({ k: 'nuke', cell: c }); setMode(null); return; }
+  if (terrain[c] === T_WATER) return;
   const o = owner[c];
-  if (o === me) return;
-  if (!adj[me*NN + o]){ toast('ยังไม่มีพรมแดนติดกับ ' + (o === 0 ? 'ดินแดนนี้' : nations[o].name), true); return; }
-  const amt = nations[me].troops * ratio();
-  if (amt < 5){ toast('กำลังพลไม่พอ', true); return; }
-  launch(me, o, amt);
+  if (o === myId) return;
+  if (isAlly(o, myId)){ openCtx(c, sx + 6, sy + 6); return; }
+  cmd({ k: 'atk', cell: c, r: ratio() });
 }
-
+function setMode(m){
+  mode = mode === m ? null : m;
+  cv.classList.toggle('aim', !!mode);
+  if (mode === 'nuke' && !nations[myId].cities){ toast('ต้องมีเมืองก่อนจึงจะยิงขีปนาวุธได้', 'bad'); mode = null; }
+  hud();
+}
+document.querySelector('.tools').addEventListener('click', e => { const b = e.target.closest('.tool'); if (b && phase === 'play') setMode(b.dataset.t); });
 addEventListener('keydown', e => {
-  if (phase !== 'play' && phase !== 'over') return;
-  if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
-  if (/^[0-9]$/.test(e.key)){ const v = e.key === '0' ? 100 : +e.key * 10; $('ratio').value = v; $('ratioV').textContent = v + '%'; }
-  else if (e.key === ' '){ e.preventDefault(); setSpeed(speed === 0 ? 1 : 0); }
-  else if (e.key === 'f') fit();
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'range'){ if (e.key === 'Escape') e.target.blur(); return; }
+  if (phase !== 'play' && phase !== 'spawn' && phase !== 'over') return;
+  if (/^[0-9]$/.test(e.key)) setRatio(e.key === '0' ? 100 : +e.key * 10);
+  else if (e.key === 'Escape'){ setMode(null); $('ctx').hidden = true; }
+  else if (e.key === 'c' || e.key === 'C') setMode('city');
+  else if (e.key === 'f' || e.key === 'F') setMode('fort');
+  else if (e.key === 'n' || e.key === 'N') setMode('nuke');
+  else if (e.key === ' ' && NET.role === 'solo'){ e.preventDefault(); setSpeed(speed === 0 ? 1 : 0); }
+  else if (e.key === 'Enter' && NET.role !== 'solo'){ e.preventDefault(); $('chatIn').focus(); }
 });
-
 function setSpeed(s){ speed = s; document.querySelectorAll('#speed .btn').forEach(b => b.classList.toggle('on', +b.dataset.s === s)); }
 $('speed').addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) setSpeed(+b.dataset.s); });
 $('zin').onclick = () => zoomAt(innerWidth/2, innerHeight/2, 1.4);
 $('zout').onclick = () => zoomAt(innerWidth/2, innerHeight/2, 1/1.4);
 $('zfit').onclick = fit;
+$('zme').onclick = focusMe;
+$('bExit').onclick = () => {
+  const msg = NET.role === 'host' ? 'ออกจากเกม? ห้องจะปิดและเพื่อนทุกคนจะหลุดจากเกม' : 'ออกจากเกมนี้?';
+  if (phase === 'over' || confirm(msg)) goHome();
+};
+addEventListener('pagehide', () => NET.close());
+$('emos').innerHTML = EMOJIS.map(e => `<button data-e="${e}">${e}</button>`).join('');
+$('emos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cmd({ k: 'emo', e: b.dataset.e }); });
+$('chatIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ const t = $('chatIn').value.trim(); if (t) cmd({ k: 'chat', text: t }); $('chatIn').value = ''; } });
+$('chatHead').onclick = () => $('chat').classList.toggle('fold');
 
-// ---------- game flow ----------
-function newGame(){
-  seed = (Date.now() * 2654435761) >>> 0;
-  genMap();
-  const total = settings.bots + 1;
-  const cols = COLORS.slice(1).sort(() => rnd() - .5);
-  const names = BOT_NAMES.slice().sort(() => rnd() - .5);
-  nations = [makeNation(0, 'ดินแดนว่าง', '#c4ba8c', false)];
-  nations.push(makeNation(1, ($('pname').value.trim() || 'คุณ'), COLORS[0], false));
-  for (let k = 0; k < settings.bots; k++) nations.push(makeNation(k + 2, names[k], cols[k], true));
-  me = 1; NN = total + 1;
-  adj = new Uint8Array(NN*NN); attackMap = new Array(NN*NN).fill(null);
-  attacks = []; ticks = 0; ended = false; tickAcc = 0;
-  setupRender(); fit();
-  phase = 'spawn';
-  $('menu').hidden = true; $('end').hidden = true;
-  ['top','board','bottom','zoom','hint'].forEach(id => $(id).hidden = false);
-  $('atks').hidden = true;
-  setSpeed(1);
+/* =========================================================
+   sound
+   ========================================================= */
+let AC = null;
+function audioOn(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }
+function tone(f, dur, type, vol, delay, slide){
+  if (!AC || prof.mute) return;
+  const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .05);
 }
-$('start').onclick = newGame;
-$('again').onclick = () => { $('end').hidden = true; $('menu').hidden = false; phase = 'menu'; };
-$('watch').onclick = () => { $('end').hidden = true; };
-
-function frame(t){
-  const dt = Math.min(250, t - lastT); lastT = t;
-  if (phase === 'play'){
-    tickAcc += dt * speed;
-    let guard = 0;
-    while (tickAcc >= TICK && guard++ < 12){ step(); tickAcc -= TICK; }
-    if (t > hudNext){ hud(); hudNext = t + 150; }
+function noise(dur, vol, freq){
+  if (!AC || prof.mute) return;
+  const len = AC.sampleRate * dur, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  f.type = 'lowpass'; f.frequency.value = freq || 800; g.gain.value = vol || .4;
+  s.buffer = buf; s.connect(f).connect(g).connect(AC.destination); s.start();
+}
+function sfx(k){
+  switch (k){
+    case 'atk': tone(180, .12, 'square', .06, 0, 120); break;
+    case 'boat': tone(300, .25, 'triangle', .08, 0, 200); tone(220, .3, 'triangle', .06, .1); break;
+    case 'land': noise(.25, .25, 1200); break;
+    case 'build': tone(520, .1, 'triangle', .1); tone(780, .14, 'triangle', .1, .08); break;
+    case 'req': tone(660, .12, 'sine', .12); tone(880, .18, 'sine', .12, .12); break;
+    case 'ally': [523, 659, 784].forEach((f, i) => tone(f, .2, 'sine', .1, i * .08)); break;
+    case 'chat': tone(900, .06, 'sine', .05); break;
+    case 'elim': tone(300, .3, 'sawtooth', .05, 0, 120); break;
+    case 'lose': [392, 330, 262].forEach((f, i) => tone(f, .35, 'sawtooth', .07, i * .2)); break;
+    case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, .3, 'triangle', .12, i * .12)); break;
+    case 'start': tone(392, .15, 'triangle', .1); tone(587, .25, 'triangle', .1, .12); break;
+    case 'launch': noise(.8, .2, 500); tone(200, .8, 'sawtooth', .04, 0, 900); break;
+    case 'alarm': for (let i = 0; i < 3; i++) tone(880, .15, 'square', .06, i * .25, 600); break;
+    case 'boom': noise(1.4, .6, 400); tone(80, 1, 'sine', .3, 0, 30); break;
   }
-  draw();
+}
+function syncMute(){ $('mute').textContent = prof.mute ? '🔇' : '🔊'; }
+$('mute').onclick = () => { prof.mute = !prof.mute; store('frontline-prof', prof); syncMute(); };
+syncMute();
+
+/* =========================================================
+   game setup / flow
+   ========================================================= */
+function setupGame(seedV, st, infos, nid){
+  settings = Object.assign({}, settings, st);
+  genMap(seedV, settings.size, settings.style);
+  nations = [mkNation(0, 'ดินแดนว่าง', '#d9cc9a', false)];
+  for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid));
+  myId = nid; NN = nations.length;
+  adj = new Uint8Array(NN*NN); attackMap = new Array(NN*NN).fill(null);
+  distBuf = new Uint16Array(N); bfsPrev = new Int32Array(N); bfsQ = new Int32Array(N);
+  attacks = []; boats = []; buildings = []; missiles = []; allies = new Set(); reqs = []; changes = []; flashes.length = 0; booms.length = 0;
+  tick = 0; phase = 'spawn'; spawnEnd = 200; peaceEnd = 0; winners = null; peak = 0; mode = null;
+  buildBake(); fit();
+  lastTickAt = performance.now(); simAcc = 0;
+  showScreen(null);
+  $('hud').hidden = false; $('dead').hidden = true;
+  $('chat').hidden = NET.role === 'solo'; $('speed').hidden = $('speedSep').hidden = NET.role !== 'solo';
+  $('msgs').innerHTML = ''; $('ops').hidden = true;
+  $('meName').textContent = nations[myId] ? nations[myId].name : 'ผู้ชม'; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
+  setSpeed(1);
+  chatLine('เกมเริ่มแล้ว — กด Enter เพื่อแชท', true);
+  hud();
+}
+function showScreen(id){
+  for (const s of ['home', 'lobby', 'end']) $(s).hidden = s !== id;
+  if (id === 'home' || id === 'lobby'){ $('hud').hidden = true; $('ctx').hidden = true; $('tip').hidden = true; }
+}
+function showEnd(){
+  const win = winners && winners.includes(myId);
+  const me = nations[myId];
+  const order = nations.slice(1).sort((a, b) => (winners.includes(b.id) - winners.includes(a.id)) || (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
+  const rank = order.findIndex(n => n.id === myId) + 1;
+  $('endT').textContent = win ? (winners.length > 1 ? 'ชัยชนะร่วม 🤝' : 'ชัยชนะ! 🏆') : 'พ่ายแพ้';
+  $('endT').style.color = win ? 'var(--act)' : 'var(--bad)';
+  const wn = winners.map(id => nations[id].name).join(', ');
+  $('endS').textContent = win ? (winners.length > 1 ? 'พันธมิตรของคุณครองโลก: ' + wn : me.name + ' ครองโลกได้สำเร็จ') : 'ผู้ชนะคือ ' + wn;
+  $('eTime').textContent = clock(tick / 10); $('eRank').textContent = rank + '/' + (nations.length - 1);
+  $('ePeak').textContent = Math.round(Math.max(peak, me.peak || 0) * 100) + '%';
+  $('bAgain').textContent = NET.role === 'solo' ? 'เล่นอีกครั้ง' : NET.role === 'host' ? 'กลับห้องรอ (ทุกคน)' : 'รอโฮสต์เริ่มรอบใหม่';
+  $('bAgain').disabled = NET.role === 'client';
+  sfx(win ? 'win' : 'lose');
+  setTimeout(() => showScreen('end'), 900);
+}
+$('bWatch').onclick = () => { $('end').hidden = true; };
+$('bAgain').onclick = () => {
+  if (NET.role === 'host'){ NET.toLobby(); }
+  else { phase = 'menu'; lobbyRender(); showScreen('lobby'); }
+};
+$('bHome').onclick = () => goHome();
+$('bQuit2').onclick = () => goHome();
+
+/* ---------- simulation loop (timer-driven so a hidden host tab keeps running) ---------- */
+let simAcc = 0, simLast = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(1000, now - simLast); simLast = now;
+  if (!authority() || (phase !== 'spawn' && phase !== 'play')) return;
+  simAcc += dt * speed;
+  let guard = 0;
+  while (simAcc >= TICK && guard++ < 20){ step(); simAcc -= TICK; lastTickAt = now; if (tick % 10 === 0) computeLabels(); }
+}, 25);
+let hudNext = 0, labNext = 0;
+function frame(t){
+  if (phase !== 'menu' && t > hudNext && !$('hud').hidden){ hud(); hudNext = t + 150; }
+  if (NET.role === 'client' && t > labNext && phase !== 'menu'){ computeLabels(); labNext = t + 900; }
+  if (phase === 'spawn' && NET.role !== 'client' && tick % 2 === 0) computeLabels();
+  draw(t);
   requestAnimationFrame(frame);
 }
-addEventListener('resize', () => { resize(); });
+
+/* =========================================================
+   networking (PeerJS, host authoritative)
+   ========================================================= */
+const URLP = new URLSearchParams(location.search);
+const PS = URLP.get('ps');
+function peerOpts(){ if (PS){ const [h, p] = PS.split(':'); return { host: h, port: +p || 9000, path: '/', secure: location.protocol === 'https:', config: { iceServers: [] }, debug: 0 }; } return { debug: 0 }; }
+const NET = {
+  role: 'solo', peer: null, conns: new Map(), host: null, code: '', players: [], me: 'local',
+  bcast(m){ for (const c of this.conns.values()) if (c.open) try { c.send(m); } catch (e) {} },
+  sendTo(pid, m){ const c = this.conns.get(pid); if (c && c.open) try { c.send(m); } catch (e) {} },
+  send(m){ if (this.host && this.host.open) try { this.host.send(m); } catch (e) {} },
+  close(){ try { this.peer && this.peer.destroy(); } catch (e) {} this.peer = null; this.conns.clear(); this.host = null; this.role = 'solo'; },
+  lobbyMsg(){ return { t: 'lobby', players: this.players, settings, code: this.code }; },
+  pushLobby(){ this.bcast(this.lobbyMsg()); lobbyRender(); },
+  toLobby(){ phase = 'menu'; this.bcast({ t: 'lobby', players: this.players, settings, code: this.code, reset: 1 }); lobbyRender(); showScreen('lobby'); }
+};
+const CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+const freeColor = (pref) => { const used = new Set(NET.players.map(p => p.color)); if (pref >= 0 && !used.has(pref)) return pref; for (let i = 0; i < COLORS.length; i++) if (!used.has(i)) return i; return 0; };
+
+function hostRoom(){
+  NET.close(); NET.role = 'host'; NET.me = 'host';
+  NET.code = Array.from({ length: 4 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
+  NET.players = [{ pid: 'host', name: myName(), color: prof.color }];
+  $('homeErr').textContent = 'กำลังสร้างห้อง…';
+  let peer;
+  try { peer = new Peer(PREFIX + NET.code, peerOpts()); } catch (e) { $('homeErr').textContent = 'ระบบออนไลน์ใช้งานไม่ได้'; return; }
+  NET.peer = peer;
+  peer.on('open', () => { $('homeErr').textContent = ''; phase = 'menu'; lobbyRender(); showScreen('lobby'); });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id'){ hostRoom(); return; }
+    if (phase === 'menu' && !$('home').hidden) $('homeErr').textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + e.type + ')';
+  });
+  peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
+  peer.on('connection', conn => {
+    conn.on('data', d => hostRecv(conn, d));
+    conn.on('close', () => hostDrop(conn.peer));
+    conn.on('error', () => {});
+  });
+}
+function hostRecv(conn, d){
+  if (!d || typeof d !== 'object') return;
+  const pid = conn.peer;
+  if (d.t === 'hello'){
+    if (phase !== 'menu'){ conn.send({ t: 'deny', msg: 'เกมในห้องนี้เริ่มไปแล้ว รอรอบหน้านะ' }); setTimeout(() => conn.close(), 500); return; }
+    if (NET.players.length >= MAX_PLAYERS && !NET.players.some(p => p.pid === pid)){ conn.send({ t: 'deny', msg: 'ห้องเต็มแล้ว' }); setTimeout(() => conn.close(), 500); return; }
+    NET.conns.set(pid, conn);
+    if (!NET.players.some(p => p.pid === pid)) NET.players.push({ pid, name: clean(d.name) || 'ผู้เล่น', color: freeColor(Number.isInteger(d.color) ? d.color : -1) });
+    NET.pushLobby(); sfx('chat');
+    return;
+  }
+  if (!NET.conns.has(pid)) return;
+  if (d.t === 'color' && phase === 'menu'){ const p = NET.players.find(p => p.pid === pid); if (p && Number.isInteger(d.color) && d.color >= 0 && d.color < COLORS.length && !NET.players.some(q => q.color === d.color)) { p.color = d.color; NET.pushLobby(); } return; }
+  if (d.t === 'c' && (phase === 'spawn' || phase === 'play')){ const n = nations.find(n => n.pid === pid); if (n) handleCmd(n.id, d.c); }
+}
+function hostDrop(pid){
+  NET.conns.delete(pid);
+  const i = NET.players.findIndex(p => p.pid === pid);
+  if (phase === 'menu'){ if (i >= 0){ NET.players.splice(i, 1); NET.pushLobby(); } return; }
+  const n = nations.find(n => n.pid === pid);
+  if (n && n.alive){ n.bot = true; n.pid = null; emit({ k: 'toast', msg: n.name + ' หลุดจากเกม — บอทควบคุมแทน' }); emit({ k: 'chat', id: n.id, text: '(ออกจากเกม)' }); }
+  if (i >= 0) NET.players.splice(i, 1);
+}
+function joinRoom(code){
+  code = code.toUpperCase().replace(/[^A-Z]/g, '');
+  if (code.length !== 4){ $('homeErr').textContent = 'รหัสห้องมี 4 ตัวอักษร'; return; }
+  NET.close(); NET.role = 'client'; NET.code = code;
+  $('homeErr').textContent = 'กำลังเข้าห้อง ' + code + '…';
+  let peer;
+  try { peer = new Peer(peerOpts()); } catch (e) { $('homeErr').textContent = 'ระบบออนไลน์ใช้งานไม่ได้'; return; }
+  NET.peer = peer;
+  const to = setTimeout(() => { if (!NET.host || !NET.host.open){ $('homeErr').textContent = 'หาห้อง ' + code + ' ไม่เจอ ลองตรวจรหัสอีกครั้ง'; NET.close(); } }, 12000);
+  peer.on('open', id => {
+    NET.me = id;
+    const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
+    NET.host = conn;
+    conn.on('open', () => { clearTimeout(to); conn.send({ t: 'hello', name: myName(), color: prof.color }); });
+    conn.on('data', clientRecv);
+    conn.on('close', () => { if (NET.role === 'client'){ toast('การเชื่อมต่อกับโฮสต์หลุด', 'bad', 5000); goHome('โฮสต์ปิดห้องหรือการเชื่อมต่อหลุด'); } });
+  });
+  peer.on('error', e => { if (e.type === 'peer-unavailable'){ clearTimeout(to); $('homeErr').textContent = 'ไม่พบห้อง ' + code; NET.close(); } else if (!$('home').hidden) $('homeErr').textContent = 'เชื่อมต่อไม่ได้ (' + e.type + ')'; });
+}
+function clientRecv(d){
+  if (!d || typeof d !== 'object') return;
+  switch (d.t){
+    case 'lobby':
+      NET.players = d.players; settings = Object.assign(settings, d.settings); NET.code = d.code;
+      if (phase !== 'menu' && !d.reset) return;
+      phase = 'menu'; $('homeErr').textContent = ''; lobbyRender(); showScreen('lobby'); break;
+    case 'deny': $('homeErr').textContent = d.msg; NET.close(); showScreen('home'); break;
+    case 'start': { const mine = d.nations.find(n => n.pid === NET.me); setupGame(d.seed, d.settings, d.nations, mine ? mine.id : 0); break; }
+    case 'k': if (phase !== 'menu') applyTick(d); break;
+    case 'e': if (phase !== 'menu') onEvent(d.e); break;
+  }
+}
+function startGame(){
+  audioOn();
+  const seedV = (Math.random() * 4294967296) >>> 0;
+  const st = Object.assign({}, settings);
+  const infos = [];
+  const used = new Set();
+  NET.players.forEach((p, i) => { infos.push({ id: i + 1, name: p.name, color: COLORS[p.color], bot: false, pid: p.pid }); used.add(p.color); });
+  const names = BOT_NAMES.slice().sort(() => Math.random() - .5);
+  const cols = COLORS.map((c, i) => i).filter(i => !used.has(i)).sort(() => Math.random() - .5);
+  const nb = Math.min(st.bots, 16 - infos.length);
+  for (let k = 0; k < nb; k++) infos.push({ id: infos.length + 1, name: names[k], color: COLORS[cols[k % cols.length]], bot: true, pid: null });
+  if (NET.role === 'host') NET.bcast({ t: 'start', seed: seedV, settings: st, nations: infos });
+  setupGame(seedV, st, infos, 1);
+  if (NET.role !== 'solo') spawnEnd = tick + 200;
+}
+
+/* ---------- lobby UI ---------- */
+function myName(){ return clean($('pname').value) || prof.name || 'ประเทศของฉัน'; }
+function colorPicker(el, cur, taken, onPick){
+  el.innerHTML = COLORS.map((c, i) => `<button style="background:${c}" data-i="${i}" class="${i === cur ? 'on' : ''}${taken.has(i) && i !== cur ? ' taken' : ''}" aria-label="สี ${i+1}"></button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b) onPick(+b.dataset.i); };
+}
+function homeRender(){
+  colorPicker($('pcolors'), prof.color, new Set(), i => { prof.color = i; store('frontline-prof', prof); homeRender(); });
+}
+function lobbyRender(){
+  const host = NET.role !== 'client';
+  $('lobTitle').textContent = NET.role === 'solo' ? 'เล่นกับบอท' : 'ห้องเล่นกับเพื่อน';
+  $('roomBox').hidden = NET.role === 'solo';
+  if (NET.role === 'solo') NET.players = [{ pid: 'local', name: myName(), color: prof.color }];
+  if (NET.role !== 'solo'){
+    $('rcode').textContent = NET.code;
+    const url = joinUrl();
+    if ($('qr').dataset.u !== url){
+      try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { $('qr').textContent = ''; }
+      $('qr').dataset.u = url;
+    }
+  }
+  $('pcount').textContent = NET.role === 'solo' ? '' : `(${NET.players.length}/${MAX_PLAYERS})`;
+  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b><span class="tagx">${i === 0 && NET.role !== 'solo' ? '👑 โฮสต์' : p.pid === NET.me ? 'คุณ' : ''}</span></div>`).join('')
+    + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ×${settings.bots}<span class="tagx">🤖</span></div>` : '');
+  const mine = NET.players.find(p => p.pid === NET.me);
+  colorPicker($('lcolors'), mine ? mine.color : prof.color, new Set(NET.players.filter(p => p.pid !== NET.me).map(p => p.color)), i => {
+    prof.color = i; store('frontline-prof', prof);
+    if (NET.role === 'client') NET.send({ t: 'color', color: i });
+    else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.color = i; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
+  });
+  document.querySelectorAll('#sets .seg').forEach(seg => {
+    const k = seg.dataset.k, v = settings[k];
+    seg.classList.toggle('ro', !host);
+    seg.querySelectorAll('.btn').forEach(b => b.classList.toggle('on', (k === 'size' || k === 'style') ? b.dataset.v === v : +b.dataset.v === v));
+  });
+  $('bStart').hidden = !host;
+  $('lobWait').textContent = host ? (NET.role === 'host' && NET.players.length < 2 ? 'รอเพื่อนเข้าห้อง… (เริ่มคนเดียวกับบอทก็ได้)' : '') : 'รอโฮสต์เริ่มเกม…';
+}
+const joinUrl = () => location.origin + location.pathname + '?room=' + NET.code;
+document.querySelectorAll('#sets .seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('.btn'); if (!b || NET.role === 'client') return;
+  const k = seg.dataset.k; settings[k] = (k === 'size' || k === 'style') ? b.dataset.v : parseFloat(b.dataset.v);
+  if (NET.role === 'host') NET.pushLobby(); else lobbyRender();
+}));
+$('bCopy').onclick = () => { const u = joinUrl(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('คัดลอกลิงก์แล้ว', 'good')).catch(() => prompt('คัดลอกลิงก์นี้', u)); };
+$('bStart').onclick = startGame;
+$('bLeave').onclick = () => goHome();
+function saveName(){ prof.name = clean($('pname').value); store('frontline-prof', prof); }
+$('bSolo').onclick = () => { audioOn(); saveName(); NET.close(); NET.role = 'solo'; NET.me = 'local'; phase = 'menu'; lobbyRender(); showScreen('lobby'); };
+$('bHost').onclick = () => { audioOn(); saveName(); hostRoom(); };
+$('bJoin').onclick = () => { audioOn(); saveName(); joinRoom($('jcode').value); };
+$('jcode').addEventListener('keydown', e => { if (e.key === 'Enter') $('bJoin').click(); });
+function goHome(msg){
+  NET.close(); phase = 'menu';
+  $('homeErr').textContent = typeof msg === 'string' ? msg : '';
+  demoMap(); showScreen('home'); homeRender();
+  if (location.search) history.replaceState(null, '', location.pathname);
+}
+function demoMap(){
+  nations = [mkNation(0, '', '#d9cc9a', false)]; NN = 1; myId = 0; attacks = []; boats = []; buildings = []; missiles = [];
+  genMap((Math.random() * 4294967296) >>> 0, 'm', ['c', 'i', 'p'][Math.floor(Math.random() * 3)]);
+  buildBake();
+}
+
+/* ---------- boot ---------- */
+addEventListener('resize', resize);
 resize();
-// background map behind the menu
-genMap(); nations = [makeNation(0, '', '#c4ba8c', false)]; setupRender(); fit();
-window.__fl = { get nations(){ return nations; }, get W(){ return W; }, get view(){ return view; }, get adj(){ return adj; }, get owner(){ return owner; }, get NN(){ return NN; } };
-requestAnimationFrame(t => { lastT = t; frame(t); });
+$('pname').value = prof.name || '';
+prof.color = clamp(prof.color | 0, 0, COLORS.length - 1);
+homeRender();
+demoMap();
+if (URLP.get('room')){ $('jcode').value = URLP.get('room').slice(0, 4).toUpperCase(); $('homeErr').textContent = 'ใส่ชื่อแล้วกด "เข้าร่วม" เพื่อเข้าห้อง ' + $('jcode').value; }
+window.__fl = { get nations(){ return nations; }, get W(){ return W; }, get view(){ return view; }, get adj(){ return adj; }, get owner(){ return owner; }, get NN(){ return NN; }, get phase(){ return phase; }, get myId(){ return myId; }, get buildings(){ return buildings; }, get boats(){ return boats; }, get tick(){ return tick; }, cmd: c => cmd(c), get terrain(){ return terrain; }, get coastList(){ return coastList; } };
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
