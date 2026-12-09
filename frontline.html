@@ -102,6 +102,8 @@ details.how b{color:var(--ink)}
 #banner b{color:var(--act);font-family:var(--num)}
 #board{position:fixed;top:10px;right:10px;width:230px;padding:10px 10px 8px;max-height:calc(100% - 260px);overflow:auto}
 .ptitle{font-size:11.5px;color:var(--mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 6px}
+#board.fold #rows{display:none}
+#board.fold #boardTog{display:inline-block;transform:rotate(-90deg)}
 #rows .r{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:13px}
 #rows .r:hover{background:rgba(255,255,255,.07)}
 #rows .r.me{background:rgba(255,181,71,.12)}
@@ -264,7 +266,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
         <label>บอทคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="0">0</button><button class="btn" data-v="3">3</button><button class="btn on" data-v="6">6</button><button class="btn" data-v="10">10</button><button class="btn" data-v="15">15</button></div>
         <label>ความเก่งบอท</label><div class="seg" data-k="diff"><button class="btn" data-v="0.7">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.35">โหด</button></div>
         <label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div>
-        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button></div>
+        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button><button class="btn" data-v="w">🌍 แผนที่โลก</button></div>
         <label>สงบศึกตอนเริ่ม</label><div class="seg" data-k="peace"><button class="btn" data-v="0">ไม่มี</button><button class="btn on" data-v="45">45 วิ</button><button class="btn" data-v="90">90 วิ</button><button class="btn" data-v="180">3 นาที</button></div>
         <label>เป้าหมายชนะ</label><div class="seg" data-k="win"><button class="btn" data-v="0.6">60%</button><button class="btn on" data-v="0.8">80%</button><button class="btn" data-v="1">ทั้งหมด</button></div>
       </div>
@@ -289,7 +291,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
     </div>
   </div>
   <div id="banner" class="glass" hidden></div>
-  <div id="board" class="glass"><div class="ptitle">อันดับ · <span id="clock" class="num">0:00</span></div><div id="rows"></div></div>
+  <div id="board" class="glass"><div class="ptitle" id="boardHead" style="cursor:pointer" title="ย่อ/ขยาย">อันดับ · <span id="clock" class="num">0:00</span> <span id="boardTog">▾</span></div><div id="rows"></div></div>
   <div id="bar" class="glass">
     <div class="ratio">
       <div class="t"><span>ส่งกำลัง</span><b id="ratioV">30%</b></div>
@@ -423,6 +425,8 @@ function fractal(oct, base){
   return (x, y) => { let s = 0, t = 0; for (const [n, f, a] of L){ s += n(x/W*f, y/W*f) * a; t += a; } return s / t; };
 }
 function genMap(seedV, size, style){
+  DESA = COLDA = null;
+  if (style === 'w') return genWorld(seedV, size);
   seed = seedV >>> 0;
   [W, H] = SIZES[size] || SIZES.m; N = W*H;
   const P = style === 'i' ? { thr: .5, base: 5.5, fall: .3, min: .18 } : style === 'p' ? { thr: .3, base: 2.2, fall: .8, min: .4 } : { thr: .38, base: 3, fall: .55, min: .3 };
@@ -445,34 +449,112 @@ function genMap(seedV, size, style){
       terrain[i] = e < P.thr ? T_WATER : e > P.thr + .29 ? T_MOUNT : forest[i] > .56 ? T_FOREST : T_PLAIN;
       if (x === 0 || y === 0 || x === W-1 || y === H-1){ terrain[i] = T_WATER; elev[i] = Math.min(e, P.thr - .05); }
     }
-    // components: drop specks, keep islands
-    comp.fill(-1); compSize.length = 0;
-    const q = new Int32Array(N);
-    for (let i = 0; i < N; i++){
-      if (terrain[i] === T_WATER || comp[i] >= 0) continue;
-      const id = compSize.length; let h = 0, t = 0; q[t++] = i; comp[i] = id;
-      while (h < t){ const c = q[h++], cx = c % W;
-        if (c >= W && comp[c-W] < 0 && terrain[c-W]) { comp[c-W] = id; q[t++] = c-W; }
-        if (c < N-W && comp[c+W] < 0 && terrain[c+W]) { comp[c+W] = id; q[t++] = c+W; }
-        if (cx > 0 && comp[c-1] < 0 && terrain[c-1]) { comp[c-1] = id; q[t++] = c-1; }
-        if (cx < W-1 && comp[c+1] < 0 && terrain[c+1]) { comp[c+1] = id; q[t++] = c+1; }
-      }
-      compSize.push(t);
-    }
-    landCount = 0;
-    for (let i = 0; i < N; i++){
-      if (terrain[i] !== T_WATER && compSize[comp[i]] < 40){ terrain[i] = T_WATER; elev[i] = Math.min(elev[i], P.thr - .01); comp[i] = -1; }
-      if (terrain[i] !== T_WATER) landCount++;
-    }
+    components(40, P.thr);
     if (landCount >= N * P.min) break;
   }
   DN = fractal(2, 26);   // render-only detail
+  buildCoast();
+}
+function components(minSize, thr){
+  comp.fill(-1); compSize.length = 0;
+  const q = new Int32Array(N);
+  for (let i = 0; i < N; i++){
+    if (terrain[i] === T_WATER || comp[i] >= 0) continue;
+    const id = compSize.length; let h = 0, t = 0; q[t++] = i; comp[i] = id;
+    while (h < t){ const c = q[h++], cx = c % W;
+      if (c >= W && comp[c-W] < 0 && terrain[c-W]) { comp[c-W] = id; q[t++] = c-W; }
+      if (c < N-W && comp[c+W] < 0 && terrain[c+W]) { comp[c+W] = id; q[t++] = c+W; }
+      if (cx > 0 && comp[c-1] < 0 && terrain[c-1]) { comp[c-1] = id; q[t++] = c-1; }
+      if (cx < W-1 && comp[c+1] < 0 && terrain[c+1]) { comp[c+1] = id; q[t++] = c+1; }
+    }
+    compSize.push(t);
+  }
+  landCount = 0;
+  for (let i = 0; i < N; i++){
+    if (terrain[i] !== T_WATER && compSize[comp[i]] < minSize){ terrain[i] = T_WATER; elev[i] = Math.min(elev[i], thr - .01); comp[i] = -1; }
+    if (terrain[i] !== T_WATER) landCount++;
+  }
+}
+function buildCoast(){
   coastList = [];
   for (let i = 0; i < N; i++){
     if (terrain[i] === T_WATER) continue;
     const x = i % W;
     if (terrain[i-W] === T_WATER || terrain[i+W] === T_WATER || (x > 0 && terrain[i-1] === T_WATER) || (x < W-1 && terrain[i+1] === T_WATER)) coastList.push(i);
   }
+}
+// bilinear sample of a per-cell array; cell centres sit on integer coordinates
+function bil(arr, x, y){
+  const gx = clamp(x, 0, W - 1.001), gy = clamp(y, 0, H - 1.001), x0 = gx | 0, y0 = gy | 0, tx = gx - x0, ty = gy - y0, i = y0*W + x0;
+  return arr[i]*(1-tx)*(1-ty) + arr[i+1]*tx*(1-ty) + arr[i+W]*(1-tx)*ty + arr[i+W+1]*tx*ty;
+}
+
+// smooth cubic B-spline sample (no visible grid in the hill shading)
+function bsp(arr, x, y){
+  const gx = clamp(x, 0, W - 1), gy = clamp(y, 0, H - 1), x0 = Math.floor(gx), y0 = Math.floor(gy), tx = gx - x0, ty = gy - y0;
+  const wt = t => { const t2 = t*t, t3 = t2*t; return [(1-t)**3/6, (3*t3 - 6*t2 + 4)/6, (-3*t3 + 3*t2 + 3*t + 1)/6, t3/6]; };
+  const wx = wt(tx), wy = wt(ty);
+  let s = 0;
+  for (let j = 0; j < 4; j++){ const yy = clamp(y0 - 1 + j, 0, H - 1) * W; let r = 0; for (let k = 0; k < 4; k++) r += arr[yy + clamp(x0 - 1 + k, 0, W - 1)] * wx[k]; s += r * wy[j]; }
+  return s;
+}
+
+/* ---------- world map: Natural Earth 1:50m land (public domain), 440x168 equirectangular, 78N..56S, run-length coded ---------- */
+const WORLD_MASK = '2a,3,6,1,h,1,3,c,9,1p,16,5,4,3,2p,3,4j,6,8,1,g,3,3,f,a,1p,1,1,16,2,1o,3,13,7,4g,5,2,6,3,5,2,8,6,4,q,2,7,1e,2p,9,v,q,t,3,1,2,3f,e,6,4,1,4,1,g,q,1b,2l,6,w,w,t,9,2,5,2w,5,8,2,1v,1a,2j,5,x,u,2,1,46,b,b,2,5,4,2,6,3,3,3,7,r,17,2j,4,t,w,3,5,1,4,7,2,j,3,34,h,1,2,1,3,4,1,1,5,1,5,3,3,1,c,p,15,2k,4,g,4,2,1,6,1o,e,1,36,6,2,h,5,5,1,2,5,j,n,15,2i,5,g,5,2,1,1,1,1,4,1,1m,c,c,15,1u,3,5,1,1,d,7,1,4,2,6,3,2,c,2,1,l,1,1,x,1,3,2m,2,f,5,2,2,4,5,1,1k,4,1,2,2,1,2,1,d,10,n,f,p,1,d,i,7,5,5,o,h,10,1,1,1k,a,z,1,9,7,1,2x,1a,r,7,1,1,g,4,j,4,2,1,6,7,4,5,d,f,3,1,y,1f,j,w,5,4,7,1,2z,1,3,3,3,1,9,4,g,11,1,p,2,2,5,2,a,1,4,3,1,3,3,4,9,6,k,1,1,t,1g,2,1,p,j,1,2,1,1,2,2,8,3,5,1,3,1,2u,1,q,e,1q,8,5,7,2,2,8,3,5,6,2,3,8,h,o,1n,u,5,2,5,s,2,3,1,3n,e,1w,1,d,2,9,1,6,b,b,d,o,1o,v,4,1,4,t,2,3x,7,1,3,2l,1,1,d,8,1,5,b,m,1n,p,3,5,5,w,3,3n,2,8,6,2n,1,2,1,1,e,7,4,2,c,i,j,2,1,7,x,c,4,b,7,4y,2,8,2,1,2,1,2i,1,6,4,g,g,e,k,d,u,d,3,e,1,4t,q,2h,2,8,9,a,g,d,n,8,v,e,3,g,1,4s,e,1,6,1,1,2g,6,2,g,8,h,c,1o,d,4,5c,j,2h,b,1,6,2,1,2,5,4,k,9,1n,f,4,5a,2,1,i,2h,g,1,2,7,s,8,1m,f,5,4m,3,4,1,c,q,l,2,1s,k,a,q,7,1m,f,5,4l,5,1,2,b,q,1,2,e,2,4,5,1,1,1m,l,a,5,1,o,2,1n,h,5,2,5,4a,8,5,1,1,12,a,3,1,e,1i,l,a,5,2,2c,h,6,42,3,1,6,4,7,4,1c,4,k,1i,i,d,1,5,1z,2,b,4,3,7,6,1,1,40,l,4,1d,3,2,1,k,1i,j,i,1x,5,g,6,2,1,4,1,2,3x,l,7,1b,2,3,1,n,1l,e,j,1w,4,d,3,2,5,6,40,l,8,19,2,u,1l,9,1,3,j,1v,5,d,3,2,3,8,3y,m,8,17,1,z,1,1,1n,7,m,1s,1,2,4,c,3,1,1,b,3w,o,8,2b,1m,4,r,1n,4,3,3,c,2,7,3,1,3z,n,7,28,2,2,1n,3,s,1l,5,3,4,9,4j,2,1,g,4,2b,1,3,1n,3,s,1l,4,2,7,4,4p,g,3,u,1,1m,1m,3,s,1k,3,3,8,3,4q,g,3,2i,2d,1,2,1r,6,2,4p,2,2,f,1,2j,2c,3,1,1r,2,6,4q,2,2,31,21,4,2,5,3,1w,4s,2,2,33,1x,1,4,7,6,1s,4u,1,2,35,21,7,7,1n,4x,39,21,b,1,1,1,1q,4t,4,1,36,20,4,1,20,1a,3,e,4,2w,4,1,36,27,20,12,3,3,3,d,6,2v,3c,1y,2,4,23,g,3,i,5,2,2,d,4,2x,6,1,36,1w,3,2,25,c,2,4,2,h,c,b,4,2w,7,3,34,1u,23,f,2,2,5,4,3,f,e,9,5,2u,7,6,32,1u,23,f,7,1,2,3,5,c,h,8,5,2o,b,5,34,1u,23,f,7,1,3,5,4,b,4,5,7,9,4,1,1,2l,c,1,38,1r,26,c,9,2,5,5,2,a,1,p,6,2l,c,2,37,1q,27,b,a,2,7,2,3,4,4,t,4,2a,2,8,e,3,37,1o,28,b,a,2,7,2,4,3,4,s,5,29,2,2,3,3,f,3,37,1n,29,b,j,1,5,4,4,r,6,26,9,4,d,3,39,1l,2a,a,g,4,7,3,4,r,6,28,1,1,6,4,b,3,3b,1k,2d,6,9,6,4,2,8,1,6,s,3,2c,6,3,9,5,3b,1k,2l,d,r,1,3,2v,8,3,8,6,3c,1j,2d,2,4,g,f,2,9,2,2,2u,8,4,4,a,3d,1h,2e,l,v,2v,8,1,4,7,3l,1c,2f,m,u,2w,c,2,1,2,1,1,3n,1a,2e,q,b,1,g,2x,a,3,1,1,3q,18,2f,v,6,5,c,2z,a,2,3t,2,1,14,2f,w,4,a,3,2,2,30,a,1,3u,2,2,13,2f,z,1,3g,47,1,2,t,7,3,2f,1z,3,2f,47,2,1,l,f,2,2e,20,3,2f,47,2,2,i,h,3,2b,23,3,2d,48,3,2,g,i,3,2a,1l,2,h,4,2b,4b,2,2,f,j,2,29,1n,2,h,5,1,3,25,4c,1,2,f,j,2,28,1o,3,i,5,1,1,24,4d,2,3,d,2t,1p,2,i,4,2,d,1r,3,1,4b,1,4,c,2s,1q,3,i,1,5,c,1q,3,2,4c,1,4,b,2r,1s,3,p,c,1n,4,2,4i,9,h,6,25,1s,4,p,c,q,1,s,7,1,4j,a,h,1,3,4,21,1u,3,p,c,o,3,q,4t,a,9,4,a,4,1z,1u,3,o,e,2,1,h,7,i,3,1,4w,b,7,4,c,4,1z,1u,3,m,i,h,7,h,4,1,36,2,1p,b,6,4,i,4,1t,1u,4,l,i,f,b,e,4,2,4y,b,2,7,g,7,1s,1u,4,j,k,e,c,f,3,2,50,h,k,1,1v,1v,4,h,l,d,d,f,h,2,4o,f,2g,1w,4,e,n,c,e,g,g,3,4q,4,1,7,2g,1w,4,c,q,a,f,2,2,d,f,2,4x,c,29,1y,3,b,r,8,l,e,e,2,4y,b,29,1z,2,9,u,7,m,d,e,2,50,9,29,20,2,5,x,7,m,e,e,3,52,5,29,21,1,2,10,7,m,2,1,b,d,2,2,1,52,4,e,1,1v,21,13,6,n,1,3,9,i,1,52,3,c,2,2,2,1t,20,7,3,t,6,n,1,4,7,g,1,2,1,52,3,a,9,1,1,2,3,1m,20,1,7,v,5,m,2,5,5,d,1,3,3,54,3,9,4,1,c,1m,27,v,4,n,1,7,2,k,1,56,3,1,4,2,j,1m,26,v,3,2,1,l,2,6,1,o,1,55,3,2,n,1l,25,x,1,2,3,k,3,r,5,56,1,3,o,1k,24,11,2,l,2,s,4,5a,o,1l,22,12,2,m,2,i,2,8,2,5b,t,1i,d,5,1i,1r,2,h,3,5k,v,1h,4,3,2,9,1g,1l,3,4,3,f,4,5k,w,22,1b,1n,3,3,3,d,5,5l,x,22,19,1q,3,2,2,c,6,5k,y,22,18,1r,4,1,3,9,8,5k,z,21,17,1t,5,1,1,9,8,5i,11,21,16,1t,1,1,5,7,c,2,3,2,1,3,1,55,10,21,16,1w,6,6,b,2,1,9,1,4r,1,d,z,1,3,1y,15,1y,5,6,b,2,1,9,1,3,3,4y,18,1u,14,20,5,6,9,3,4,a,4,4x,19,1u,12,21,5,1,1,4,8,4,3,d,2,3,4,4r,1e,1o,11,23,6,5,7,3,2,1,1,8,2,3,3,1,8,4n,1g,1o,10,24,4,b,1,5,1,1,2,4,1,4,1,2,e,4l,1h,1o,y,26,3,h,1,1,2,g,c,7,2,4a,1k,1m,x,27,2,h,1,2,1,i,b,4,3,4b,1k,1m,x,29,3,w,1,4,b,2,3,4,1,48,1j,1m,x,2a,9,u,b,4j,1i,1n,w,2c,8,t,c,4i,1i,1n,w,2j,2,1,3,2,2,4,2,h,3,4,2,b,1,47,1h,1n,x,2v,1,r,3,c,1,44,1g,1o,x,2u,1,t,3,4h,1e,1q,x,87,1d,1r,x,31,1,2,1,b,1,4r,1c,1q,y,a,1,2r,7,6,2,4s,1a,1q,z,9,2,2q,7,7,2,4s,19,1r,z,8,3,2l,2,2,8,7,3,4s,18,1r,z,8,4,2j,d,7,5,4r,17,1q,z,7,6,2i,f,6,5,4s,16,1q,y,6,7,2h,1,1,h,3,6,14,2,3o,14,1q,x,7,7,2g,m,1,7,4u,13,1q,v,9,6,2h,u,12,1,3s,11,1s,t,a,6,2g,v,4v,11,1t,r,b,6,2f,y,4t,11,1t,r,b,6,2c,12,j,1,48,10,1v,q,a,6,2a,16,j,1,47,10,1v,q,a,6,29,17,k,1,46,z,1x,p,a,6,28,19,4q,v,21,p,a,5,29,1a,4p,s,24,p,a,5,29,1b,4o,r,25,n,d,3,2a,1c,4n,r,25,m,2q,1d,4m,s,26,l,2r,1c,4m,s,26,l,2r,1d,4l,r,28,k,2s,1c,4l,q,29,i,2u,1c,4k,r,2a,h,2u,1b,4l,q,2b,g,2w,1a,4l,p,2d,e,2x,h,3,q,4m,n,2e,d,2y,d,a,m,4m,o,2e,c,2z,b,c,l,4n,n,2g,8,32,6,i,2,1,h,4n,i,1,2,5t,3,n,g,4n,j,6l,1,2,e,s,1,3u,k,6o,c,u,1,3s,k,6p,c,u,2,3r,k,6q,9,x,4,3o,h,7y,5,3o,e,81,3,3q,e,82,2,3q,b,74,4,t,3,1,1,3q,1,1,a,74,4,s,4,3s,1,1,a,75,3,r,4,3v,9,7z,4,3u,b,7x,5,3v,a,7x,5,3v,a,7y,4,3w,a,7z,1,3z,b,bx,a,bx,a,4m,1,7c,8,bz,8,c0,8,a,3,bp,6,c2,3,1,3,c2,7,c3,6,kl';
+const WM_W = 440, WM_H = 168, WM_LAT0 = 78, WM_LAT1 = -56;
+const WSIZES = { s: [240, 92], m: [330, 126], l: [440, 168] };
+const RANGES = [ // [lon,lat] polylines, half-width in degrees, height
+  [[[70,36],[78,34],[85,29],[92,28],[97,28]], 4, .5], [[[80,33],[90,33],[98,33]], 5, .3], [[[65,35],[72,38]], 2.5, .4],
+  [[[75,42],[85,43],[90,48]], 2.5, .33], [[[-75,10],[-77,3],[-79,-4],[-75,-14],[-69,-20],[-69,-30],[-71,-40],[-73,-50]], 2.5, .45],
+  [[[-150,62],[-135,60],[-125,52],[-115,45],[-108,38],[-106,32]], 4, .38], [[[-108,28],[-100,20],[-96,17]], 2, .3],
+  [[[6,45],[10,46.5],[14,47]], 1.8, .4], [[[40,43],[47,42]], 1.5, .35], [[[59,67],[60,58],[58,52]], 2, .3],
+  [[[-8,31],[0,34],[8,36]], 2, .3], [[[38,13],[39,8]], 3, .3], [[[45,36],[52,31],[58,28]], 2.5, .3],
+  [[[6,60],[14,66],[20,69]], 2.5, .3], [[[146,-16],[150,-28],[147,-37]], 2, .25], [[[-84,34],[-78,39],[-72,43]], 2, .22],
+  [[[130,70],[140,63],[160,62]], 3, .28], [[[167,-46],[172,-42]], 1.5, .32], [[[136,35],[140,38]], 1.5, .25], [[[100,26],[102,20]], 2, .25]
+];
+const DESERTS = [[10,23,22,7],[47,23,9,6],[71,27,4,3],[105,42,12,4],[83,39,6,2.5],[132,-25,12,6],[21,-24,5,4],[-70,-23,2,5],[-113,33,5,4],[57,32,5,3],[60,40,5,3],[-68,-45,3,5]];
+let DESA = null, COLDA = null;
+function genWorld(seedV, size){
+  seed = seedV >>> 0;
+  [W, H] = WSIZES[size] || WSIZES.m; N = W*H; WT = .4;
+  terrain = new Uint8Array(N); owner = new Uint8Array(N); elev = new Float32Array(N); forest = new Float32Array(N);
+  comp = new Int32Array(N); compSize = [];
+  const src = new Uint8Array(WM_W * WM_H); let p = 0, v = 0;
+  for (const r of WORLD_MASK.split(',')){ const n = parseInt(r, 36); if (v) src.fill(1, p, p + n); p += n; v ^= 1; }
+  const lonOf = x => -180 + (x + .5) * 360 / W, latOf = y => WM_LAT0 - (y + .5) * (WM_LAT0 - WM_LAT1) / H;
+  for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){
+    const sx = Math.min(WM_W-1, Math.floor((x + .5) * WM_W / W)), sy = Math.min(WM_H-1, Math.floor((y + .5) * WM_H / H));
+    if (src[sy*WM_W + sx]) terrain[y*W + x] = T_PLAIN;
+  }
+  components(Math.max(4, Math.round(N / 9000)), WT);
+  // signed distance to the coast
+  const dist = new Int16Array(N).fill(-1), q = new Int32Array(N); let h = 0, t = 0;
+  for (let i = 0; i < N; i++){ const x = i % W, y = (i / W) | 0, l = terrain[i] !== T_WATER;
+    let edge = false; for (const j of [i-W, i+W, x > 0 ? i-1 : -1, x < W-1 ? i+1 : -1]) if (j >= 0 && j < N && (terrain[j] !== T_WATER) !== l){ edge = true; break; }
+    if (edge){ dist[i] = 1; q[t++] = i; } }
+  while (h < t){ const c = q[h++], cx = c % W, l = terrain[c] !== T_WATER;
+    for (const j of [c-W, c+W, cx > 0 ? c-1 : -1, cx < W-1 ? c+1 : -1]) if (j >= 0 && j < N && dist[j] < 0 && (terrain[j] !== T_WATER) === l){ dist[j] = dist[c] + 1; q[t++] = j; } }
+  const hN = fractal(5, 7), fN = fractal(3, 8), dN = fractal(3, 10);
+  const B = new Float32Array(N); DESA = new Float32Array(N); COLDA = new Float32Array(N);
+  const segD = (lo, la, a, b) => { const k = Math.cos(la * Math.PI / 180); const ax = (a[0]-lo)*k, ay = a[1]-la, bx = (b[0]-lo)*k, by = b[1]-la, dx = bx-ax, dy = by-ay;
+    const u = clamp(-(ax*dx + ay*dy) / (dx*dx + dy*dy || 1), 0, 1); return Math.hypot(ax + dx*u, ay + dy*u); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y*W + x, lo = lonOf(x), la = latOf(y), d = Math.max(1, dist[i]);
+    if (terrain[i] === T_WATER){ B[i] = WT - .035 - Math.min(d, 8) * .03; continue; }
+    let rg = 0;
+    for (const [pts, wd, ht] of RANGES) for (let k = 0; k + 1 < pts.length; k++){ const dd = segD(lo, la, pts[k], pts[k+1]); const ww = wd * .8; if (dd < ww * 2.5) rg = Math.max(rg, ht * .82 * Math.exp(-(dd*dd) / (ww*ww))); }
+    B[i] = WT + .035 + Math.min(d, 8) * .01 + rg * Math.min(1, d / 2);
+    let de = 0; const jit = (dN(x, y) - .5) * 1.4; for (const [cx, cy, rx, ry] of DESERTS){ const e = 1 - ((lo-cx)/rx)**2 - ((la-cy)/ry)**2 + jit; if (e > 0) de = Math.max(de, Math.min(1, e * 2.2)); }
+    DESA[i] = de; COLDA[i] = clamp((Math.abs(la) - (la > 0 ? 58 : 48)) / 14, 0, 1);
+  }
+  EF = (x, y) => { const b = bsp(B, x, y); return b <= WT ? b : b + hN(x, y) * .12 * clamp((b - WT) / .05, 0, 1); };
+  FF = (x, y) => { const la = WM_LAT0 - (y + .5) * (WM_LAT0 - WM_LAT1) / H; return fN(x, y) - bil(DESA, x, y) * .7 - bil(COLDA, x, y) * .25 + (Math.abs(la) < 14 ? .12 : 0); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y*W + x; elev[i] = EF(x, y); forest[i] = FF(x, y);
+    if (terrain[i] !== T_WATER) terrain[i] = elev[i] > WT + .29 ? T_MOUNT : forest[i] > .56 ? T_FOREST : T_PLAIN;
+  }
+  DN = fractal(2, 26);
+  buildCoast();
 }
 
 /* =========================================================
@@ -990,7 +1072,7 @@ function buildBake(){
     let e = EF(nx, ny) + (DN(nx, ny) - .5) * .035;
     const cx = (px / SC) | 0, cy = (py / SC) | 0;
     if (e >= WT && !nearLand(cx, cy)) e = WT - .004;
-    if (e < WT && terrain[cy*W + cx] !== T_WATER && Math.abs(e - WT) < .03) e = WT + .001;   // keep playable cells visibly land
+    if (e < WT && terrain[cy*W + cx] !== T_WATER && Math.abs(e - WT) < (DESA ? .012 : .03)) e = WT + .001;   // keep playable cells visibly land
     E[k] = e; F[k] = FF(nx, ny);
   }
   const thrM = WT + .29;
@@ -1010,6 +1092,11 @@ function buildBake(){
       else if (e > thrM){ const m = clamp((e - thrM) / .14, 0, 1); r = 142 + 100*m; gg = 128 + 108*m; b = 112 + 122*m; }
       else if (fo > .56){ const t = clamp((e - WT) / .3, 0, 1); r = 74 - 14*t; gg = 122 - 20*t; b = 64 - 8*t; if (g < .28){ r *= .78; gg *= .8; b *= .78; } else if (g > .9){ r *= 1.12; gg *= 1.1; b *= 1.05; } }
       else { const t = clamp((e - WT) / .3, 0, 1); r = 170 - 46*t; gg = 196 - 38*t; b = 108 - 24*t; }
+      if (DESA && e <= thrM){
+        const nx = (px + .5) / SC - .5, ny = (py + .5) / SC - .5, de = bsp(DESA, nx, ny), co = bsp(COLDA, nx, ny);
+        if (de > 0){ const f = clamp(de * 1.3, 0, 1); r += (222 - r) * f; gg += (190 - gg) * f; b += (128 - b) * f; }
+        if (co > 0){ const f = clamp(co, 0, 1); const sn = f > .7 ? 1 : 0; r += ((sn ? 236 : 160) - r) * f; gg += ((sn ? 240 : 168) - gg) * f; b += ((sn ? 244 : 150) - b) * f; }
+      }
       const eL = E[k - (px > 0 ? 1 : 0)], eR = E[k + (px < SW-1 ? 1 : 0)], eU = E[k - (py > 0 ? SW : 0)], eD = E[k + (py < SH-1 ? SW : 0)];
       const sh = clamp(1 + ((eL - eR) + (eU - eD)) * 34, .6, 1.4);
       r *= sh; gg *= sh; b *= sh;
@@ -1512,6 +1599,7 @@ $('emos').innerHTML = EMOJIS.map(e => `<button data-e="${e}">${e}</button>`).joi
 $('emos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cmd({ k: 'emo', e: b.dataset.e }); });
 $('chatIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ const t = $('chatIn').value.trim(); if (t) cmd({ k: 'chat', text: t }); $('chatIn').value = ''; } });
 $('chatHead').onclick = () => $('chat').classList.toggle('fold');
+$('boardHead').onclick = () => $('board').classList.toggle('fold');
 
 /* =========================================================
    sound
@@ -1796,7 +1884,7 @@ function goHome(msg){
 }
 function demoMap(){
   nations = [mkNation(0, '', '#d9cc9a', false)]; NN = 1; myId = 0; attacks = []; boats = []; buildings = []; missiles = [];
-  genMap((Math.random() * 4294967296) >>> 0, 'm', ['c', 'i', 'p'][Math.floor(Math.random() * 3)]);
+  genMap((Math.random() * 4294967296) >>> 0, 'm', ['c', 'i', 'p', 'w', 'w'][Math.floor(Math.random() * 5)]);
   buildBake();
 }
 
