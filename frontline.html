@@ -3,298 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0a1622">
+<meta name="theme-color" content="#0b1a26">
 <title>แนวหน้า — เกมยึดดินแดน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE: a war-room table map at night — calm glass instruments over a vivid, living continent
-   COLOUR: deep navy sea #0a1622, frosted glass panels, one amber command colour #ffb547, nation colours carry the map
-   TYPE: Bai Jamjuree for numbers and titles, IBM Plex Sans Thai for everything you read */
-:root{--bg:#0a1622;--glass:rgba(12,24,38,.78);--glass2:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--ink:#eef3f8;--mute:#93a6ba;--dim:#62788e;--act:#ffb547;--act2:#ff9a1f;--bad:#ff5d6c;--ok:#4fdc8e;--ally:#5fc8ff;--ui:'IBM Plex Sans Thai',Tahoma,sans-serif;--num:'Bai Jamjuree','IBM Plex Sans Thai',sans-serif;--r:14px}
+/* VOICE: a staff officer's desk — printed order forms, map symbols and a red rubber stamp laid over a living map
+   COLOUR: field paper #e8eadf · print ink #1e2935 · stamp red #b3302a · survey blue #2c5b87 · highlighter #f1d34a
+   TYPE: Chakra Petch (squared, stencil-like) for titles and numbers; Sarabun (the Thai official-document face) for reading */
+:root{
+  --paper:#e8eadf;--paper2:#d9dccf;--paper3:#c9cdbd;--rule:#a9ae9c;--ink:#1e2935;--ink2:#56616c;--ink3:#7f8890;
+  --red:#b3302a;--red2:#8f231e;--blue:#2c5b87;--green:#3b6b45;--hi:#f1d34a;--gold:#8a5d0c;
+  --act:var(--red);--bad:var(--red);--ok:var(--green);--ally:var(--blue);--mute:var(--ink2);--dim:var(--ink3);--line:var(--rule);
+  --head:'Chakra Petch','Sarabun',sans-serif;--ui:'Sarabun',Tahoma,sans-serif;--num:'Chakra Petch','Sarabun',sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#0b1a26;color:var(--ink);font:15px/1.5 var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input,button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 canvas#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 canvas#map.aim{cursor:crosshair}
-#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(3,8,14,.55));z-index:1}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.btn{background:var(--glass2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;transition:background .15s,transform .1s,border-color .15s;white-space:nowrap}
-.btn:hover{background:rgba(255,255,255,.13);border-color:var(--line2)}
-.btn:active{transform:scale(.97)}
-.btn.on{background:var(--act);color:#201300;border-color:var(--act);font-weight:700}
-.btn.pri{background:linear-gradient(180deg,#ffc56a,#ff9f2a);color:#201300;border:0;font-weight:700;box-shadow:0 6px 20px rgba(255,160,40,.35)}
-.btn.pri:hover{filter:brightness(1.06)}
-.btn.big{font-size:18px;padding:13px 26px;border-radius:12px}
-.btn.ghost{background:transparent}
-.btn.danger{color:var(--bad)}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,rgba(4,10,16,.5));z-index:1}
+.ico{display:inline-block;vertical-align:-.18em;flex:none}
+
+/* paper: every panel is a printed slip lying on the map table */
+.glass{background:var(--paper) var(--grain);color:var(--ink);border:1px solid rgba(30,41,53,.6);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.18),0 10px 22px rgba(0,0,0,.32)}
+.btn{background:transparent;border:1.5px solid var(--ink);border-radius:3px;padding:6px 12px;cursor:pointer;color:var(--ink);font-family:var(--head);font-weight:600;white-space:nowrap;transition:background .12s,color .12s}
+.btn:hover{background:rgba(30,41,53,.08)}
+.btn:active{transform:translateY(1px)}
+.btn.on{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--red);border-color:var(--red2);color:#fbf3ec;box-shadow:inset 0 -2px 0 var(--red2)}
+.btn.pri:hover{background:#c13a33}
+.btn.big{font-size:18px;padding:11px 24px}
+.btn.ghost{border-color:transparent}
+.btn.danger{color:var(--red);border-color:var(--red)}
 .btn:disabled{opacity:.4;pointer-events:none}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
-.sw{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:1px;flex:none;box-shadow:0 0 0 1px rgba(30,41,53,.7)}
+.ptitle{font-family:var(--head);font-size:13px;font-weight:600;color:var(--ink);margin:0 0 6px;padding-bottom:3px;border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:6px}
 
 /* ---------- screens ---------- */
-.screen{position:fixed;inset:0;display:flex;padding:18px;z-index:20;overflow:auto}
+.screen{position:fixed;inset:0;display:flex;padding:22px;z-index:20;overflow:auto}
 .screen>*{margin:auto}
-.screen.dim{background:radial-gradient(ellipse at center,rgba(5,12,20,.35),rgba(5,12,20,.8))}
-#home .wrap{width:min(980px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
-.logo{font-family:var(--num);font-weight:700;font-size:clamp(54px,9vw,104px);line-height:.95;letter-spacing:-.01em;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.6)}
-.logo span{background:linear-gradient(180deg,#ffd38a,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:18px;color:#cfdbe7;margin:14px 0 22px;max-width:30em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.feats li{background:rgba(10,22,34,.65);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#d7e2ec;backdrop-filter:blur(6px)}
+.screen.dim{background:rgba(6,14,22,.45)}
+#home .wrap{width:min(1000px,100%);display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.dossier{position:relative;padding:34px 38px 30px;transform:rotate(-1.6deg)}
+.dossier .file{display:flex;justify-content:space-between;font-family:var(--head);font-size:13px;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.logo{font-family:var(--head);font-weight:700;font-size:clamp(64px,10vw,124px);line-height:.9;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.tag{font-size:17px;color:var(--ink2);margin:16px 0 0;max-width:27em;line-height:1.6}
+.stamp{position:absolute;right:22px;top:-16px;transform:rotate(-7deg);mix-blend-mode:multiply;background:rgba(232,234,223,.5);font-family:var(--head);font-weight:700;font-size:30px;color:var(--red);border:3.5px solid var(--red);padding:2px 14px;border-radius:4px;opacity:.82;filter:url(#inked);pointer-events:none;letter-spacing:.04em}
+.feats{margin:20px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px;color:var(--ink)}
+.feats li{display:flex;gap:8px;align-items:center}
+.feats li .ico{color:var(--ink2)}
 .card{padding:22px 24px}
-.card h2{margin:0 0 14px;font-family:var(--num);font-size:22px}
-.lbl{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 6px;font-weight:600;letter-spacing:.02em}
-.inp{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .15s}
-.inp:focus{border-color:var(--act)}
-.colors{display:flex;flex-wrap:wrap;gap:7px}
-.colors button{width:28px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .1s}
-.colors button:hover{transform:scale(1.1)}
-.colors button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
-.colors button.taken{opacity:.18;pointer-events:none}
-.stack{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.card h2{margin:0 0 14px;font-family:var(--head);font-size:22px;font-weight:700}
+#home .card{transform:rotate(.9deg)}
+.lbl{display:block;font-family:var(--head);font-size:13px;color:var(--ink2);margin:14px 0 5px;font-weight:600}
+.inp{width:100%;background:rgba(30,41,53,.05);border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:9px 4px;outline:none;color:var(--ink);font-size:16px}
+.inp::placeholder{color:var(--ink3)}
+.inp:focus{background:rgba(44,91,135,.08);border-bottom-color:var(--blue)}
+.colors{display:flex;flex-wrap:wrap;gap:6px}
+.colors button{width:26px;height:26px;border-radius:2px;border:0;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(30,41,53,.6)}
+.colors button.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.colors button.taken{opacity:.15;pointer-events:none}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .row2{display:flex;gap:8px}
-.row2 .inp{flex:1;text-transform:uppercase;letter-spacing:.3em;font-family:var(--num);font-weight:700;text-align:center}
-.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:4px 0}
-.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
-.err{color:var(--bad);font-size:13.5px;min-height:1.2em;margin-top:8px}
-details.how{margin-top:16px;font-size:13.5px;color:var(--mute)}
-details.how summary{cursor:pointer;color:var(--ink);font-weight:600}
+.row2 .inp{flex:1;text-transform:uppercase;letter-spacing:.35em;font-family:var(--head);font-weight:700;text-align:center}
+.or{display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:13px;margin:4px 0}
+.or:before,.or:after{content:"";flex:1;border-top:1px dashed var(--rule)}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin-top:8px}
+details.how{margin-top:14px;font-size:14px;color:var(--ink2);border-top:1px dashed var(--rule);padding-top:10px}
+details.how summary{cursor:pointer;color:var(--ink);font-family:var(--head);font-weight:600}
 details.how ul{margin:8px 0 0;padding-left:18px}
+details.how li{margin:3px 0}
 details.how b{color:var(--ink)}
 
-#lobby .wrap{width:min(940px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#lobby .wrap{width:min(960px,100%);display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .lobhead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lobhead h2{margin:0;font-family:var(--num);font-size:28px}
-.room{display:flex;gap:16px;align-items:center}
-.room .code{font-family:var(--num);font-weight:700;font-size:44px;letter-spacing:.18em;line-height:1;color:var(--act)}
-.room .qr{background:#fff;border-radius:10px;padding:6px;width:112px;height:112px;flex:none}
+.lobhead h2{margin:0;font-family:var(--head);font-size:30px;color:#eef0e6;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.lobhead .btn{color:#eef0e6;border-color:rgba(238,240,230,.6)}
+.room{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px dashed var(--rule)}
+.room .code{font-family:var(--head);font-weight:700;font-size:42px;letter-spacing:.16em;line-height:1;color:var(--red);border:3px solid var(--red);padding:4px 6px 4px 12px;display:inline-block;filter:url(#inked)}
+.room .qr{background:#fff;padding:6px;width:112px;height:112px;flex:none;box-shadow:0 0 0 1px var(--ink)}
 .room .qr img,.room .qr svg{width:100%;height:100%;display:block}
-.room small{color:var(--mute);display:block;margin-top:4px}
-.plist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:10px}
-.pl .sw{width:16px;height:16px;border-radius:5px}
-.pl .tagx{margin-left:auto;font-size:12px;color:var(--mute)}
-.pl.me{outline:1px solid var(--line2)}
+.room small{color:var(--ink2);display:block;margin-top:6px}
+.plist{display:flex;flex-direction:column;margin-top:4px}
+.pl{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px dotted var(--rule)}
+.pl .sw{width:14px;height:14px}
+.pl .tagx{margin-left:auto;font-size:13px;color:var(--ink2)}
+.pl.me b{background:linear-gradient(transparent 30%,rgba(241,211,74,.75) 30%,rgba(241,211,74,.75) 88%,transparent 88%)}
 .set{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
-.set>label{color:var(--mute);font-size:13.5px}
-.seg{display:flex;flex-wrap:wrap;gap:4px}
-.seg .btn{padding:5px 10px;font-size:13.5px;border-radius:8px}
+.set>label{color:var(--ink2);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:0}
+.seg .btn{padding:4px 11px;font-size:14px;border-radius:0;margin-left:-1.5px}
+.seg .btn:first-child{border-radius:3px 0 0 3px;margin-left:0}
+.seg .btn:last-child{border-radius:0 3px 3px 0}
 .seg.ro .btn:not(.on){display:none}
-.seg.ro .btn{pointer-events:none}
+.seg.ro .btn{pointer-events:none;border-radius:3px}
 .lobfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.wait{color:var(--mute)}
+.wait{color:#dfe3d8}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.doc{display:flex;align-items:center;gap:7px;padding:7px 8px;font-size:13.5px;justify-content:flex-start}
 
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
 #hud>*{pointer-events:auto}
-#me{position:fixed;top:10px;left:10px;padding:10px 14px;width:250px}
-#me .nm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
-#me .nm .sw{width:14px;height:14px}
-#me .big{font-family:var(--num);font-weight:700;font-size:28px;line-height:1}
-#me .big small{font-size:14px;color:var(--mute);font-weight:600}
-.bar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin:6px 0 8px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a1f,#ffd38a);border-radius:4px;transition:width .2s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px;color:var(--mute)}
-.stats b{display:block;color:var(--ink);font-family:var(--num);font-size:15px}
-#banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:8px 18px;font-weight:600;text-align:center;white-space:nowrap}
-#banner b{color:var(--act);font-family:var(--num)}
-#board{position:fixed;top:10px;right:10px;width:230px;padding:10px 10px 8px;max-height:calc(100% - 260px);overflow:auto}
-.ptitle{font-size:11.5px;color:var(--mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 6px}
+#me{position:fixed;top:10px;left:10px;padding:10px 14px 9px;width:272px}
+#me .nm{display:flex;align-items:center;gap:7px;font-family:var(--head);font-weight:700;font-size:15px;margin-bottom:6px;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+#me .nm .sw{width:13px;height:13px}
+#me .gold{margin-left:auto;font-family:var(--num);font-weight:700;color:var(--gold);font-size:17px;display:flex;align-items:center;gap:4px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 6px}
+.row3>div+div{border-left:1px dotted var(--rule);padding-left:8px}
+.row3 .k{display:block;font-size:12.5px;color:var(--ink2);line-height:1.2}
+.row3 b{font-family:var(--num);font-size:21px;line-height:1.15;font-weight:700}
+.pbar{height:9px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--ink);display:flex;overflow:hidden}
+.pbar i{display:block;height:100%;transition:width .25s}
+#pbT{background:var(--red)}
+#pbW{background:var(--blue)}
+#me .sub{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-top:4px;font-variant-numeric:tabular-nums}
+#banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:6px 16px;font-family:var(--head);font-weight:600;text-align:center;white-space:nowrap;border-left:5px solid var(--ink)}
+#banner b{color:var(--red);font-family:var(--num)}
+#board{position:fixed;top:10px;right:10px;width:236px;padding:9px 10px 6px;max-height:calc(100% - 300px);overflow:auto}
+#board .ptitle #clock{margin-left:auto;font-weight:700}
 #board.fold #rows{display:none}
 #board.fold #boardTog{display:inline-block;transform:rotate(-90deg)}
-#rows .r{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:13px}
-#rows .r:hover{background:rgba(255,255,255,.07)}
-#rows .r.me{background:rgba(255,181,71,.12)}
-#rows .r.dead{opacity:.35}
+#rows .r{display:flex;align-items:center;gap:6px;padding:3px 2px;cursor:pointer;font-size:13.5px;border-bottom:1px dotted var(--rule)}
+#rows .r:last-child{border-bottom:0}
+#rows .r:hover{background:rgba(30,41,53,.06)}
+#rows .r.me .n{background:linear-gradient(transparent 28%,rgba(241,211,74,.8) 28%,rgba(241,211,74,.8) 90%,transparent 90%)}
+#rows .r.dead{opacity:.4;text-decoration:line-through;text-decoration-color:var(--red)}
 #rows .r .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rows .r .p{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums;color:#cfdbe7}
-#rows .r .i{font-size:11px}
-#rows .r .rk{width:16px;color:var(--dim);font-family:var(--num);font-size:12px;text-align:right}
-#bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 12px;display:flex;gap:14px;align-items:center}
-.ratio{display:flex;flex-direction:column;gap:2px;min-width:190px}
-.ratio .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.ratio .t b{color:var(--ink);font-family:var(--num);font-size:15px}
-input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
-.sep{width:1px;align-self:stretch;background:var(--line)}
-.tools{display:flex;gap:6px}
-.tool{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 10px;min-width:64px;font-size:12px;line-height:1.2}
-.tool .ic{font-size:20px;line-height:1}
-.tool .c{font-family:var(--num);color:var(--act);font-weight:600}
-.tool.on{background:rgba(255,181,71,.18);border-color:var(--act)}
-.tool.cant .c{color:var(--dim)}
-#speed .btn{padding:6px 9px;font-family:var(--num);font-weight:600}
-#ops{position:fixed;left:10px;bottom:12px;padding:10px 12px;width:220px}
-#ops .o{display:flex;align-items:center;gap:7px;font-size:13px;padding:3px 0}
-#ops .o b{margin-left:auto;font-family:var(--num)}
-#ops .o button{background:none;border:0;color:var(--mute);cursor:pointer;padding:0 2px;font-size:15px}
-#ops .o button:hover{color:var(--bad)}
-#chat{position:fixed;right:10px;bottom:12px;width:280px;padding:10px}
-#msgs{max-height:150px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:2px;margin-bottom:8px;user-select:text;-webkit-user-select:text}
-#msgs .m b{font-weight:700}
-#msgs .m.sys{color:var(--mute);font-style:italic}
-#emos{display:flex;gap:2px;margin-bottom:6px}
-#emos button{background:none;border:0;font-size:20px;cursor:pointer;padding:2px 3px;border-radius:6px;transition:transform .1s}
-#emos button:hover{transform:scale(1.2);background:rgba(255,255,255,.08)}
-#chatIn{width:100%;padding:7px 10px;font-size:13.5px}
-#zoom{position:fixed;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
-#zoom .btn{width:40px;height:40px;padding:0;font-size:18px;background:var(--glass);backdrop-filter:blur(8px)}
-#toasts{position:fixed;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:8}
-.toast{padding:7px 16px;font-weight:600;font-size:14px;animation:tin .25s ease-out;transition:opacity .4s,transform .4s;pointer-events:auto}
-.toast.bad{color:#ffb3ba;border-color:rgba(255,93,108,.5)}
-.toast.good{color:#bdf5d4;border-color:rgba(79,220,142,.5)}
-.toast.out{opacity:0;transform:translateY(-8px)}
-.toast.req{display:flex;gap:10px;align-items:center;border-color:var(--ally)}
-.toast.req .btn{padding:4px 10px;font-size:13px}
-@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
-#tip{position:fixed;pointer-events:none;padding:7px 11px;font-size:13px;z-index:9;white-space:nowrap;transform:translate(14px,14px)}
-#tip .h{display:flex;align-items:center;gap:6px;font-weight:700}
-#tip .s{color:var(--mute);font-size:12px}
-#tip .a{color:var(--act);font-size:12px;font-weight:600}
-#ctx{position:fixed;z-index:15;padding:10px;width:230px}
-#ctx .h{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 2px 2px}
-#ctx .s{color:var(--mute);font-size:12.5px;margin:0 2px 8px}
-#ctx .btn{display:block;width:100%;text-align:left;margin-top:5px;font-size:14px}
-#dead{position:fixed;top:62px;left:50%;transform:translateX(-50%);padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:7}
-#end .card{width:min(460px,100%);text-align:center;padding:30px 28px}
-#endT{font-family:var(--num);font-size:46px;margin:0;line-height:1.1}
-#endS{color:var(--mute);margin:8px 0 18px}
-.estats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
-.estats div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 4px;font-size:12px;color:var(--mute)}
-.estats b{display:block;font-family:var(--num);font-size:22px;color:var(--ink)}
-#endBtns{display:flex;flex-direction:column;gap:8px;align-items:center}
-#mute{position:fixed;left:10px;top:calc(50% + 116px);width:40px;height:40px;padding:0;background:var(--glass);z-index:5}
+#rows .r .p{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums}
+#rows .r .i{display:inline-flex;color:var(--ink2)}
+#rows .r .i.al{color:var(--blue)} #rows .r .i.tg,#rows .r .i.em{color:var(--red)}
+#rows .r .rk{width:16px;color:var(--ink3);font-family:var(--num);font-size:12px;text-align:right}
 
+#bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 12px;display:flex;gap:14px;align-items:stretch}
+.sliders{display:flex;flex-direction:column;gap:4px;min-width:206px;justify-content:center}
+.ratio{display:flex;flex-direction:column;gap:0}
+.ratio .t{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.ratio .t b{color:var(--ink);font-family:var(--num);font-size:15px}
+#modeV{color:var(--red);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:2px 0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%) ,var(--ink2);background-size:100% 3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:18px;margin-top:-7.5px;background:var(--red);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);border-radius:1px}
+input[type=range]::-moz-range-track{height:3px;background:var(--ink2)}
+input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--red);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);border-radius:1px}
+#tr::-webkit-slider-thumb{background:var(--blue)}
+#tr::-moz-range-thumb{background:var(--blue)}
+.sep{width:0;border-left:1px dashed var(--rule)}
+.toolbox{display:flex;flex-direction:column;width:340px}
+.ttabs{display:flex;gap:2px;padding-left:4px}
+.tt{flex:1;padding:3px 4px 2px;border:1.5px solid var(--ink);border-bottom:0;border-radius:4px 4px 0 0;background:var(--paper3);color:var(--ink2);font:600 12px var(--head);cursor:pointer;white-space:nowrap;margin-bottom:-1.5px}
+.tt.on{background:var(--paper);color:var(--ink);position:relative;z-index:1}
+.tools{display:flex;gap:4px;border-top:1.5px solid var(--ink);padding-top:6px;min-height:64px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;padding:5px 4px 3px;position:relative;font-family:var(--ui);font-weight:500;font-size:11.5px;line-height:1.15;border-width:1px}
+.tool .ic{display:flex;height:22px;align-items:center}
+.tool .c{font-family:var(--num);font-weight:700;font-size:12px;color:var(--gold)}
+.tool.weap .c{color:var(--red)}
+.tool .k{position:absolute;top:1px;right:3px;font-size:9.5px;color:var(--ink3);font-family:var(--num);text-transform:uppercase}
+.tool.on{background:var(--ink);color:var(--paper)}
+.tool.on .c{color:var(--hi)} .tool.on .k{color:var(--paper3)}
+.tool.cant{opacity:.42}
+.tool[hidden]{display:none!important}
+
+#leftcol{position:fixed;left:10px;bottom:12px;width:272px;display:flex;flex-direction:column;gap:8px}
+#ops{padding:9px 12px}
+#ops .o{display:flex;align-items:center;gap:7px;font-size:13.5px;padding:2px 0}
+#ops .o .ico{color:var(--ink2)}
+#ops .o b{margin-left:auto;font-family:var(--num)}
+#ops .o button{background:none;border:0;color:var(--ink3);cursor:pointer;padding:0 2px;font-size:15px;line-height:1}
+#ops .o button:hover{color:var(--red)}
+#chat{padding:9px 10px}
+#msgs{max-height:150px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:1px;margin-bottom:6px;user-select:text;-webkit-user-select:text}
+#msgs .m b{font-weight:700}
+#msgs .m.sys{color:var(--ink2)}
+#emos{display:flex;gap:1px;margin-bottom:6px}
+#emos button{background:none;border:0;font-size:18px;cursor:pointer;padding:1px 3px;filter:grayscale(.3)}
+#emos button:hover{filter:none;background:rgba(30,41,53,.08)}
+#chatIn{width:100%;padding:6px 4px;font-size:14px}
+#chat.solo #emos,#chat.solo #chatIn{display:none}
+
+#rightcol{position:fixed;right:10px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#zoom{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:240px}
+#zoom .btn,#speed .btn{width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--paper) var(--grain);border:1px solid rgba(30,41,53,.7);box-shadow:0 2px 0 rgba(0,0,0,.2),0 6px 12px rgba(0,0,0,.25);font-family:var(--num);font-size:15px}
+#speed{display:flex;gap:5px}
+#speed .btn.on{background:var(--ink);color:var(--paper)}
+#mini{display:block;cursor:pointer;touch-action:none;background:#0b1a26;padding:4px;border-radius:2px}
+
+#toasts{position:fixed;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:8}
+.toast{padding:6px 14px 6px 12px;font-weight:600;font-size:14px;animation:tin .22s ease-out;transition:opacity .4s,transform .4s;pointer-events:auto;border-left:5px solid var(--ink)}
+.toast.bad{border-left-color:var(--red)}
+.toast.good{border-left-color:var(--green)}
+.toast.out{opacity:0;transform:translateY(-6px)}
+.toast.req{display:flex;gap:10px;align-items:center;border-left-color:var(--blue)}
+.toast.req .btn{padding:3px 10px;font-size:13px}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+#tip{position:fixed;pointer-events:none;padding:6px 10px;font-size:13px;z-index:9;white-space:nowrap;transform:translate(14px,14px)}
+#tip .h{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700}
+#tip .s{color:var(--ink2);font-size:12.5px}
+#tip .a{color:var(--red);font-size:12.5px;font-weight:600;border-top:1px dotted var(--rule);margin-top:3px;padding-top:2px}
+#ctx{position:fixed;z-index:15;padding:10px;width:250px}
+#ctx .h{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:15px;padding-bottom:4px;border-bottom:1.5px solid var(--ink)}
+#ctx .s{color:var(--ink2);font-size:13px;margin:6px 0 4px}
+#ctx .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:6px 0 4px;font-size:13.5px}
+#ctx .kv dt{color:var(--ink2)}
+#ctx .kv dd{margin:0;font-weight:600;text-align:right}
+#ctx .assets{display:flex;flex-wrap:wrap;gap:3px 10px;margin:2px 0 6px;font-family:var(--num);font-size:13px}
+#ctx .assets span{display:inline-flex;align-items:center;gap:3px}
+#ctx .btn{display:block;width:100%;text-align:left;margin-top:4px;font-size:14px;border-width:1px;font-family:var(--ui);font-weight:600}
+#dead{position:fixed;top:62px;left:50%;transform:translateX(-50%);padding:9px 14px;display:flex;gap:12px;align-items:center;z-index:7;border-left:5px solid var(--red)}
+#news{position:fixed;left:50%;top:150px;transform:translateX(-50%);padding:9px 16px 9px 12px;font-weight:600;font-size:15px;z-index:30;max-width:calc(100vw - 20px);display:flex;gap:10px;align-items:center}
+#news .k{font-family:var(--head);font-weight:700;color:var(--paper);background:var(--red);padding:1px 8px;font-size:13px;flex:none}
+#news.in{animation:newsIn .35s ease-out}
+@keyframes newsIn{from{opacity:0;transform:translate(-50%,-10px)}}
+#medal{position:fixed;left:50%;top:32%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 24px 14px 16px;z-index:31;pointer-events:none}
+#medal .ms{font-family:var(--head);font-size:13px;color:var(--red);font-weight:600}
+#medal .mn{font-family:var(--head);font-size:21px;font-weight:700}
+#medal.in{animation:medalIn 3.6s ease forwards}
+@keyframes medalIn{0%{opacity:0;transform:translateX(-50%) rotate(-4deg) scale(1.3)}8%{opacity:1;transform:translateX(-50%) rotate(-1deg) scale(1)}86%{opacity:1}100%{opacity:0;transform:translateX(-50%) rotate(-1deg) translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#end .card{width:min(580px,100%);text-align:center;padding:28px 28px 24px;position:relative}
+#endT{font-family:var(--head);font-size:44px;margin:0;line-height:1.1;display:inline-block;border:4px solid currentColor;padding:2px 18px;transform:rotate(-3deg);filter:url(#inked)}
+#endS{color:var(--ink2);margin:14px 0 14px}
+#chart{width:100%;height:170px;display:block;background:var(--paper2);margin:0 0 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:13px;color:var(--ink2);margin:-4px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.estats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px;border-top:1.5px solid var(--ink);border-left:1px dotted var(--rule)}
+.estats div{border-right:1px dotted var(--rule);border-bottom:1px dotted var(--rule);padding:8px 4px;font-size:13px;color:var(--ink2)}
+.estats b{display:block;font-family:var(--num);font-size:22px;color:var(--ink)}
+.emedals{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}
+.emedals span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ink);padding:2px 9px 2px 4px;font-size:13px;font-weight:600}
+#endBtns{display:flex;flex-direction:column;gap:8px;align-items:center}
+
+@media (max-width:1400px) and (min-width:861px){ #leftcol{bottom:160px;width:250px} }
+@media (max-width:1120px) and (min-width:861px){ #rightcol{bottom:160px} }
 @media (max-width:860px){
+  .screen{padding:14px}
   #home .wrap{grid-template-columns:1fr;gap:14px}
+  .dossier,#home .card{transform:none}
+  .dossier{padding:22px 22px 18px}
   .feats{display:none}
-  .logo{font-size:60px}
-  .tag{font-size:16px;margin:10px 0 14px}
+  .logo{font-size:64px}
+  .stamp{font-size:19px;top:-8px;right:12px}
+  .tag{font-size:15.5px;margin-top:10px}
   #lobby .wrap{grid-template-columns:1fr}
-  .room .code{font-size:34px}
+  .room .code{font-size:32px}
+  .docs{grid-template-columns:repeat(2,1fr)}
   #me{width:auto;padding:7px 10px;top:8px;left:8px}
-  #me .big{font-size:20px}
-  #me .stats{display:none}
-  #me .bar{margin:4px 0 0;width:130px}
-  #board{top:8px;right:8px;width:150px;max-height:40vh;padding:6px}
-  #rows .r{font-size:11.5px;padding:2px 4px;gap:5px}
+  #me .sub{display:none}
+  .row3 b{font-size:16px}
+  #board{top:8px;right:8px;width:156px;max-height:30vh;padding:6px 7px}
+  #rows .r{font-size:12px;padding:2px 0;gap:4px}
   #rows .r .rk{display:none}
-  #banner{top:auto;bottom:150px;font-size:13px;padding:6px 12px}
   #bar{bottom:8px;left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
-  .ratio{min-width:0;flex:1 1 100%}
+  .sliders{flex:1 1 100%;flex-direction:row;gap:12px}
+  .ratio{flex:1}
   .sep{display:none}
-  .tool{min-width:54px;padding:4px 6px}
-  #ops{bottom:auto;top:auto;left:8px;width:170px;bottom:172px;padding:7px 9px}
-  #chat{width:200px;bottom:172px;right:8px;padding:7px}
-  #chat.fold #msgs,#chat.fold #chatIn{display:none}
+  .toolbox{flex:1 1 100%;width:auto}
+  .tools{overflow-x:auto}
+  .tool{min-width:52px;flex:none}
+  .tt{font-size:11.5px}
+  #leftcol{width:190px;bottom:calc(var(--barH,150px) + 52px);left:8px}
+  #chat.fold #msgs,#chat.fold #chatIn,#chat.fold #emos{display:none}
   #msgs{max-height:90px}
-  #zoom{top:auto;bottom:250px;transform:none;left:auto;right:8px}
-  #zoom .btn{width:36px;height:36px}
-  #mute{top:auto;bottom:250px;left:8px;width:36px;height:36px}
-  #toasts{top:auto;bottom:190px}
+  #rightcol{bottom:calc(var(--barH,150px) + 52px);right:8px}
+  #zoom{display:grid;grid-template-columns:repeat(2,34px);gap:5px;max-width:none}
+  #speed{display:contents}
+  #zoom .btn,#speed .btn{width:34px;height:34px;font-size:13px}
+  #banner{bottom:calc(var(--barH,150px) + 14px);top:auto;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  #toasts{top:calc(30vh + 30px)}
+  #news{top:auto;bottom:calc(var(--barH,150px) + 56px);font-size:13px}
+  #mini{display:none}
   #tip{display:none}
 }
-/* ---------- v3 HUD ---------- */
-#me{width:270px}
-#me .nm{justify-content:flex-start}
-#me .gold{margin-left:auto;font-family:var(--num);font-weight:700;color:#ffd38a;font-size:16px}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 6px}
-.row3 .k{display:block;font-size:11.5px;color:var(--mute);line-height:1.2}
-.row3 b{font-family:var(--num);font-size:20px;line-height:1.15}
-.pbar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;display:flex}
-.pbar i{display:block;height:100%;transition:width .25s}
-#pbT{background:linear-gradient(90deg,#ff9a1f,#ffc56a)}
-#pbW{background:linear-gradient(90deg,#4fb5ff,#8fd3ff)}
-#me .sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:5px;font-variant-numeric:tabular-nums}
-.sliders{display:flex;flex-direction:column;gap:2px;min-width:200px}
-.sliders .ratio{min-width:0}
-#tr{accent-color:#4fb5ff}
-.tools{display:flex;gap:4px}
-.tool{min-width:50px;padding:4px 4px 3px;position:relative;font-size:10.5px;line-height:1.15}
-.tool .ic{font-size:19px}
-.tool .c{font-size:11.5px}
-#speed{flex-wrap:nowrap}
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.doc{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:12.5px;justify-content:flex-start}
-.doc span{font-size:17px}
-.doc.on{background:rgba(255,181,71,.18);border-color:var(--act)}
-#news{position:fixed;left:50%;top:150px;transform:translateX(-50%);padding:10px 18px;font-weight:700;font-size:15px;z-index:30;border-color:rgba(255,211,106,.5);max-width:calc(100vw - 20px);text-align:center}
-#news.in{animation:newsIn .5s cubic-bezier(.2,1.4,.4,1)}
-@keyframes newsIn{from{opacity:0;transform:translate(-50%,-14px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
-#medal{position:fixed;left:50%;top:34%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 26px;z-index:31;border-color:rgba(255,211,106,.7);box-shadow:0 0 40px rgba(255,190,80,.35);pointer-events:none}
-#medal .mi{font-size:46px;line-height:1}
-#medal .ms{font-size:12px;color:var(--act);letter-spacing:.08em}
-#medal .mn{font-size:20px;font-weight:700}
-#medal.in{animation:medalIn 3.6s ease forwards}
-@keyframes medalIn{0%{opacity:0;transform:translateX(-50%) scale(.4)}10%{opacity:1;transform:translateX(-50%) scale(1.08)}16%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
-.emedals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
-.emedals span{background:rgba(255,211,106,.12);border:1px solid rgba(255,211,106,.4);border-radius:999px;padding:4px 10px;font-size:13px}
-.toolbox{display:flex;flex-direction:column;gap:4px;width:336px}
-.ttabs{display:flex;gap:3px}
-.tt{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;padding:3px 4px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);color:var(--dim);font:600 10.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
-.tt span{font-size:12px}
-.tt.on{background:rgba(255,181,71,.16);border-color:rgba(255,181,71,.55);color:#fff}
-.tools{min-height:58px}
-.tool[hidden]{display:none!important}
-#speed .btn{padding:0;width:40px;height:40px}
-.tool .k{position:absolute;top:2px;right:4px;font-size:9.5px;color:var(--dim);font-family:var(--num);text-transform:uppercase}
-.tool.weap .c{color:#ff8a8a}
-.tool.cant{opacity:.55}
-#leftcol{position:fixed;left:10px;bottom:12px;width:270px;display:flex;flex-direction:column;gap:8px}
-#leftcol>#ops,#leftcol>#chat{position:static;width:auto}
-#rightcol{position:fixed;right:10px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-#rightcol #zoom{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
-#speed .btn{background:var(--glass);backdrop-filter:blur(8px)}
-#speed .btn.on{background:var(--act)}
-#rightcol #mute{position:static}
-#mini{display:block;border-radius:12px;cursor:pointer;touch-action:none;background:#081420}
-#chat.solo #emos,#chat.solo #chatIn{display:none}
-#chart{width:100%;height:170px;display:block;background:rgba(255,255,255,.04);border-radius:10px;margin:0 0 14px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:12px;color:var(--mute);margin:-6px 0 14px}
-.legend span{display:inline-flex;align-items:center;gap:4px}
-#end .card{width:min(560px,100%)}
-.estats{grid-template-columns:repeat(3,1fr)}
-@media (max-width:1400px) and (min-width:861px){ #leftcol{bottom:150px;width:240px} }
-@media (max-width:1120px) and (min-width:861px){ #rightcol{bottom:150px} }
-@media (max-width:860px){
-  #me{width:auto}
-  .row3 b{font-size:15px}
-  #me .sub{display:none}
-  .toolbox{flex:1 1 100%;min-width:0;width:auto}
-  #news{top:auto;bottom:calc(var(--barH,150px) + 56px);font-size:13px}
-  .docs{grid-template-columns:repeat(2,1fr)}
-  .tools{display:flex;overflow-x:auto;max-width:100%;padding-bottom:2px}
-  .tt{padding:4px 4px;font-size:10.5px}
-  .tool{min-width:52px;flex:none}
-  .sliders{flex:1 1 100%;flex-direction:row;gap:10px}
-  #leftcol{width:190px;top:auto;bottom:calc(var(--barH,150px) + 52px);left:8px}
-  #rightcol{bottom:calc(var(--barH,150px) + 52px);right:8px}
-  #rightcol #zoom{display:grid;grid-template-columns:repeat(2,34px);gap:5px;max-width:none}
-  #speed{display:contents}
-  #speedSep{display:none}
-  #rightcol #zoom .btn,#speed .btn{width:34px;height:34px;font-size:14px}
-  #board{max-height:30vh}
-  #banner{bottom:calc(var(--barH,150px) + 16px);max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #toasts{bottom:auto;top:calc(30vh + 30px)}
-  .tools{mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  #mini{display:none}
-}
-
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inked"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 .8 1 1 1 .9 1"/></feComponentTransfer></filter></svg>
 <canvas id="map"></canvas>
 <div id="vig"></div>
 
 <!-- ============ HOME ============ -->
 <section id="home" class="screen dim">
   <div class="wrap">
-    <div>
-      <h1 class="logo">แนว<span>หน้า</span></h1>
-      <p class="tag">เกมยึดดินแดนแบบเรียลไทม์ ผลักแนวหน้า ส่งเรือข้ามทะเล สร้างเมือง จับมือเป็นพันธมิตร แล้วครองทั้งโลกกับเพื่อนของคุณ</p>
+    <div class="glass dossier">
+      <div class="file"><span>แฟ้มยุทธการ</span></div>
+      <h1 class="logo">แนวหน้า</h1>
+      <div class="stamp">ลับที่สุด</div>
+      <p class="tag">เกมยึดดินแดนแบบเรียลไทม์ ดันแนวรบไปทีละช่อง ยกพลข้ามทะเล ส่งเครื่องบินทิ้งระเบิด แล้วตัดสินใจเองว่าจะไว้ใจพันธมิตรคนไหน</p>
       <ul class="feats">
-        <li>⚔️ แนวหน้าแบบเรียลไทม์</li><li>🌐 เล่นออนไลน์กับเพื่อน 8 คน</li><li>⛵ ยกพลขึ้นบก</li><li>🏙️ เมืองและป้อม</li><li>🚢 ทัพเรือ ✈️ ทัพอากาศ</li><li>🚀 ขีปนาวุธ</li><li>🎁 หีบเสบียงและเหตุการณ์โลก</li><li>🤝 พันธมิตรและทรยศ</li><li>💬 แชทและอีโมจิ</li>
+        <li><i data-ico="atk"></i>แนวรบเรียลไทม์</li><li><i data-ico="person"></i>เล่นกับเพื่อนได้ 8 คน</li>
+        <li><i data-ico="bship"></i>ทัพเรือสามแบบ</li><li><i data-ico="fighter"></i>ทัพอากาศและพลร่ม</li>
+        <li><i data-ico="hbomb"></i>ขีปนาวุธนิวเคลียร์</li><li><i data-ico="ally"></i>พันธมิตรและการหักหลัง</li>
       </ul>
     </div>
     <div class="glass card">
@@ -304,21 +308,20 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <div class="colors" id="pcolors"></div>
       <div class="stack">
         <button class="btn pri big" id="bSolo">เล่นกับบอท</button>
-        <button class="btn big" id="bHost">🌐 สร้างห้องเล่นกับเพื่อน</button>
-        <div class="or">หรือเข้าห้องเพื่อน</div>
+        <button class="btn big" id="bHost">สร้างห้องเล่นกับเพื่อน</button>
+        <div class="or">หรือเข้าห้องของเพื่อน</div>
         <div class="row2"><input class="inp" id="jcode" maxlength="4" placeholder="รหัส" autocomplete="off"><button class="btn" id="bJoin">เข้าร่วม</button></div>
       </div>
       <div class="err" id="homeErr"></div>
       <details class="how">
         <summary>วิธีเล่น</summary>
         <ul>
-          <li><b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก แถบ "ส่งกำลังบุก" กำหนดว่าส่งกี่ % (คีย์ 1–9, 0 = 100%) แตะดินแดน<b>ข้ามทะเล</b>เพื่อส่งเรือยกพลขึ้นบก</li>
-          <li>ประชากรแบ่งเป็น <b>ทหาร</b> (บุกและป้องกัน) กับ <b>แรงงาน</b> (ผลิตทอง) ปรับสัดส่วนได้ ประชากรยิ่งใกล้เต็มยิ่งโตช้า</li>
-          <li>ทองใช้สร้าง 🏙 เมือง ⚓ ท่าเรือ 🏰 ป้อม 🚀 ฐานยิง 📡 ฐานต่อต้าน 🚢 เรือรบ และยิง ☢️ ขีปนาวุธ 💥 ระเบิดไฮโดรเจน 🎆 หัวรบหลายหัว</li>
-          <li>ท่าเรือส่ง<b>เรือสินค้า</b>ไปท่าเรือชาติอื่นอัตโนมัติ ได้ทองทั้งสองฝ่าย <b>ทัพเรือ</b>: 🚢 พิฆาต (มีโซนาร์) ⛴️ ประจัญบาน (ยิงถล่มชายฝั่ง) 🐋 ดำน้ำ (ล่องหน)</li>
-          <li><b>ทัพอากาศ</b>: สร้าง 🛫 สนามบิน แล้วผลิต 🛩️ เครื่องบินขับไล่ (ป้องกันน่านฟ้า) ✈️ ทิ้งระเบิด (ทำลายสิ่งก่อสร้าง) และส่ง 🪂 พลร่มลงหลังแนวข้าศึก ฐานต่อต้านยิงเครื่องบินตกได้</li>
-          <li>ขีปนาวุธทิ้ง<b>กัมมันตรังสี</b>ไว้ชั่วคราว ฐานต่อต้านยิงสกัดขีปนาวุธที่พุ่งเข้ามาในรัศมีได้</li>
-          <li>คลิกขวา/กดค้างบนประเทศอื่นเพื่อ ขอเป็นพันธมิตร ส่งทหาร/ทอง คว่ำบาตรการค้า หรือชี้เป้าให้พันธมิตร</li>
+          <li><b>แตะดินแดนที่ติดพรมแดน</b>เพื่อส่งทหารบุก แถบส่งกำลังบุกกำหนดว่าส่งกี่เปอร์เซ็นต์ (คีย์ 1–9 และ 0 = 100%) แตะดินแดนข้ามทะเลเพื่อยกพลขึ้นบก</li>
+          <li>ประชากรแบ่งเป็น<b>ทหาร</b>ไว้บุกและป้องกัน กับ<b>แรงงาน</b>ไว้หาทอง ประชากรยิ่งใกล้เต็มยิ่งโตช้า</li>
+          <li>ทองใช้สร้างเมือง ท่าเรือ ป้อม สนามบิน ฐานยิง ฐานต่อต้าน ต่อเรือ ผลิตเครื่องบิน และยิงขีปนาวุธ</li>
+          <li>ท่าเรือส่งเรือสินค้าไปค้าขายเอง เรือพิฆาตมีโซนาร์ เรือประจัญบานยิงถล่มชายฝั่ง เรือดำน้ำมองไม่เห็นจนกว่าจะเข้าใกล้</li>
+          <li>เครื่องบินขับไล่คุมน่านฟ้ารอบสนามบิน เครื่องบินทิ้งระเบิดทำลายสิ่งก่อสร้าง พลร่มลงได้ทุกที่ในรัศมีบิน</li>
+          <li>คลิกขวาหรือกดค้างบนประเทศอื่นเพื่อขอเป็นพันธมิตร ส่งทหารหรือทอง คว่ำบาตร หรือชี้เป้าให้พันธมิตร</li>
         </ul>
       </details>
     </div>
@@ -336,7 +339,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <div class="room" id="roomBox" hidden>
         <div class="qr" id="qr"></div>
         <div>
-          <div class="ptitle" style="margin:0 0 4px">รหัสห้อง</div>
+          <div class="lbl" style="margin:0 0 6px">รหัสห้อง</div>
           <div class="code" id="rcode">----</div>
           <small>ให้เพื่อนสแกน QR หรือกรอกรหัสในหน้าแรก</small>
           <button class="btn" id="bCopy" style="margin-top:8px;padding:5px 10px;font-size:13px">คัดลอกลิงก์</button>
@@ -346,8 +349,9 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
       <div class="plist" id="plist"></div>
       <label class="lbl">เปลี่ยนสีของคุณ</label>
       <div class="colors" id="lcolors"></div>
-      <label class="lbl">แนวทางประเทศ <span id="docTip" style="color:var(--dim);font-weight:400"></span></label>
+      <label class="lbl">แนวทางประเทศ</label>
       <div class="docs" id="ldocs"></div>
+      <p id="docTip" style="margin:6px 0 0;font-size:13.5px;color:var(--ink2)"></p>
     </div>
     <div class="glass card">
       <h2>กติกา</h2>
@@ -355,14 +359,14 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
         <label>บอทคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="0">0</button><button class="btn" data-v="3">3</button><button class="btn on" data-v="6">6</button><button class="btn" data-v="10">10</button><button class="btn" data-v="15">15</button></div>
         <label>ความเก่งบอท</label><div class="seg" data-k="diff"><button class="btn" data-v="0.7">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.35">โหด</button></div>
         <label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div>
-        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button><button class="btn" data-v="w">🌍 แผนที่โลก</button></div>
+        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button><button class="btn" data-v="w">แผนที่โลก</button></div>
         <label>สงบศึกตอนเริ่ม</label><div class="seg" data-k="peace"><button class="btn" data-v="0">ไม่มี</button><button class="btn on" data-v="45">45 วิ</button><button class="btn" data-v="90">90 วิ</button><button class="btn" data-v="180">3 นาที</button></div>
         <label>เป้าหมายชนะ</label><div class="seg" data-k="win"><button class="btn" data-v="0.6">60%</button><button class="btn on" data-v="0.8">80%</button><button class="btn" data-v="1">ทั้งหมด</button></div>
       </div>
     </div>
     <div class="lobfoot">
       <span class="wait" id="lobWait"></span>
-      <button class="btn pri big" id="bStart">เริ่มเกม ⚔️</button>
+      <button class="btn pri big" id="bStart">เริ่มเกม</button>
     </div>
   </div>
 </section>
@@ -370,17 +374,17 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
 <!-- ============ HUD ============ -->
 <div id="hud" hidden>
   <div id="me" class="glass">
-    <div class="nm"><span class="sw" id="meSw"></span><span id="meName"></span><span class="gold" id="meGold">🪙 0</span></div>
+    <div class="nm"><span class="sw" id="meSw"></span><span id="meName"></span><span class="gold" id="meGold">0</span></div>
     <div class="row3">
-      <div><span class="k">⚔️ ทหาร</span><b id="meTroops">0</b></div>
-      <div><span class="k">🔨 แรงงาน</span><b id="meWork">0</b></div>
-      <div><span class="k">🌍 ดินแดน</span><b id="meLand">0%</b></div>
+      <div><span class="k">ทหาร</span><b id="meTroops">0</b></div>
+      <div><span class="k">แรงงาน</span><b id="meWork">0</b></div>
+      <div><span class="k">ดินแดน</span><b id="meLand">0%</b></div>
     </div>
-    <div class="pbar" title="ทหาร (ส้ม) และแรงงาน (ฟ้า) เทียบกับประชากรสูงสุด"><i id="pbT"></i><i id="pbW"></i></div>
+    <div class="pbar" title="ทหาร (แดง) และแรงงาน (น้ำเงิน) เทียบกับประชากรสูงสุด"><i id="pbT"></i><i id="pbW"></i></div>
     <div class="sub"><span id="mePop">0 / 0</span><span id="meInc">+0</span></div>
   </div>
   <div id="banner" class="glass" hidden></div>
-  <div id="board" class="glass"><div class="ptitle" id="boardHead" style="cursor:pointer" title="ย่อ/ขยาย">อันดับ · <span id="clock" class="num">0:00</span> <span id="boardTog">▾</span></div><div id="rows"></div></div>
+  <div id="board" class="glass"><div class="ptitle" id="boardHead" style="cursor:pointer" title="ย่อ/ขยาย"><span id="boardTog">▾</span>อันดับ<span id="clock" class="num">0:00</span></div><div id="rows"></div></div>
   <div id="bar" class="glass">
     <div class="sliders">
       <div class="ratio">
@@ -401,7 +405,7 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
   <div id="leftcol">
     <div id="ops" class="glass" hidden><div class="ptitle">ปฏิบัติการ</div><div id="opl"></div></div>
     <div id="chat" class="glass">
-      <div class="ptitle" id="chatHead" style="cursor:pointer">บันทึกสงคราม & แชท</div>
+      <div class="ptitle" id="chatHead" style="cursor:pointer">บันทึกสงคราม</div>
       <div id="msgs"></div>
       <div id="emos"></div>
       <input class="inp" id="chatIn" maxlength="80" placeholder="พิมพ์ข้อความ… (Enter)" autocomplete="off">
@@ -409,22 +413,22 @@ input[type=range]{width:100%;accent-color:var(--act);margin:4px 0}
   </div>
   <div id="rightcol">
     <div id="zoom">
-      <span class="seg" id="speed"><span id="speedSep"></span>
-        <button class="btn" data-s="0" title="หยุด (Space)">❚❚</button>
+      <span class="seg" id="speed"><span id="speedSep" hidden></span>
+        <button class="btn" data-s="0" title="หยุด (Space)" aria-label="หยุด"><i data-ico="pause"></i></button>
         <button class="btn on" data-s="1">1×</button>
         <button class="btn" data-s="2">2×</button>
         <button class="btn" data-s="4">4×</button>
       </span>
-      <button class="btn" id="zin" title="ซูมเข้า">＋</button>
-      <button class="btn" id="zout" title="ซูมออก">－</button>
-      <button class="btn" id="zme" title="ไปที่ประเทศของฉัน">◎</button>
-      <button class="btn" id="zfit" title="ทั้งแผนที่">⤢</button>
-      <button class="btn" id="mute" title="เสียง">🔊</button>
-      <button class="btn" id="bExit" title="ออกจากเกม">⏏</button>
+      <button class="btn" id="zin" title="ซูมเข้า" aria-label="ซูมเข้า"><i data-ico="plus"></i></button>
+      <button class="btn" id="zout" title="ซูมออก" aria-label="ซูมออก"><i data-ico="minus"></i></button>
+      <button class="btn" id="zme" title="ไปที่ประเทศของฉัน" aria-label="ไปที่ประเทศของฉัน"><i data-ico="locate"></i></button>
+      <button class="btn" id="zfit" title="ดูทั้งแผนที่" aria-label="ดูทั้งแผนที่"><i data-ico="fit"></i></button>
+      <button class="btn" id="mute" title="เสียง" aria-label="เปิดปิดเสียง"></button>
+      <button class="btn" id="bExit" title="ออกจากเกม" aria-label="ออกจากเกม"><i data-ico="exit"></i></button>
     </div>
-    <canvas id="mini" class="glass"></canvas>
+    <canvas id="mini"></canvas>
   </div>
-  <div id="dead" class="glass" hidden><span>💀 ประเทศของคุณถูกยึดแล้ว — กำลังชมเกม</span><button class="btn" id="bQuit2">ออก</button></div>
+  <div id="dead" class="glass" hidden><span>ประเทศของคุณถูกยึดแล้ว คุณกำลังดูเกมต่อในฐานะผู้ชม</span><button class="btn" id="bQuit2">ออก</button></div>
 </div>
 <div id="toasts"></div>
 <div id="tip" class="glass" hidden></div>
@@ -521,21 +525,21 @@ const TOOLS = [
   { g: 'm', k: 'hbomb', ic: '💥', nm: 'ไฮโดรเจน', key: 'h', tip: 'รัศมี 13 ทำลายล้างรุนแรง', weap: 1 },
   { g: 'm', k: 'mirv',  ic: '🎆', nm: 'หลายหัว',  key: 'm', tip: '14 หัวรบตกทั่วดินแดนเป้าหมาย สกัดยาก', weap: 1 },
 ];
-const TGROUPS = [['b', '🏗️', 'สร้าง'], ['n', '⚓', 'ทัพเรือ'], ['a', '✈️', 'ทัพอากาศ'], ['m', '☢️', 'ขีปนาวุธ']];
+const TGROUPS = [['b', '', 'สร้าง'], ['n', '', 'ทัพเรือ'], ['a', '', 'ทัพอากาศ'], ['m', '', 'ขีปนาวุธ']];
 const DOCS = {
-  army: { ic: '⚔️', nm: 'จอมทัพ',     tip: 'บุกยึดใช้ทหารน้อยลง 15%' },
-  def:  { ic: '🛡️', nm: 'ป้อมปราการ', tip: 'ศัตรูบุกยากขึ้น 25% · ป้อมถูกลง 40%' },
-  econ: { ic: '💰', nm: 'พ่อค้า',      tip: 'รายได้ทอง +25% · กำไรการค้า +50%' },
-  pop:  { ic: '👶', nm: 'ประชากร',    tip: 'ประชากรโตเร็วขึ้น 20% · เพดาน +15%' },
-  navy: { ic: '⚓', nm: 'เจ้าสมุทร',   tip: 'ท่าเรือและเรือถูกลง 30% · เรือรบเกราะ +30%' },
-  air:  { ic: '✈️', nm: 'เจ้าเวหา',    tip: 'สนามบินและเครื่องบินถูกลง 30% · รัศมีบิน +25%' },
+  army: { ic: 'atk', nm: 'จอมทัพ',     tip: 'บุกยึดใช้ทหารน้อยลง 15%' },
+  def:  { ic: 'def', nm: 'ป้อมปราการ', tip: 'ศัตรูบุกยากขึ้น 25% · ป้อมถูกลง 40%' },
+  econ: { ic: 'coin', nm: 'พ่อค้า',      tip: 'รายได้ทอง +25% · กำไรการค้า +50%' },
+  pop:  { ic: 'pop', nm: 'ประชากร',    tip: 'ประชากรโตเร็วขึ้น 20% · เพดาน +15%' },
+  navy: { ic: 'port', nm: 'เจ้าสมุทร',   tip: 'ท่าเรือและเรือถูกลง 30% · เรือรบเกราะ +30%' },
+  air:  { ic: 'fighter', nm: 'เจ้าเวหา',    tip: 'สนามบินและเครื่องบินถูกลง 30% · รัศมีบิน +25%' },
 };
 const MEDALS = {
   blood: ['🩸', 'เลือดหยดแรก'], l10: ['🏳️', 'ครองดินแดน 10%'], l25: ['🏰', 'มหาอำนาจ — ดินแดน 25%'], l50: ['👑', 'จักรวรรดิครึ่งโลก'],
   sea: ['⚓', 'เจ้าสมุทร — จมเรือ 5 ลำ'], sky: ['🦅', 'ราชันย์เวหา — ยิงเครื่องบินตก 5 ลำ'], bomb: ['💣', 'สายฟ้าฟาด — ทิ้งระเบิด 5 ครั้ง'],
   nuke: ['☢️', 'ผู้ทำลายล้าง — ยิงขีปนาวุธ 3 ลูก'], rich: ['💎', 'เศรษฐีการค้า — กำไร 10,000'], conq: ['⚔️', 'ผู้พิชิต — กำจัด 3 ชาติ'], loot: ['📦', 'นักล่าสมบัติ — เก็บ 3 หีบ'],
 };
-const CRATES = { gold: ['🪙', 'ทอง'], troops: ['🎖️', 'กองหนุน'], tech: ['🎁', 'ยุทโธปกรณ์'] };
+const CRATES = { gold: ['coin', 'ทอง'], troops: ['person', 'กองหนุน'], tech: ['crate', 'ยุทโธปกรณ์'] };
 const B_NAME = { city: 'เมือง', port: 'ท่าเรือ', fort: 'ป้อม', silo: 'ฐานยิงขีปนาวุธ', sam: 'ฐานต่อต้านขีปนาวุธ', air: 'สนามบิน' };
 const U_NAME = { boat: 'เรือยกพล', trade: 'เรือสินค้า', war: 'เรือพิฆาต', bship: 'เรือประจัญบาน', sub: 'เรือดำน้ำ', fighter: 'เครื่องบินขับไล่', bomber: 'เครื่องบินทิ้งระเบิด', cargo: 'เครื่องบินลำเลียงพลร่ม' };
 
@@ -1282,13 +1286,13 @@ function stepCrates(){
     if (!by || !nations[by].alive) continue;
     crates.splice(crates.indexOf(c), 1); crDirty = true;
     const n = nations[by]; let v = 0, what = '';
-    if (c.kind === 'gold'){ v = Math.round(Math.min(9000, 1200 + tick * 1.1)); n.gold += v; what = fmt(v) + ' 🪙'; }
+    if (c.kind === 'gold'){ v = Math.round(Math.min(9000, 1200 + tick * 1.1)); n.gold += v; what = 'ทอง ' + fmt(v); }
     else if (c.kind === 'troops'){ v = Math.round(clamp(maxPop(n) * .12, 500, 4000)); n.troops += v; what = 'ทหาร +' + fmt(v); }
     else {
       const port = buildings.find(b => b.kind === 'port' && b.owner === by), base = buildings.find(b => b.kind === 'air' && b.owner === by);
       if (base && arnd() < .5){ addPlane({ kind: 'bomber', owner: by, st: 'idle', rd: 0 }, base); what = 'เครื่องบินทิ้งระเบิดฟรี'; }
       else if (port && waterNb(port.cell).length){ const w = waterNb(port.cell)[0]; addUnit({ kind: 'bship', owner: by, path: [w], hp: SHIPS.bship.hp, home: w }); what = 'เรือประจัญบานฟรี'; }
-      else { v = 2500; n.gold += v; what = fmt(v) + ' 🪙'; }
+      else { v = 2500; n.gold += v; what = 'ทอง ' + fmt(v); }
     }
     n.st.crates++;
     emit({ k: 'crate', id: c.id, by, kind: c.kind, what, x: cx_(c.cell), y: cy_(c.cell) });
@@ -1889,7 +1893,7 @@ function zoomAt(sx, sy, f){
   view.x = sx - (sx - view.x) * f; view.y = sy - (sy - view.y) * f; view.s = ns;
 }
 const nowTick = () => tick + Math.min(1, (performance.now() - lastTickAt) / (TICK / Math.max(.25, speed || 1)));
-const FONT = "'Bai Jamjuree','IBM Plex Sans Thai',sans-serif";
+const FONT = "'Chakra Petch','Sarabun',sans-serif";
 
 function drawBuilding(kind, ownerId, x, y, s, ghost){
   const n = nations[ownerId]; const col = n ? n.color : '#888';
@@ -1963,6 +1967,21 @@ const fxs = [];
 const nearestBaseAny = (nid, x, y) => { const R = airR(nid); return buildings.some(b => b.kind === 'air' && b.owner === nid && (cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2 <= R * R); };
 const subVisible = u => u.owner === myId || isAlly(u.owner, myId) || (authority() ? unitFlag(u) : u.fl);
 const readyBomber = u => authority() ? bomberReady(u) : u.fl === 1;
+// small map marks drawn beside a nation's name: ally rings, target crosshair, embargo bar
+function mapMarks(tags, x, y, r){
+  ctx.save(); ctx.lineWidth = Math.max(1.6, r * .32); ctx.lineCap = 'round';
+  tags.forEach((t, i) => {
+    const cx = x - i * r * 2.6;
+    ctx.strokeStyle = 'rgba(5,12,20,.8)'; ctx.fillStyle = 'rgba(5,12,20,.55)'; ctx.beginPath(); ctx.arc(cx, y, r * 1.15, 0, 7); ctx.fill();
+    ctx.strokeStyle = t === 'al' ? '#8cc4f2' : '#ff8a80';
+    ctx.beginPath();
+    if (t === 'al'){ ctx.arc(cx - r * .32, y, r * .55, 0, 7); ctx.moveTo(cx + r * .87, y); ctx.arc(cx + r * .32, y, r * .55, 0, 7); }
+    else if (t === 'tg'){ ctx.arc(cx, y, r * .6, 0, 7); ctx.moveTo(cx - r, y); ctx.lineTo(cx + r, y); ctx.moveTo(cx, y - r); ctx.lineTo(cx, y + r); }
+    else { ctx.arc(cx, y, r * .7, 0, 7); ctx.moveTo(cx - r * .5, y - r * .5); ctx.lineTo(cx + r * .5, y + r * .5); }
+    ctx.stroke();
+  });
+  ctx.restore();
+}
 function shipLabel(txt, x, y, s){ ctx.font = `700 ${Math.max(10, s*.7)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff'; ctx.strokeText(txt, x, y - s * 1.1); ctx.fillText(txt, x, y - s * 1.1); }
 function hpBar(u, x, y, s){
   const mx = MAXHP[u.kind] * (u.kind in SHIPS && nations[u.owner] && nations[u.owner].doc === 'navy' ? 1.3 : 1); if (!mx || u.hp >= mx) return;
@@ -2062,7 +2081,7 @@ function draw(now){
   for (const [u, x, y] of planes){
     const s = clamp(vs * (u.kind === 'fighter' ? 1.3 : 1.7), 7, 24);
     drawPlane(u, x, y, s, now);
-    if (u.kind === 'cargo' && vs > 3.5) shipLabel('🪂 ' + fmt(u.troops), x, y, s);
+    if (u.kind === 'cargo' && vs > 3.5) shipLabel(fmt(u.troops), x, y, s);
     hpBar(u, x, y, s);
   }
   // storm
@@ -2146,11 +2165,11 @@ function draw(now){
     const fs = clamp(n.ld * vs * .42, 0, 34);
     if (fs < 8 && n.id !== myId) continue;
     const fz = Math.max(fs, 10);
-    const tags = (isAlly(n.id, myId) ? '🤝 ' : '') + (now < n.tgtT ? '🎯 ' : '') + (embargoed(n.id, myId) ? '🚫 ' : '');
+    const tags = [isAlly(n.id, myId) && n.id !== myId ? 'al' : '', now < n.tgtT ? 'tg' : '', embargoed(n.id, myId) ? 'em' : ''].filter(Boolean);
     ctx.font = `700 ${fz}px ${FONT}`;
     ctx.lineWidth = Math.max(2.5, fz / 4.5); ctx.strokeStyle = 'rgba(5,12,20,.72)'; ctx.fillStyle = '#fff';
-    const name = tags + n.name;
-    ctx.strokeText(name, x, y - fz * .5); ctx.fillText(name, x, y - fz * .5);
+    ctx.strokeText(n.name, x, y - fz * .5); ctx.fillText(n.name, x, y - fz * .5);
+    if (tags.length) mapMarks(tags, x - ctx.measureText(n.name).width / 2 - fz * .55, y - fz * .5, fz * .36);
     ctx.font = `600 ${fz * .82}px ${FONT}`;
     ctx.fillStyle = n.id === myId ? '#ffd38a' : '#e5edf5';
     ctx.strokeText(fmt(n.troops), x, y + fz * .48); ctx.fillText(fmt(n.troops), x, y + fz * .48);
@@ -2221,6 +2240,47 @@ mini.addEventListener('pointermove', e => { if (e.buttons) miniJump(e); });
 /* =========================================================
    HUD
    ========================================================= */
+/* ---------- map-symbol icon set (24px grid, drawn as single ink strokes) ---------- */
+const ICO = {
+  city: 'M3 21h18M5 21V11l4-2v12M9 21V5l6-2v18M15 21V9l4 2v10M11.5 8h1M11.5 12h1M11.5 16h1',
+  port: 'M12 6v15M8 9.5h8M4.5 14.5c.5 4 3.5 6.5 7.5 6.5s7-2.5 7.5-6.5M12 2.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5z',
+  fort: 'M4 21V8h3v3h3V8h4v3h3V8h3v13zM10 21v-4a2 2 0 0 1 4 0v4',
+  air: 'M12 3l1.4 5.2L20 11v1.6l-6.6-1.5-.5 4.3 2.1 1.6v1.2L12 17.5l-3 .7V17l2.1-1.6-.5-4.3L4 12.6V11l6.6-2.8zM3 21h18',
+  silo: 'M12 2.5c2 2 3 4.5 3 7.5v6l2 3H7l2-3v-6c0-3 1-5.5 3-7.5zM12 19v2.5M10 11h4',
+  sam: 'M4 10.5a9 9 0 0 0 9.5 9.5zM8.5 15.5L16 8M15 5.5l3.5 3.5M6 21h7',
+  war: 'M2 15h20l-3 4H5zM6 15v-3h5v3M11 12V8.5h3V12M14 10.5h5M8 12V9',
+  bship: 'M1.5 15h21l-3 4h-15zM5 15v-3h12v3M8.5 12V8.5h5V12M13.5 10h6.5M5 13.5H2M17 13.5h4',
+  sub: 'M3 14c0-2 3.5-3 9-3s9 1 9 3-3.5 3-9 3-9-1-9-3zM10 11V8h3.5v3M12 8V5.5',
+  fighter: 'M12 2l1.5 6.5 7 5v2l-7-2-.5 5 2.5 2V22L12 21l-3.5 1v-1.5l2.5-2-.5-5-7 2v-2l7-5z',
+  bomber: 'M12 3l1 5 9 3.5V13l-9-1.4-.4 5.4 3 1.8v1.5L12 19.4l-3.6.9v-1.5l3-1.8-.4-5.4L2 13v-1.5L11 8z',
+  para: 'M3 11a9 7 0 0 1 18 0zM3 11l9 8 9-8M8 11l4 8 4-8M12 19v2.5',
+  atom: 'M12 10.3a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM10.6 9.6L8 5M13.4 9.6L16 5M8.9 12h-5M15.1 12h5M10.6 14.4L8 19M13.4 14.4L16 19',
+  hbomb: 'M7 11.5a5 4.2 0 0 1 10 0c2 0 3.2 1 3.2 2.4S19 16.3 17 16.3H7c-2 0-3.2-1-3.2-2.4S5 11.5 7 11.5zM10 16.3V21h4v-4.7M7.5 21h9',
+  mirv: 'M12 2.5v7.5M12 10l-6.5 8M12 10l6.5 8M12 10v9.5M5.5 18v3M18.5 18v3M12 19.5v2',
+  atk: 'M4 4l9 9M11 15l2-2 2 2M5 19l3.5-3.5M20 4l-9 9M13 15l-2-2-2 2M19 19l-3.5-3.5',
+  def: 'M12 3l8 3v5.5c0 4.8-3.4 8.2-8 9.5-4.6-1.3-8-4.7-8-9.5V6z',
+  coin: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 7.5v9M14.5 9.6c-.4-.9-1.3-1.3-2.5-1.3-1.5 0-2.5.7-2.5 1.7 0 2.4 5 1.3 5 3.8 0 1-1 1.8-2.5 1.8-1.3 0-2.2-.5-2.6-1.4',
+  pop: 'M9 4.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 20c0-3.6 2.7-6.2 6-6.2s6 2.6 6 6.2M16.5 6a2.5 2.5 0 1 1 0 5M16.5 13.8c2.6.3 4.5 2.6 4.5 5.7',
+  person: 'M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 21c0-4 3-7 7-7s7 3 7 7',
+  ally: 'M8.5 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM15.5 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+  target: 'M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 2v5M12 17v5M2 12h5M17 12h5',
+  embargo: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM6.4 6.4l11.2 11.2',
+  boat: 'M3 15h18l-3 4H6zM12 4v11M12 5l6 8h-6',
+  crate: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
+  pause: 'M8 5v14M16 5v14',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  locate: 'M12 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM12 2v4M12 18v4M2 12h4M18 12h4',
+  fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  sound: 'M4 9h4l5-4v14l-5-4H4zM16 9c1.4 1.6 1.4 4.4 0 6M18.6 6.4c2.9 3.1 2.9 8.1 0 11.2',
+  mute: 'M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5',
+  exit: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10',
+  medal: 'M8 2l-2 8M16 2l2 8M12 9a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM12 12.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z',
+};
+const ico = (k, sz) => `<svg class="ico" width="${sz || 18}" height="${sz || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k] || ICO.crate}"/></svg>`;
+const plain = t => String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍☀-➿]/gu, '').replace(/\s{2,}/g, ' ').trim();
+document.querySelectorAll('[data-ico]').forEach(el => { el.outerHTML = ico(el.dataset.ico, el.closest('.btn') ? 18 : 16); });
+
 let mode = null;
 const ratio = () => $('ratio').value / 100;
 function setRatio(v){ $('ratio').value = v; $('ratioV').textContent = v + '%'; }
@@ -2228,8 +2288,8 @@ $('ratio').addEventListener('input', () => setRatio($('ratio').value));
 function syncTr(){ const v = +$('tr').value; $('trV').textContent = v + ' : ' + (100 - v); }
 $('tr').addEventListener('input', syncTr);
 $('tr').addEventListener('change', () => cmd({ k: 'tr', r: $('tr').value / 100 }));
-$('tools').innerHTML = TOOLS.map(t => `<button class="btn tool${t.weap ? ' weap' : ''}" data-t="${t.k}" data-g="${t.g}" title="${t.nm} (${t.key.toUpperCase()}) — ${t.tip}"><span class="k">${t.key}</span><span class="ic">${t.ic}</span>${t.nm}<span class="c" data-c="${t.k}">0</span></button>`).join('');
-$('ttabs').innerHTML = TGROUPS.map(([g, ic, nm]) => `<button class="tt" data-g="${g}" title="${nm}"><span>${ic}</span>${nm}</button>`).join('');
+$('tools').innerHTML = TOOLS.map(t => `<button class="btn tool${t.weap ? ' weap' : ''}" data-t="${t.k}" data-g="${t.g}" title="${t.nm} (${t.key.toUpperCase()}) — ${t.tip}"><span class="k">${t.key}</span><span class="ic">${ico(t.k, 21)}</span>${t.nm}<span class="c" data-c="${t.k}">0</span></button>`).join('');
+$('ttabs').innerHTML = TGROUPS.map(([g, ic, nm]) => `<button class="tt" data-g="${g}">${nm}</button>`).join('');
 let tGroup = 'b';
 function setGroup(g){ tGroup = g; document.querySelectorAll('#ttabs .tt').forEach(b => b.classList.toggle('on', b.dataset.g === g)); document.querySelectorAll('#tools .tool').forEach(b => b.hidden = b.dataset.g !== g); }
 $('ttabs').addEventListener('click', e => { const b = e.target.closest('.tt'); if (b) setGroup(b.dataset.g); });
@@ -2247,30 +2307,30 @@ function hud(){
   const m = maxPop(p);
   $('meTroops').textContent = fmt(p.troops);
   $('meWork').textContent = fmt(p.workers);
-  $('meGold').textContent = '🪙 ' + fmt(p.gold);
+  $('meGold').innerHTML = ico('coin', 16) + fmt(p.gold);
   $('meLand').textContent = (p.cells / landCount * 100).toFixed(1) + '%';
   $('pbT').style.width = Math.min(100, p.troops / m * 100) + '%';
   $('pbW').style.width = Math.min(100, p.workers / m * 100) + '%';
   $('mePop').textContent = `ประชากร ${fmt(pop(p))} / ${fmt(m)}`;
-  $('meInc').textContent = `+${fmt(growth(p))} คน · +${fmt(goldInc(p))} 🪙 /วิ`;
+  $('meInc').textContent = `+${fmt(growth(p))} คน/วิ   +${fmt(goldInc(p))} ทอง/วิ`;
   $('clock').textContent = clock(tick / 10);
   $('sendV').textContent = fmt(p.troops * ratio()) + ' นาย';
   const tm = TOOLS.find(t => t.k === mode);
-  $('modeV').textContent = tm ? (tm.weap || mode === 'para' ? '🎯 เลือกเป้าหมาย' : mode === 'bomber' ? '🎯 แตะศัตรูเพื่อโจมตี' : 'แตะเพื่อวาง' + tm.nm) : '';
+  $('modeV').textContent = tm ? (tm.weap || mode === 'para' ? 'เลือกเป้าหมาย' : mode === 'bomber' ? 'แตะศัตรูเพื่อโจมตี' : 'แตะเพื่อวาง' + tm.nm) : '';
   document.querySelectorAll('.tool').forEach(b => { const k = b.dataset.t; b.classList.toggle('cant', !!toolBlock(p, k)); b.classList.toggle('on', mode === k); b.querySelector('.c').textContent = fmt(cost(p, k)); });
   const bn = $('banner');
   if (phase === 'spawn'){
     bn.hidden = false;
     bn.innerHTML = NET.role === 'solo' ? 'แตะบนแผ่นดินเพื่อเลือกจุดเริ่มต้นของคุณ' : `เลือกจุดเริ่มต้น — เหลือ <b>${Math.max(0, Math.ceil((spawnEnd - tick) / 10))}</b> วิ`;
-  } else if (phase === 'play' && tick < peaceEnd){ bn.hidden = false; bn.innerHTML = `🕊️ สงบศึก <b>${Math.ceil((peaceEnd - tick) / 10)}</b> วิ — ยึดดินแดนว่างและวางเมืองให้ได้มากที่สุด`; }
-  else if (wev && wev.t === 'gold'){ bn.hidden = false; bn.innerHTML = `💰 ยุคทอง! รายได้ทอง ×2 — เหลือ <b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ`; }
-  else if (wev && wev.t === 'storm'){ bn.hidden = false; bn.innerHTML = `🌪️ พายุกลางทะเล — เลี่ยงเส้นทางเดินเรือ (<b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ)`; }
+  } else if (phase === 'play' && tick < peaceEnd){ bn.hidden = false; bn.innerHTML = `สงบศึกอีก <b>${Math.ceil((peaceEnd - tick) / 10)}</b> วิ — ยึดดินแดนว่างและวางเมืองให้ได้มากที่สุด`; }
+  else if (wev && wev.t === 'gold'){ bn.hidden = false; bn.innerHTML = `ยุคทอง รายได้ทอง ×2 เหลือ <b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ`; }
+  else if (wev && wev.t === 'storm'){ bn.hidden = false; bn.innerHTML = `พายุกลางทะเล เลี่ยงเส้นทางเดินเรือ (<b>${Math.max(0, Math.ceil((wev.t1 - tick) / 10))}</b> วิ)`; }
   else bn.hidden = true;
   const list = nations.slice(1).filter(n => n.spawned || phase === 'spawn').sort((a, b) => (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
   const now = performance.now();
   $('rows').innerHTML = list.map((n, k) => {
-    const tags = (n.id !== myId && isAlly(n.id, myId) ? '<span class="i" title="พันธมิตร">🤝</span>' : '') + (embargoed(n.id, myId) ? '<span class="i" title="คว่ำบาตร">🚫</span>' : '') + (now < n.tgtT ? '<span class="i" title="เป้าหมายของพันธมิตร">🎯</span>' : '') + (!n.bot ? '<span class="i" title="ผู้เล่น">👤</span>' : '');
-    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="i" title="${DOCS[n.doc].nm}">${DOCS[n.doc].ic}</span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
+    const tags = (n.id !== myId && isAlly(n.id, myId) ? `<span class="i al" title="พันธมิตร">${ico('ally', 13)}</span>` : '') + (embargoed(n.id, myId) ? `<span class="i em" title="คว่ำบาตร">${ico('embargo', 13)}</span>` : '') + (now < n.tgtT ? `<span class="i tg" title="เป้าหมายของพันธมิตร">${ico('target', 13)}</span>` : '') + (!n.bot ? `<span class="i" title="ผู้เล่น">${ico('person', 13)}</span>` : '');
+    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="i" title="${DOCS[n.doc].nm}">${ico(DOCS[n.doc].ic, 13)}</span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
   }).join('');
   const mine = attacks.filter(a => a.from === myId), mu = units.filter(u => u.owner === myId);
   const boats = mu.filter(u => u.kind === 'boat'), trades = mu.filter(u => u.kind === 'trade').length;
@@ -2279,13 +2339,13 @@ function hud(){
   $('ops').hidden = !mine.length && !mu.length;
   $('opl').innerHTML = mine.map(a => {
     const t = a.to === 0 ? { name: 'ดินแดนว่าง', color: '#d9cc9a' } : nations[a.to];
-    return `<div class="o">⚔️ <span class="sw" style="background:${t.color}"></span>${esc(t.name)}<b>${fmt(a.troops)}</b><button data-r="${a.id}" title="ถอยทัพ (คืน 75%)">✕</button></div>`;
-  }).join('') + boats.map(b => `<div class="o">⛵ ยกพลขึ้นบก<b>${fmt(b.troops)}</b></div>`).join('')
-    + paras.map(b => `<div class="o">🪂 พลร่มกำลังบิน<b>${fmt(b.troops)}</b></div>`).join('')
-    + navy.map(([k, v]) => `<div class="o">${TOOLS.find(t => t.k === k).ic} ${U_NAME[k]}<b>${v}</b></div>`).join('')
-    + (cntK('fighter') ? `<div class="o">🛩️ เครื่องบินขับไล่<b>${cntK('fighter')}</b></div>` : '')
-    + (cntK('bomber') ? `<div class="o">✈️ ทิ้งระเบิด (พร้อม ${bReady})<b>${cntK('bomber')}</b></div>` : '')
-    + (trades ? `<div class="o">📦 เรือสินค้ากำลังเดินทาง<b>${trades}</b></div>` : '');
+    return `<div class="o">${ico('atk', 15)}<span class="sw" style="background:${t.color}"></span>${esc(t.name)}<b>${fmt(a.troops)}</b><button data-r="${a.id}" title="ถอยทัพ (คืนทหาร 75%)" aria-label="ถอยทัพ">×</button></div>`;
+  }).join('') + boats.map(b => `<div class="o">${ico('boat', 15)}ยกพลขึ้นบก<b>${fmt(b.troops)}</b></div>`).join('')
+    + paras.map(b => `<div class="o">${ico('para', 15)}พลร่มกำลังบิน<b>${fmt(b.troops)}</b></div>`).join('')
+    + navy.map(([k, v]) => `<div class="o">${ico(k, 15)}${U_NAME[k]}<b>${v}</b></div>`).join('')
+    + (cntK('fighter') ? `<div class="o">${ico('fighter', 15)}เครื่องบินขับไล่<b>${cntK('fighter')}</b></div>` : '')
+    + (cntK('bomber') ? `<div class="o">${ico('bomber', 15)}ทิ้งระเบิด พร้อมบิน ${bReady}<b>${cntK('bomber')}</b></div>` : '')
+    + (trades ? `<div class="o">${ico('crate', 15)}เรือสินค้ากำลังเดินทาง<b>${trades}</b></div>` : '');
   peak = Math.max(peak, p.cells / landCount);
   $('dead').hidden = !(phase === 'play' && p.spawned && !p.alive);
 }
@@ -2298,7 +2358,7 @@ $('rows').addEventListener('click', e => {
 });
 
 function toast(msg, kind, ms){
-  const t = document.createElement('div'); t.className = 'toast glass' + (kind ? ' ' + kind : ''); t.textContent = msg;
+  const t = document.createElement('div'); t.className = 'toast glass' + (kind ? ' ' + kind : ''); t.textContent = plain(msg);
   const box = $('toasts'); box.prepend(t);
   while (box.children.length > 4) box.lastChild.remove();
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, ms || 2600);
@@ -2315,16 +2375,17 @@ function reqToast(from){
   sfx('req');
 }
 function showNews(msg){
-  const el = $('news'); el.textContent = msg; el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  const el = $('news'); el.innerHTML = `<span class="k">ข่าวด่วน</span><span>${esc(plain(msg))}</span>`; el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
   clearTimeout(showNews.t); showNews.t = setTimeout(() => el.hidden = true, 5200);
 }
+const rosette = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 26l-6 18 7-4 4 6 4-14M32 26l6 18-7-4-4 6-4-14" fill="#2c5b87" stroke="#1e2935" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24" cy="19" r="15" fill="#b3302a" stroke="#1e2935" stroke-width="1.5"/><circle cx="24" cy="19" r="10.5" fill="none" stroke="#e8eadf" stroke-width="1.5" stroke-dasharray="2 2.2"/><path d="M24 12.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#e8eadf"/></svg>`;
 function showMedal(ic, nm){
-  const el = $('medal'); el.innerHTML = `<div class="mi">${ic}</div><div><div class="ms">ได้รับเหรียญ</div><div class="mn">${esc(nm)}</div></div>`;
+  const el = $('medal'); el.innerHTML = `${rosette(54)}<div><div class="ms">ได้รับเหรียญ</div><div class="mn">${esc(nm)}</div></div>`;
   el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
   clearTimeout(showMedal.t); showMedal.t = setTimeout(() => el.hidden = true, 3600); sfx('medal');
 }
 function chatLine(html, sys){
-  const box = $('msgs'), d = document.createElement('div'); d.className = 'm' + (sys ? ' sys' : ''); d.innerHTML = html;
+  const box = $('msgs'), d = document.createElement('div'); d.className = 'm' + (sys ? ' sys' : ''); d.innerHTML = sys ? plain(html) : html;
   box.append(d); while (box.children.length > 80) box.firstChild.remove(); box.scrollTop = box.scrollHeight;
 }
 
@@ -2359,7 +2420,7 @@ function onEvent(e){
     case 'emo': { const n = nations[e.id]; if (n){ n.emo = e.e; n.emoT = performance.now() + 3200; chatLine(`<b style="color:${n.color}">${nm(e.id)}</b> ${esc(e.e)}`); } break; }
     case 'chat': { const n = nations[e.id]; if (n){ chatLine(`<b style="color:${n.color}">${nm(e.id)}:</b> ${esc(e.text)}`); if (e.id !== myId) sfx('chat'); } break; }
     case 'trade':
-      if (e.a === myId || e.b === myId){ floats.push({ x: e.x, y: e.y, s: '+' + fmt(e.v) + ' 🪙', t: performance.now() }); sfx('coin'); }
+      if (e.a === myId || e.b === myId){ floats.push({ x: e.x, y: e.y, s: '+' + fmt(e.v), t: performance.now() }); sfx('coin'); }
       break;
     case 'sunk':
       booms.push({ x: e.x, y: e.y, r: .9, t: performance.now() });
@@ -2381,7 +2442,7 @@ function onEvent(e){
         if (e.to === myId) toast(`💣 ${nations[e.owner].name} ทิ้งระเบิดใส่คุณ${e.b ? ' — เสีย' + B_NAME[e.b] : ''}`, 'bad');
         else if (e.owner === myId && e.b) floats.push({ x: e.x0, y: e.y0, s: 'ทำลาย' + B_NAME[e.b] + '!', t: now, c: '#ffb347' });
       } else if (e.t === 'para'){
-        for (let j = 0; j < 4; j++) floats.push({ x: e.x0 + (j - 1.5) * 1.2, y: e.y0 - 1, s: '🪂', t: now + j * 90, c: '#fff' });
+        floats.push({ x: e.x0, y: e.y0 - 1, s: 'พลร่มลงพื้น', t: now, c: '#fff' });
       } else { fxs.push(Object.assign({ at: now }, e)); if (e.t === 'shell' && Math.random() < .3) sfx('gun'); }
       break;
     }
@@ -2410,7 +2471,7 @@ function onEvent(e){
     case 'crate': {
       if (NET.role === 'client') crates = crates.filter(c => c.id !== e.id);
       const n = nations[e.by]; if (!n) break;
-      floats.push({ x: e.x, y: e.y, s: CRATES[e.kind][0] + ' ' + e.what, t: performance.now(), c: '#ffe08a' });
+      floats.push({ x: e.x, y: e.y, s: plain(e.what), t: performance.now(), c: '#ffe08a' });
       if (e.by === myId){ toast(`${CRATES[e.kind][0]} เก็บหีบเสบียงได้ — ${e.what}`, 'good'); sfx('crate'); }
       chatLine(`📦 ${nm(e.by)} เก็บหีบเสบียง (${esc(e.what)})`, true); break;
     }
@@ -2423,7 +2484,7 @@ function onEvent(e){
         : v.t === 'gold' ? '💰 ยุคทอง! รายได้ทองทุกชาติ ×2 เป็นเวลา 30 วินาที'
         : v.t === 'plague' ? `🦠 โรคระบาดใน ${nations[v.id].name}! ประชากรลดลง 15%`
         : '🎁 ฝนเสบียง! หีบเสบียงตกลงมาทั่วโลก';
-      showNews(msg); chatLine('📰 ' + esc(msg), true); sfx('news'); break;
+      showNews(msg); chatLine(esc(msg), true); sfx('news'); break;
     }
     case 'medal': {
       const n = nations[e.id], md = MEDALS[e.m]; if (!n || !md) break;
@@ -2443,8 +2504,8 @@ function openCtx(cell, sx, sy, forceId){
   if (cell >= 0 && terrain[cell] === T_WATER && !forceId){
     const nv = ['war', 'bship', 'sub'].filter(k => me.cnt[k]);
     if (!nv.length){ box.hidden = true; return; }
-    box.innerHTML = `<div class="h">ทะเล</div><div class="s">${nv.map(k => TOOLS.find(t => t.k === k).ic + ' ' + me.cnt[k]).join(' · ')}</div><button class="btn" data-a="fleet">⚓ ส่งเรือรบทั้งหมดมาที่นี่</button>`
-      + (nv.length > 1 ? nv.map(k => `<button class="btn" data-a="fleet" data-k="${k}">${TOOLS.find(t => t.k === k).ic} ส่งเฉพาะ${U_NAME[k]}</button>`).join('') : '');
+    box.innerHTML = `<div class="h">ทะเล</div><div class="assets">${nv.map(k => `<span title="${U_NAME[k]}">${ico(k, 15)}${me.cnt[k]}</span>`).join('')}</div><button class="btn" data-a="fleet">ส่งเรือรบทั้งหมดมาที่นี่</button>`
+      + (nv.length > 1 ? nv.map(k => `<button class="btn" data-a="fleet" data-k="${k}">ส่งเฉพาะ${U_NAME[k]}</button>`).join('') : '');
   } else {
     const o = forceId || (cell >= 0 ? owner[cell] : 0);
     if (o === myId){ box.hidden = true; return; }
@@ -2452,13 +2513,17 @@ function openCtx(cell, sx, sy, forceId){
     const ally = isAlly(o, myId);
     const land = cell >= 0 && adj[myId * NN + o];
     const pend = reqs.some(r => r.from === myId && r.to === o), incoming = reqs.some(r => r.from === o && r.to === myId);
-    let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ' 👤'}</div><div class="s">${DOCS[n.doc].ic} ${DOCS[n.doc].nm}${n.med && n.med.length ? ' · ' + n.med.map(m => MEDALS[m][0]).join('') : ''}<br>⚔️ ${fmt(n.troops)} · 🌍 ${(n.cells/landCount*100).toFixed(1)}% · 🏙 ${n.cnt.city} ⚓ ${n.cnt.port} 🏰 ${n.cnt.fort} 🚀 ${n.cnt.silo} 📡 ${n.cnt.sam} 🛫 ${n.cnt.air}<br>🚢 ${n.cnt.war + n.cnt.bship} 🛩️ ${n.cnt.fighter} ✈️ ${n.cnt.bomber}${ally ? ' · <span style="color:var(--ally)">พันธมิตร</span>' : ''}</div>`
-              : `<div class="h">ดินแดนว่าง</div><div class="s">${cell >= 0 ? T_NAME[terrain[cell]] + (falloutUntil[cell] > tick ? ' · ☢️ กัมมันตรังสี' : '') : ''}</div>`;
+    const asset = (k, v) => v ? `<span title="${B_NAME[k] || U_NAME[k]}">${ico(k, 14)}${v}</span>` : '';
+    let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ico('person', 14)}</div>`
+              + (ally ? '<div class="s"><b style="color:var(--blue)">พันธมิตรของคุณ</b></div>' : '')
+              + `<dl class="kv"><dt>แนวทาง</dt><dd>${DOCS[n.doc].nm}</dd><dt>ทหาร</dt><dd class="num">${fmt(n.troops)}</dd><dt>ดินแดน</dt><dd class="num">${(n.cells/landCount*100).toFixed(1)}%</dd>${n.med && n.med.length ? `<dt>เหรียญ</dt><dd class="num">${n.med.length}</dd>` : ''}</dl>`
+              + `<div class="assets">${['city', 'port', 'fort', 'air', 'silo', 'sam'].map(k => asset(k, n.cnt[k])).join('')}${asset('war', n.cnt.war + n.cnt.bship)}${asset('fighter', n.cnt.fighter)}${asset('bomber', n.cnt.bomber)}</div>`
+              : `<div class="h">ดินแดนว่าง</div><div class="s">${cell >= 0 ? T_NAME[terrain[cell]] + (falloutUntil[cell] > tick ? ' มีกัมมันตรังสี' : '') : ''}</div>`;
     const acts = [];
     if (!ally && cell >= 0){
       acts.push(['atk', land ? `⚔️ บุก (${fmt(me.troops * ratio())} นาย)` : `⛵ ยกพลขึ้นบก (${fmt(me.troops * ratio())} นาย)`]);
       if (land) acts.push(['boat', '⛵ ส่งเรือไปขึ้นฝั่งแทน']);
-      if (me.cnt.air && terrain[cell] !== T_WATER) acts.push(['para', `🪂 ส่งพลร่ม (${fmt(Math.min(6000, me.troops * ratio()))} นาย · ${fmt(cost(me, 'para'))} 🪙)`]);
+      if (me.cnt.air && terrain[cell] !== T_WATER) acts.push(['para', `🪂 ส่งพลร่ม (${fmt(Math.min(6000, me.troops * ratio()))} นาย ใช้ ${fmt(cost(me, 'para'))} ทอง)`]);
     }
     if (n && !ally && cell >= 0 && me.cnt.bomber) acts.push(['strike', `✈️ ทิ้งระเบิด (พร้อม ${units.filter(u => u.owner === myId && readyBomber(u)).length} ลำ)`]);
     if (n){
@@ -2467,10 +2532,10 @@ function openCtx(cell, sx, sy, forceId){
       else acts.push(['ally', pend ? '⏳ รอคำตอบพันธมิตร…' : '🤝 ขอเป็นพันธมิตร']);
       if (!ally) acts.push(['target', '🎯 ชี้เป้าให้พันธมิตรโจมตี']);
       acts.push(['embargo', embargo.has(myId + '>' + o) ? '✅ ยกเลิกการคว่ำบาตร' : '🚫 คว่ำบาตรการค้า']);
-      if (!ally && cell >= 0 && me.cnt.silo) for (const k of ['atom', 'hbomb', 'mirv']) acts.push(['nuke:' + k, `${TOOLS.find(t => t.k === k).ic} ยิง${NUKES[k].nm} (${fmt(NUKES[k].cost)} 🪙)`]);
+      if (!ally && cell >= 0 && me.cnt.silo) for (const k of ['atom', 'hbomb', 'mirv']) acts.push(['nuke:' + k, `${TOOLS.find(t => t.k === k).ic} ยิง${NUKES[k].nm} (${fmt(NUKES[k].cost)} ทอง)`]);
     }
     if (!acts.length){ box.hidden = true; return; }
-    box.innerHTML = h + acts.map(([k, t]) => `<button class="btn${k === 'unally' ? ' danger' : ''}" data-a="${k}">${t}</button>`).join('');
+    box.innerHTML = h + acts.map(([k, t]) => `<button class="btn${k === 'unally' ? ' danger' : ''}" data-a="${k}">${plain(t)}</button>`).join('');
     box.onclick = e => {
       const b = e.target.closest('button[data-a]'); if (!b) return;
       const a = b.dataset.a;
@@ -2510,9 +2575,10 @@ function updateTip(mx, my){
   else if (o !== myId && nations[myId].alive){ act = isAlly(o, myId) ? 'พันธมิตร — คลิกขวาเพื่อตัวเลือก' : adj[myId * NN + o] ? '⚔️ คลิกเพื่อบุก · คลิกขวาเพื่อตัวเลือก' : '⛵ คลิกเพื่อส่งเรือ'; }
   if (water && !act && !crates.some(q => q.cell === hover)){ tip.hidden = true; return; }
   const cr = crates.find(q => q.cell === hover);
-  if (cr) act = `${CRATES[cr.kind][0]} หีบเสบียง (${CRATES[cr.kind][1]}) — ${water ? 'ส่งเรือหรือเครื่องบินมาเก็บ' : 'ยึดช่องนี้เพื่อรับ'}`;
+  if (cr) act = `หีบเสบียง${CRATES[cr.kind][1]} ${water ? 'ส่งเรือหรือเครื่องบินมาเก็บ' : 'ยึดช่องนี้เพื่อรับ'}`;
+  act = plain(act);
   tip.innerHTML = (water ? '<div class="h">ทะเล</div>' : n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}</div><div class="s">ทหาร ${fmt(n.troops)} · ${T_NAME[terrain[hover]]}${b ? ' · ' + B_NAME[b.kind] : ''}</div>`
-                     : `<div class="h">ดินแดนว่าง</div><div class="s">${T_NAME[terrain[hover]]} · ใช้ทหาร ×${TC[terrain[hover]]}${falloutUntil[hover] > tick ? ' · ☢️ ×3' : ''}</div>`) + (act ? `<div class="a">${act}</div>` : '');
+                     : `<div class="h">ดินแดนว่าง</div><div class="s">${T_NAME[terrain[hover]]} · ใช้ทหาร ×${TC[terrain[hover]]}${falloutUntil[hover] > tick ? ' · กัมมันตรังสี ×3' : ''}</div>`) + (act ? `<div class="a">${act}</div>` : '');
   tip.hidden = false;
   tip.style.left = Math.min(mx, innerWidth - 240) + 'px'; tip.style.top = Math.min(my, innerHeight - 90) + 'px';
 }
@@ -2583,7 +2649,7 @@ function setMode(m){
   if (m && mode !== m && phase === 'play'){
     const why = toolBlock(nations[myId], m);
     if (why && why !== 'ทองไม่พอ'){ toast(why, 'bad'); m = null; }
-    else if (why) toast('ทองไม่พอ — ต้องการ ' + fmt(cost(nations[myId], m)) + ' 🪙', 'bad');
+    else if (why) toast('ทองไม่พอ ต้องใช้ ' + fmt(cost(nations[myId], m)) + ' ทอง', 'bad');
     if (why) m = null;
   }
   mode = mode === m ? null : m;
@@ -2667,7 +2733,7 @@ function sfx(k){
     case 'bombs': for (let i = 0; i < 4; i++) noise(.35, .22, 350, i * .09); break;
   }
 }
-function syncMute(){ $('mute').textContent = prof.mute ? '🔇' : '🔊'; }
+function syncMute(){ $('mute').innerHTML = ico(prof.mute ? 'mute' : 'sound'); }
 $('mute').onclick = () => { prof.mute = !prof.mute; store('frontline-prof', prof); syncMute(); };
 syncMute();
 
@@ -2694,7 +2760,7 @@ function setupGame(seedV, st, infos, nid){
   $('chat').classList.toggle('solo', NET.role === 'solo');
   $('speed').hidden = $('speedSep').hidden = NET.role !== 'solo';
   $('msgs').innerHTML = ''; $('ops').hidden = true;
-  $('meName').textContent = nations[myId] ? DOCS[nations[myId].doc].ic + ' ' + nations[myId].name : 'ผู้ชม'; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
+  $('meName').innerHTML = nations[myId] ? esc(nations[myId].name) : 'ผู้ชม'; $('meName').title = nations[myId] ? 'แนวทาง' + DOCS[nations[myId].doc].nm : ''; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
   $('tr').value = 70; syncTr();
   if (innerWidth < 860) $('chat').classList.add('fold');
   setSpeed(1);
@@ -2712,7 +2778,7 @@ function drawChart(){
   const top = nations.slice(1).map((n, i) => ({ n, i, pk: Math.max(...hist.map(r => r[i] || 0)) })).sort((a, b) => b.pk - a.pk).slice(0, 8);
   if (!top.some(t => t.n.id === myId) && nations[myId]) top.push({ n: nations[myId], i: myId - 1 });
   const max = Math.max(100, ...top.map(t => t.pk)) * 1.08;
-  g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.fillStyle = 'rgba(255,255,255,.4)'; g.font = '20px sans-serif';
+  g.strokeStyle = 'rgba(30,41,53,.18)'; g.lineWidth = 1; g.fillStyle = 'rgba(30,41,53,.6)'; g.font = "600 20px 'Chakra Petch',sans-serif";
   for (let k = 0; k <= 4; k++){ const y = h - pad - (h - pad * 2) * k / 4; g.beginPath(); g.moveTo(pad, y); g.lineTo(w - 10, y); g.stroke(); g.fillText(Math.round(max / 10 * k / 4) + '%', 0, y + 6); }
   for (const t of top){
     g.strokeStyle = t.n.color; g.lineWidth = t.n.id === myId ? 6 : 3; g.lineJoin = 'round';
@@ -2727,14 +2793,14 @@ function showEnd(){
   const me = nations[myId] || nations[0];
   const order = nations.slice(1).sort((a, b) => (winners.includes(b.id) - winners.includes(a.id)) || (b.alive - a.alive) || (b.cells - a.cells) || (b.deadAt - a.deadAt));
   const rank = order.findIndex(n => n.id === myId) + 1;
-  $('endT').textContent = win ? (winners.length > 1 ? 'ชัยชนะร่วม 🤝' : 'ชัยชนะ! 🏆') : 'พ่ายแพ้';
+  $('endT').textContent = win ? (winners.length > 1 ? 'ชนะร่วมกัน' : 'ชัยชนะ') : 'พ่ายแพ้';
   $('endT').style.color = win ? 'var(--act)' : 'var(--bad)';
   const wn = winners.map(id => nations[id].name).join(', ');
   $('endS').textContent = win ? (winners.length > 1 ? 'พันธมิตรของคุณครองโลก: ' + wn : me.name + ' ครองโลกได้สำเร็จ') : 'ผู้ชนะคือ ' + wn;
   $('eTime').textContent = clock(tick / 10); $('eRank').textContent = (rank || '-') + '/' + (nations.length - 1);
   $('ePeak').textContent = Math.round(Math.max(peak, me.peak || 0) * 100) + '%';
   const st = (endStats && endStats[myId]) || me.st || {};
-  $('eMedals').innerHTML = myMedals.length ? myMedals.map(m => `<span title="${esc(MEDALS[m][1])}">${MEDALS[m][0]} ${esc(MEDALS[m][1])}</span>`).join('') : '';
+  $('eMedals').innerHTML = myMedals.length ? myMedals.map(m => `<span>${rosette(20)}${esc(MEDALS[m][1].split(' — ')[0])}</span>`).join('') : '';
   $('eBuilt').textContent = st.built || 0; $('eKills').textContent = st.kills || 0; $('eTrade').textContent = fmt(st.trade || 0);
   $('bAgain').textContent = NET.role === 'solo' ? 'เล่นอีกครั้ง' : NET.role === 'host' ? 'กลับห้องรอ (ทุกคน)' : 'รอโฮสต์เริ่มรอบใหม่';
   $('bAgain').disabled = NET.role === 'client';
@@ -2910,8 +2976,8 @@ function lobbyRender(){
     }
   }
   $('pcount').textContent = NET.role === 'solo' ? '' : `(${NET.players.length}/${MAX_PLAYERS})`;
-  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b> <span title="${DOCS[p.doc || 'army'].nm}">${DOCS[p.doc || 'army'].ic}</span><span class="tagx">${i === 0 && NET.role !== 'solo' ? '👑 โฮสต์' : p.pid === NET.me ? 'คุณ' : ''}</span></div>`).join('')
-    + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ×${settings.bots}<span class="tagx">🤖</span></div>` : '');
+  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b><span class="tagx">แนวทาง${DOCS[p.doc || 'army'].nm}${i === 0 && NET.role !== 'solo' ? ' (โฮสต์)' : p.pid === NET.me ? ' (คุณ)' : ''}</span></div>`).join('')
+    + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ${settings.bots} ประเทศ<span class="tagx">สุ่มแนวทาง</span></div>` : '');
   const mine = NET.players.find(p => p.pid === NET.me);
   colorPicker($('lcolors'), mine ? mine.color : prof.color, new Set(NET.players.filter(p => p.pid !== NET.me).map(p => p.color)), i => {
     prof.color = i; store('frontline-prof', prof);
@@ -2919,8 +2985,8 @@ function lobbyRender(){
     else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.color = i; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
   });
   const myDoc = (mine && mine.doc) || prof.doc || 'army';
-  $('ldocs').innerHTML = Object.entries(DOCS).map(([k, d]) => `<button class="btn doc${k === myDoc ? ' on' : ''}" data-d="${k}" title="${d.tip}"><span>${d.ic}</span>${d.nm}</button>`).join('');
-  $('docTip').textContent = '— ' + DOCS[myDoc].tip;
+  $('ldocs').innerHTML = Object.entries(DOCS).map(([k, d]) => `<button class="btn doc${k === myDoc ? ' on' : ''}" data-d="${k}" title="${d.tip}">${ico(d.ic, 18)}${d.nm}</button>`).join('');
+  $('docTip').textContent = DOCS[myDoc].nm + ': ' + DOCS[myDoc].tip;
   document.querySelectorAll('#sets .seg').forEach(seg => {
     const k = seg.dataset.k, v = settings[k];
     seg.classList.toggle('ro', !host);
