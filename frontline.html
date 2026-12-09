@@ -127,6 +127,7 @@ canvas#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-act
         <li>แถบ <b>ส่งกำลัง</b> กำหนดว่าส่งกี่ % ของกำลังพลที่มี (คีย์ลัด 1–9, 0 = 100%)</li>
         <li>ดินแดนยิ่งใหญ่ กำลังพลยิ่งโตเร็ว แต่ศัตรูที่มีทหารหนาแน่นจะบุกยาก</li>
         <li>ป่า 🌲 และภูเขา ⛰ ใช้ทหารมากกว่าที่ราบ — ทะเลข้ามไม่ได้</li>
+        <li>45 วินาทีแรกบอทจะยังไม่บุกใคร รีบขยายดินแดนให้ได้มากที่สุด</li>
         <li>ยึดแผ่นดิน 75% หรือกำจัดคู่แข่งทั้งหมดเพื่อชนะ</li>
       </ul>
     </div>
@@ -169,6 +170,7 @@ const SIZES = { s: [150, 95], m: [210, 130], l: [290, 180] };
 const T_WATER = 0, T_PLAIN = 1, T_FOREST = 2, T_MOUNT = 3;
 const TERRAIN_COST = [0, 1, 1.6, 2.6];
 const TICK = 100; // ms
+const PEACE = 450; // ticks (45 s) before bots attack other nations
 const COLORS = ['#3d8bff','#e94b4b','#f2c230','#3fc07a','#b05cf0','#ff8a3d','#22c4d6','#ff5fae','#8bd13b','#a07246','#6c7cff','#d6d63a','#e07070','#e4e4ee','#7c4a9c','#5d7086'];
 const BOT_NAMES = ['อาณาจักรเหนือ','สหพันธ์ทราย','จักรวรรดิเหล็ก','สาธารณรัฐคลื่น','แคว้นภูผา','นครหมอก','ดินแดนอำพัน','สมาพันธ์ป่า','ราชรัฐเกลือ','เผ่าลมหนาว','อาณาจักรทอง','แคว้นดาวเหนือ','นครหินอ่อน','สหภาพบึง','จักรวรรดิไฟ'];
 
@@ -366,6 +368,7 @@ function botThink(n){
     if (fill > .22 || n.troops > 300) launch(n.id, 0, n.troops * (.25 + n.aggro*.3));
     return;
   }
+  if (ticks < PEACE) return; // early peace: bots only grab empty land
   if (fill < .45 - n.aggro*.2) return;
   // pick weakest neighbour (by density), with some bias against the human on easy
   let best = -1, bestScore = -1e9;
