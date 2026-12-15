@@ -54,6 +54,7 @@ canvas#map.aim{cursor:crosshair}
 .logo{font-family:var(--head);font-weight:700;font-size:clamp(64px,10vw,124px);line-height:.9;letter-spacing:-.02em;margin:0;color:var(--ink)}
 .tag{font-size:17px;color:var(--ink2);margin:16px 0 0;max-width:27em;line-height:1.6}
 .stamp{position:absolute;right:22px;top:-16px;transform:rotate(-7deg);mix-blend-mode:multiply;background:rgba(232,234,223,.5);font-family:var(--head);font-weight:700;font-size:30px;color:var(--red);border:3.5px solid var(--red);padding:2px 14px;border-radius:4px;opacity:.82;filter:url(#inked);pointer-events:none;letter-spacing:.04em}
+.credit{margin:14px 0 0;font-size:12px;color:var(--ink3)}
 .feats{margin:20px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px;color:var(--ink)}
 .feats li{display:flex;gap:8px;align-items:center}
 .feats li .ico{color:var(--ink2)}
@@ -329,6 +330,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--red)
           <li>คลิกขวาหรือกดค้างบนประเทศอื่นเพื่อขอเป็นพันธมิตร ส่งทหารหรือทอง คว่ำบาตร หรือชี้เป้าให้พันธมิตร</li>
         </ul>
       </details>
+      <p class="credit">ภาพดาวเทียม NASA Blue Marble · ข้อมูลแผ่นดิน Natural Earth</p>
     </div>
   </div>
 </section>
@@ -361,7 +363,6 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--red)
         <label>บอทคู่แข่ง</label><div class="seg" data-k="bots"><button class="btn" data-v="0">0</button><button class="btn" data-v="3">3</button><button class="btn on" data-v="6">6</button><button class="btn" data-v="10">10</button><button class="btn" data-v="15">15</button></div>
         <label>ความเก่งบอท</label><div class="seg" data-k="diff"><button class="btn" data-v="0.7">ง่าย</button><button class="btn on" data-v="1">ปกติ</button><button class="btn" data-v="1.35">โหด</button></div>
         <label>ขนาดแผนที่</label><div class="seg" data-k="size"><button class="btn" data-v="s">เล็ก</button><button class="btn on" data-v="m">กลาง</button><button class="btn" data-v="l">ใหญ่</button></div>
-        <label>ภูมิประเทศ</label><div class="seg" data-k="style"><button class="btn on" data-v="c">ทวีป</button><button class="btn" data-v="i">หมู่เกาะ</button><button class="btn" data-v="p">แพนเจีย</button><button class="btn" data-v="w">แผนที่โลก</button></div>
         <label>สงบศึกตอนเริ่ม</label><div class="seg" data-k="peace"><button class="btn" data-v="0">ไม่มี</button><button class="btn on" data-v="45">45 วิ</button><button class="btn" data-v="90">90 วิ</button><button class="btn" data-v="180">3 นาที</button></div>
         <label>เป้าหมายชนะ</label><div class="seg" data-k="win"><button class="btn" data-v="0.6">60%</button><button class="btn on" data-v="0.8">80%</button><button class="btn" data-v="1">ทั้งหมด</button></div>
       </div>
@@ -486,7 +487,6 @@ function arnd(){ aiSeed = (aiSeed + 0x6D2B79F5) >>> 0; let t = aiSeed; t = Math.
 const COLORS = ['#3d8bff','#ff4d5e','#ffc43d','#2ecc71','#a66bff','#ff8a3d','#1fd1e6','#ff5fb4','#9be03c','#c08a5a','#6270ff','#ecec6a','#e6e6f0','#8a3fb0','#2f8f6a','#5d7086'];
 const BOT_NAMES = ['อาณาจักรเหนือ','สหพันธ์ทราย','จักรวรรดิเหล็ก','สาธารณรัฐคลื่น','แคว้นภูผา','นครหมอก','ดินแดนอำพัน','สมาพันธ์ป่า','ราชรัฐเกลือ','เผ่าลมหนาว','อาณาจักรทอง','แคว้นดาวเหนือ','นครหินอ่อน','สหภาพบึง','จักรวรรดิไฟ','มหานครเงา','ราชอาณาจักรหยก'];
 const EMOJIS = ['👍','😂','😡','🤝','🔥','😱','💀','👋'];
-const SIZES = { s: [160, 100], m: [220, 136], l: [300, 186] };
 const T_WATER = 0, T_PLAIN = 1, T_FOREST = 2, T_MOUNT = 3;
 const TC = [0, 1, 1.7, 2.8];
 const T_NAME = ['ทะเล', 'ที่ราบ', 'ป่า', 'ภูเขา'];
@@ -550,7 +550,7 @@ let cutAt = new Uint32Array(1), supMark = new Uint8Array(1), pockets = [], myCut
 let evForce, crates = [], crDirty = false, crNext = 0, wev = null, evNext = 0, firstBlood = false, myMedals = [];
 let tick = 0, phase = 'menu', spawnEnd = 0, peaceEnd = 0, winners = null;
 let myId = 0, NN = 1, adj = new Uint8Array(1);
-let settings = { bots: 6, diff: 1, size: 'm', style: 'c', peace: 45, win: .8 };
+let settings = { bots: 6, diff: 1, size: 'm', peace: 45, win: .8 };
 let speed = 1, changes = [], bldDirty = false, allyDirty = false, embDirty = false, nextId = 1;
 let lastTickAt = 0, peak = 0, hist = [], endStats = null;
 const prof = Object.assign({ name: '', color: 0, mute: false }, load('frontline-prof') || {});
@@ -583,36 +583,9 @@ function fractal(oct, base){
   for (let o = 0; o < oct; o++){ const f = base * (1 << o); L.push([makeNoise(Math.ceil(f)+1, Math.ceil(f*H/W)+1), f, 1/(1 << o)]); }
   return (x, y) => { let s = 0, t = 0; for (const [n, f, a] of L){ s += n(x/W*f, y/W*f) * a; t += a; } return s / t; };
 }
-function genMap(seedV, size, style){
+function genMap(seedV, size){
   DESA = COLDA = null;
-  if (style === 'w') return genWorld(seedV, size);
-  seed = seedV >>> 0;
-  [W, H] = SIZES[size] || SIZES.m; N = W*H;
-  const P = style === 'i' ? { thr: .5, base: 5.5, fall: .3, min: .18 } : style === 'p' ? { thr: .3, base: 2.2, fall: .8, min: .4 } : { thr: .38, base: 3, fall: .55, min: .3 };
-  WT = P.thr;
-  terrain = new Uint8Array(N); owner = new Uint8Array(N); elev = new Float32Array(N); forest = new Float32Array(N);
-  comp = new Int32Array(N); compSize = [];
-  for (let attempt = 0; attempt < 30; attempt++){
-    const hN = fractal(5, P.base), fN = fractal(3, 5), rN = fractal(2, 8);
-    EF = (x, y) => {
-      const dx = (x/W - .5)*2, dy = (y/H - .5)*2;
-      const fall = Math.max(Math.abs(dx), Math.abs(dy))**3 * P.fall + (dx*dx + dy*dy) * .12;
-      let e = hN(x, y) - fall;
-      if (e > P.thr + .1) e += Math.max(0, (1 - Math.abs(rN(x, y) - .5) * 2) - .75) * .45;   // mountain ranges
-      return e;
-    };
-    FF = fN;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
-      const i = y*W+x, e = EF(x, y);
-      elev[i] = e; forest[i] = fN(x, y);
-      terrain[i] = e < P.thr ? T_WATER : e > P.thr + .29 ? T_MOUNT : forest[i] > .56 ? T_FOREST : T_PLAIN;
-      if (x === 0 || y === 0 || x === W-1 || y === H-1){ terrain[i] = T_WATER; elev[i] = Math.min(e, P.thr - .05); }
-    }
-    components(40, P.thr);
-    if (landCount >= N * P.min) break;
-  }
-  DN = fractal(2, 26);   // render-only detail
-  buildCoast();
+  return genWorld(seedV, size);
 }
 function components(minSize, thr){
   comp.fill(-1); compSize.length = 0;
@@ -658,19 +631,12 @@ function bsp(arr, x, y){
   return s;
 }
 
-/* ---------- world map: Natural Earth 1:50m land (public domain), 440x168 equirectangular, 78N..56S, run-length coded ---------- */
-const WORLD_MASK = '2a,3,6,1,h,1,3,c,9,1p,16,5,4,3,2p,3,4j,6,8,1,g,3,3,f,a,1p,1,1,16,2,1o,3,13,7,4g,5,2,6,3,5,2,8,6,4,q,2,7,1e,2p,9,v,q,t,3,1,2,3f,e,6,4,1,4,1,g,q,1b,2l,6,w,w,t,9,2,5,2w,5,8,2,1v,1a,2j,5,x,u,2,1,46,b,b,2,5,4,2,6,3,3,3,7,r,17,2j,4,t,w,3,5,1,4,7,2,j,3,34,h,1,2,1,3,4,1,1,5,1,5,3,3,1,c,p,15,2k,4,g,4,2,1,6,1o,e,1,36,6,2,h,5,5,1,2,5,j,n,15,2i,5,g,5,2,1,1,1,1,4,1,1m,c,c,15,1u,3,5,1,1,d,7,1,4,2,6,3,2,c,2,1,l,1,1,x,1,3,2m,2,f,5,2,2,4,5,1,1k,4,1,2,2,1,2,1,d,10,n,f,p,1,d,i,7,5,5,o,h,10,1,1,1k,a,z,1,9,7,1,2x,1a,r,7,1,1,g,4,j,4,2,1,6,7,4,5,d,f,3,1,y,1f,j,w,5,4,7,1,2z,1,3,3,3,1,9,4,g,11,1,p,2,2,5,2,a,1,4,3,1,3,3,4,9,6,k,1,1,t,1g,2,1,p,j,1,2,1,1,2,2,8,3,5,1,3,1,2u,1,q,e,1q,8,5,7,2,2,8,3,5,6,2,3,8,h,o,1n,u,5,2,5,s,2,3,1,3n,e,1w,1,d,2,9,1,6,b,b,d,o,1o,v,4,1,4,t,2,3x,7,1,3,2l,1,1,d,8,1,5,b,m,1n,p,3,5,5,w,3,3n,2,8,6,2n,1,2,1,1,e,7,4,2,c,i,j,2,1,7,x,c,4,b,7,4y,2,8,2,1,2,1,2i,1,6,4,g,g,e,k,d,u,d,3,e,1,4t,q,2h,2,8,9,a,g,d,n,8,v,e,3,g,1,4s,e,1,6,1,1,2g,6,2,g,8,h,c,1o,d,4,5c,j,2h,b,1,6,2,1,2,5,4,k,9,1n,f,4,5a,2,1,i,2h,g,1,2,7,s,8,1m,f,5,4m,3,4,1,c,q,l,2,1s,k,a,q,7,1m,f,5,4l,5,1,2,b,q,1,2,e,2,4,5,1,1,1m,l,a,5,1,o,2,1n,h,5,2,5,4a,8,5,1,1,12,a,3,1,e,1i,l,a,5,2,2c,h,6,42,3,1,6,4,7,4,1c,4,k,1i,i,d,1,5,1z,2,b,4,3,7,6,1,1,40,l,4,1d,3,2,1,k,1i,j,i,1x,5,g,6,2,1,4,1,2,3x,l,7,1b,2,3,1,n,1l,e,j,1w,4,d,3,2,5,6,40,l,8,19,2,u,1l,9,1,3,j,1v,5,d,3,2,3,8,3y,m,8,17,1,z,1,1,1n,7,m,1s,1,2,4,c,3,1,1,b,3w,o,8,2b,1m,4,r,1n,4,3,3,c,2,7,3,1,3z,n,7,28,2,2,1n,3,s,1l,5,3,4,9,4j,2,1,g,4,2b,1,3,1n,3,s,1l,4,2,7,4,4p,g,3,u,1,1m,1m,3,s,1k,3,3,8,3,4q,g,3,2i,2d,1,2,1r,6,2,4p,2,2,f,1,2j,2c,3,1,1r,2,6,4q,2,2,31,21,4,2,5,3,1w,4s,2,2,33,1x,1,4,7,6,1s,4u,1,2,35,21,7,7,1n,4x,39,21,b,1,1,1,1q,4t,4,1,36,20,4,1,20,1a,3,e,4,2w,4,1,36,27,20,12,3,3,3,d,6,2v,3c,1y,2,4,23,g,3,i,5,2,2,d,4,2x,6,1,36,1w,3,2,25,c,2,4,2,h,c,b,4,2w,7,3,34,1u,23,f,2,2,5,4,3,f,e,9,5,2u,7,6,32,1u,23,f,7,1,2,3,5,c,h,8,5,2o,b,5,34,1u,23,f,7,1,3,5,4,b,4,5,7,9,4,1,1,2l,c,1,38,1r,26,c,9,2,5,5,2,a,1,p,6,2l,c,2,37,1q,27,b,a,2,7,2,3,4,4,t,4,2a,2,8,e,3,37,1o,28,b,a,2,7,2,4,3,4,s,5,29,2,2,3,3,f,3,37,1n,29,b,j,1,5,4,4,r,6,26,9,4,d,3,39,1l,2a,a,g,4,7,3,4,r,6,28,1,1,6,4,b,3,3b,1k,2d,6,9,6,4,2,8,1,6,s,3,2c,6,3,9,5,3b,1k,2l,d,r,1,3,2v,8,3,8,6,3c,1j,2d,2,4,g,f,2,9,2,2,2u,8,4,4,a,3d,1h,2e,l,v,2v,8,1,4,7,3l,1c,2f,m,u,2w,c,2,1,2,1,1,3n,1a,2e,q,b,1,g,2x,a,3,1,1,3q,18,2f,v,6,5,c,2z,a,2,3t,2,1,14,2f,w,4,a,3,2,2,30,a,1,3u,2,2,13,2f,z,1,3g,47,1,2,t,7,3,2f,1z,3,2f,47,2,1,l,f,2,2e,20,3,2f,47,2,2,i,h,3,2b,23,3,2d,48,3,2,g,i,3,2a,1l,2,h,4,2b,4b,2,2,f,j,2,29,1n,2,h,5,1,3,25,4c,1,2,f,j,2,28,1o,3,i,5,1,1,24,4d,2,3,d,2t,1p,2,i,4,2,d,1r,3,1,4b,1,4,c,2s,1q,3,i,1,5,c,1q,3,2,4c,1,4,b,2r,1s,3,p,c,1n,4,2,4i,9,h,6,25,1s,4,p,c,q,1,s,7,1,4j,a,h,1,3,4,21,1u,3,p,c,o,3,q,4t,a,9,4,a,4,1z,1u,3,o,e,2,1,h,7,i,3,1,4w,b,7,4,c,4,1z,1u,3,m,i,h,7,h,4,1,36,2,1p,b,6,4,i,4,1t,1u,4,l,i,f,b,e,4,2,4y,b,2,7,g,7,1s,1u,4,j,k,e,c,f,3,2,50,h,k,1,1v,1v,4,h,l,d,d,f,h,2,4o,f,2g,1w,4,e,n,c,e,g,g,3,4q,4,1,7,2g,1w,4,c,q,a,f,2,2,d,f,2,4x,c,29,1y,3,b,r,8,l,e,e,2,4y,b,29,1z,2,9,u,7,m,d,e,2,50,9,29,20,2,5,x,7,m,e,e,3,52,5,29,21,1,2,10,7,m,2,1,b,d,2,2,1,52,4,e,1,1v,21,13,6,n,1,3,9,i,1,52,3,c,2,2,2,1t,20,7,3,t,6,n,1,4,7,g,1,2,1,52,3,a,9,1,1,2,3,1m,20,1,7,v,5,m,2,5,5,d,1,3,3,54,3,9,4,1,c,1m,27,v,4,n,1,7,2,k,1,56,3,1,4,2,j,1m,26,v,3,2,1,l,2,6,1,o,1,55,3,2,n,1l,25,x,1,2,3,k,3,r,5,56,1,3,o,1k,24,11,2,l,2,s,4,5a,o,1l,22,12,2,m,2,i,2,8,2,5b,t,1i,d,5,1i,1r,2,h,3,5k,v,1h,4,3,2,9,1g,1l,3,4,3,f,4,5k,w,22,1b,1n,3,3,3,d,5,5l,x,22,19,1q,3,2,2,c,6,5k,y,22,18,1r,4,1,3,9,8,5k,z,21,17,1t,5,1,1,9,8,5i,11,21,16,1t,1,1,5,7,c,2,3,2,1,3,1,55,10,21,16,1w,6,6,b,2,1,9,1,4r,1,d,z,1,3,1y,15,1y,5,6,b,2,1,9,1,3,3,4y,18,1u,14,20,5,6,9,3,4,a,4,4x,19,1u,12,21,5,1,1,4,8,4,3,d,2,3,4,4r,1e,1o,11,23,6,5,7,3,2,1,1,8,2,3,3,1,8,4n,1g,1o,10,24,4,b,1,5,1,1,2,4,1,4,1,2,e,4l,1h,1o,y,26,3,h,1,1,2,g,c,7,2,4a,1k,1m,x,27,2,h,1,2,1,i,b,4,3,4b,1k,1m,x,29,3,w,1,4,b,2,3,4,1,48,1j,1m,x,2a,9,u,b,4j,1i,1n,w,2c,8,t,c,4i,1i,1n,w,2j,2,1,3,2,2,4,2,h,3,4,2,b,1,47,1h,1n,x,2v,1,r,3,c,1,44,1g,1o,x,2u,1,t,3,4h,1e,1q,x,87,1d,1r,x,31,1,2,1,b,1,4r,1c,1q,y,a,1,2r,7,6,2,4s,1a,1q,z,9,2,2q,7,7,2,4s,19,1r,z,8,3,2l,2,2,8,7,3,4s,18,1r,z,8,4,2j,d,7,5,4r,17,1q,z,7,6,2i,f,6,5,4s,16,1q,y,6,7,2h,1,1,h,3,6,14,2,3o,14,1q,x,7,7,2g,m,1,7,4u,13,1q,v,9,6,2h,u,12,1,3s,11,1s,t,a,6,2g,v,4v,11,1t,r,b,6,2f,y,4t,11,1t,r,b,6,2c,12,j,1,48,10,1v,q,a,6,2a,16,j,1,47,10,1v,q,a,6,29,17,k,1,46,z,1x,p,a,6,28,19,4q,v,21,p,a,5,29,1a,4p,s,24,p,a,5,29,1b,4o,r,25,n,d,3,2a,1c,4n,r,25,m,2q,1d,4m,s,26,l,2r,1c,4m,s,26,l,2r,1d,4l,r,28,k,2s,1c,4l,q,29,i,2u,1c,4k,r,2a,h,2u,1b,4l,q,2b,g,2w,1a,4l,p,2d,e,2x,h,3,q,4m,n,2e,d,2y,d,a,m,4m,o,2e,c,2z,b,c,l,4n,n,2g,8,32,6,i,2,1,h,4n,i,1,2,5t,3,n,g,4n,j,6l,1,2,e,s,1,3u,k,6o,c,u,1,3s,k,6p,c,u,2,3r,k,6q,9,x,4,3o,h,7y,5,3o,e,81,3,3q,e,82,2,3q,b,74,4,t,3,1,1,3q,1,1,a,74,4,s,4,3s,1,1,a,75,3,r,4,3v,9,7z,4,3u,b,7x,5,3v,a,7x,5,3v,a,7y,4,3w,a,7z,1,3z,b,bx,a,bx,a,4m,1,7c,8,bz,8,c0,8,a,3,bp,6,c2,3,1,3,c2,7,c3,6,kl';
+/* ---------- world map: Natural Earth 1:50m land (public domain) with the large lakes cut out, 440x168 equirectangular, 78N..56S, run-length coded.
+   WORLD_TERR is the terrain of each land cell in row order (0 plain, 1 forest, 2 mountain), taken from NASA Blue Marble greenness and elevation ---------- */
+const WORLD_MASK = '25,1,4,3,i,3,3,1,3,c,9,1q,15,5,4,3,2p,3,4j,6,8,1,f,4,3,f,a,1r,16,2,1o,3,13,8,4f,6,1,6,3,2,5,8,6,4,q,1,8,1e,2p,9,v,q,t,3,1,2,3f,d,2,1,4,4,1,4,1,g,q,1b,1,1,2j,6,w,w,t,9,2,5,2w,5,8,2,l,2,6,2,2,1,2,1,u,1a,2j,5,x,u,1,2,46,b,b,2,4,5,2,6,3,4,2,7,r,17,2j,4,t,y,1,a,7,2,2,1,g,3,34,h,1,2,1,4,3,7,1,5,3,3,1,c,p,15,2k,4,g,4,2,1,7,1n,e,3,34,6,2,h,5,5,1,2,5,j,n,15,2i,5,g,5,2,1,1,6,1,1m,c,d,11,3,p,1,14,2,5,h,9,4,5,m,m,y,1,4,2i,5,d,7,1,b,1,1l,2,o,y,1,n,g,o,1,d,i,7,6,4,p,g,11,1,2,1i,a,z,1,9,7,1,2x,1a,t,5,1,1,9,1,1,1,3,5,k,3,1,2,6,7,4,2,1,2,d,f,3,1,y,1e,j,x,5,4,7,1,2z,1,3,4,1,2,9,3,1,g,1r,1,e,4,4,2,4,1,2,3,6,6,a,k,w,1d,s,d,1,5,1,5,1,2,8,2,5,2,3p,d,1r,8,6,5,3,1,9,2,6,6,4,1,9,f,q,1l,v,5,3,4,t,1,3r,e,2t,5,1,4,c,b,p,1m,x,4,2,2,u,2,3x,7,2,2,2l,1,3,b,f,9,o,e,1,7,1,z,q,1,7,1,2,1,4n,1,9,4,2r,1,2,c,9,2,3,c,i,1,1,f,d,w,c,3,c,7,4r,5,4,7,2p,1,5,6,f,g,f,l,b,u,d,4,d,2,2,2,4r,n,2h,2,8,9,a,g,d,n,7,w,e,3,59,e,1,6,1,1,2g,n,9,h,c,1n,f,2,5d,j,2h,b,1,6,2,2,1,5,4,k,a,1m,f,4,5a,2,1,i,2h,g,1,2,7,8,1,j,8,1m,f,5,4m,3,4,1,c,q,2f,k,a,q,7,1m,f,5,4l,5,1,2,b,q,1,2,f,1,5,3,1p,l,a,5,2,n,2,1n,h,4,3,5,4a,8,5,1,1,12,a,3,1,e,1i,l,a,5,3,2b,h,6,42,3,1,6,4,7,4,1b,5,1,1,i,1i,i,d,1,5,1z,2,b,4,3,7,6,42,l,4,1d,3,1,3,k,1h,j,i,1v,7,g,6,2,1,4,1,2,3x,l,7,1b,2,3,1,m,1l,f,j,1v,5,d,3,2,6,5,3z,m,8,18,3,u,1l,9,2,2,k,1u,5,d,3,2,4,7,3y,m,8,17,3,x,1q,6,n,1q,3,1,4,c,5,b,3w,o,8,2a,1n,4,r,1n,4,3,3,b,4,1,2,3,43,n,7,13,1,14,2,1,1o,3,s,1l,5,3,4,9,4j,2,1,g,5,2a,1,3,1n,3,s,1k,5,2,7,4,4p,g,3,2h,1m,3,s,1j,4,3,8,3,4q,g,3,2i,2d,1,2,1r,6,3,4o,2,2,f,1,2j,2c,3,1,1r,2,6,4q,2,2,e,1,2m,21,4,1,6,3,1,1,1u,4s,2,2,33,1x,2,3,7,7,1r,4u,1,2,35,17,4,q,7,7,1n,4x,39,18,4,p,b,4,1p,4t,3,2,35,23,2,1,20,1a,2,3f,4,1,36,27,1z,13,3,3,3,f,2,2x,3c,1z,1,4,22,h,2,j,5,2,2,e,3,2x,6,1,36,1w,3,2,25,c,2,4,2,h,d,a,4,2w,7,3,1,1,32,1u,23,f,2,2,5,4,3,f,e,9,5,2u,7,6,32,1u,23,f,7,1,2,4,4,c,h,8,5,2o,b,5,34,1u,23,f,b,5,4,b,4,5,7,9,4,2n,c,1,38,1s,25,c,9,2,5,4,3,a,1,q,4,2l,d,2,37,1q,27,b,a,2,7,2,3,4,4,t,3,2b,2,8,e,2,38,1o,28,b,a,2,7,2,4,4,3,s,5,29,2,2,3,3,f,3,37,1n,29,b,j,1,5,5,2,s,6,26,9,4,d,3,39,1m,29,a,g,4,7,4,3,r,5,29,1,1,6,4,b,3,3b,1k,2d,6,7,1,1,6,4,2,8,1,5,t,3,2d,4,4,9,5,3b,1l,2d,1,6,d,r,1,3,2v,8,3,8,6,3c,1j,2d,2,1,1,2,g,f,3,8,2,2,2u,8,4,4,a,3d,1h,2e,l,v,2u,8,2,4,7,3k,1d,2f,m,u,2w,c,7,3n,1a,2e,q,b,1,g,2x,a,3,1,1,3q,18,2f,v,5,5,d,2z,a,2,3t,2,1,14,2f,w,4,a,3,2,3,2z,a,1,3u,2,2,13,2f,z,1,3g,47,1,2,t,5,1,1,3,2f,1z,2,2g,47,2,1,l,f,2,2e,20,3,2f,47,2,2,i,h,3,2b,23,3,2d,48,3,2,g,i,3,2a,1l,2,h,4,2b,4b,2,2,f,j,2,29,1n,2,h,9,25,4c,1,2,f,j,2,28,1o,3,i,5,1,1,24,4d,2,3,d,n,1,25,1p,2,i,4,2,d,1r,3,1,4b,2,3,c,2s,1q,3,h,1,6,c,1q,3,2,4c,1,4,b,2r,1s,3,p,c,1n,4,2,4i,a,g,6,25,1s,4,p,c,1j,7,1,4j,a,h,1,3,4,21,1u,3,p,c,p,2,q,32,1,1q,a,9,4,a,4,1z,1v,2,o,e,2,1,h,7,i,3,1,4w,b,7,4,c,4,1z,1u,3,m,i,h,7,h,4,1,36,2,1p,a,7,4,i,4,1t,1u,4,l,i,f,a,f,4,2,4y,b,2,7,g,7,2,1,1p,1u,4,j,k,e,c,f,3,2,50,i,c,1,6,1,1v,1v,4,h,l,d,d,f,h,2,4o,f,2g,1w,4,f,m,c,e,g,g,3,4q,c,2g,1w,4,c,q,9,g,2,2,d,f,2,4x,c,29,1y,3,b,r,8,l,e,e,2,4y,b,29,1z,2,8,v,7,m,d,e,2,51,8,29,20,2,5,x,7,m,e,d,5,51,5,29,21,1,2,10,7,m,2,1,b,d,2,2,1,52,4,e,1,1v,21,13,6,f,1,6,2,3,9,h,2,52,3,c,2,2,2,1s,21,7,3,t,6,m,2,4,7,g,1,2,2,51,3,a,b,2,2,1n,20,1,8,u,5,m,2,5,5,h,4,53,3,8,5,1,c,1m,27,v,4,n,1,7,2,k,2,1,1,54,2,1,4,2,j,1m,26,v,3,2,1,l,2,6,1,o,1,54,4,2,n,1l,25,x,1,2,3,k,3,r,5,56,1,2,p,1k,24,10,3,l,2,q,2,1,3,5a,o,1l,22,12,2,m,2,i,2,8,2,5b,t,1i,d,5,1i,1r,3,g,3,8,1,5b,v,1h,5,2,2,9,1g,1l,4,3,3,f,4,5k,w,22,1b,1n,3,3,3,d,6,5k,x,22,1a,1o,4,1,3,c,6,5k,y,22,19,1q,4,1,3,9,8,5k,z,21,17,1t,5,1,1,7,1,1,8,c,1,56,10,21,16,1t,1,1,5,1,1,5,c,2,3,2,1,3,1,55,11,20,16,1w,6,6,b,2,1,9,1,4r,1,c,14,1y,s,2,b,1y,5,6,b,2,1,8,2,2,1,1,2,4y,18,1u,s,2,a,20,5,6,9,3,5,9,4,4x,19,1t,13,21,7,4,8,4,3,d,2,3,3,4s,1d,1p,11,23,6,5,7,3,2,1,1,7,3,3,3,1,8,4n,1g,1o,10,24,5,a,2,4,1,1,2,c,e,4l,1h,1o,y,26,4,g,1,2,2,f,c,7,2,4a,1k,1m,x,27,2,h,1,2,1,i,b,4,3,4b,1k,1m,x,29,3,w,1,4,c,1,2,5,1,48,1j,1m,x,29,a,u,b,4j,1j,1m,w,2c,8,e,1,5,1,8,c,4j,1h,1n,w,2j,a,1,1,2,2,g,4,4,2,b,1,47,1h,1n,x,2p,1,5,1,r,3,c,1,44,1g,1o,x,2u,1,t,3,4h,1e,1q,x,88,1c,1r,x,31,1,2,1,a,2,4r,1c,1q,y,a,1,2r,7,6,2,4s,1a,1q,z,9,2,2q,8,6,3,4r,19,1r,z,8,3,2l,2,2,8,7,3,4s,18,1r,z,8,4,2j,d,7,4,4s,18,1p,z,7,6,2i,f,6,5,4t,15,1q,z,5,7,2i,i,4,5,r,1,c,2,3o,14,1q,x,7,7,2g,m,1,7,4u,13,1q,v,9,6,2h,u,12,1,3s,12,1r,t,a,6,2h,u,4v,11,1t,r,b,6,2g,x,4t,11,1t,r,b,5,2d,12,4s,10,1v,q,a,6,2a,16,j,1,47,10,1v,q,a,6,28,18,k,1,46,z,1x,q,9,6,28,19,4q,v,21,p,a,5,29,1a,4p,s,24,p,a,5,29,1b,4o,r,25,n,d,3,2a,1c,4n,r,25,m,2q,1d,4m,s,25,m,2r,1c,4m,s,26,l,2r,1d,4l,r,28,k,2s,1c,4l,q,2a,i,2t,1c,4l,q,2a,h,2u,1b,4l,q,2b,g,2w,1a,4l,p,2d,e,2x,j,1,q,4m,n,2e,d,2y,d,a,m,4m,o,2e,c,2z,b,c,l,4n,n,2g,8,32,6,i,2,1,h,4n,h,2,2,5t,3,n,g,4n,j,6l,1,1,f,s,1,3u,k,6o,c,u,1,3s,k,6p,c,u,2,3r,k,6q,9,x,4,3o,h,6z,1,y,5,3o,e,81,3,3q,e,82,2,3q,b,74,4,t,3,1,1,3q,1,1,a,74,4,s,4,3s,1,1,b,74,3,s,3,3v,9,7z,4,3u,b,7x,5,3v,a,7x,5,3v,a,7y,4,3w,a,7z,1,3y,c,bw,b,bx,9,4n,2,7a,9,bz,8,c0,8,a,3,bo,7,c2,3,1,3,c2,7,c3,7,kk';
+const WORLD_TERR = '0g,21,06,21,04,219,01k,219,01e,22,01,212,027,22,01,21,06,213,022,213,026,2w,01,21,036,2u,02,21,03j,2w,01,22,040,2p,01,23,053,2s,066,2r,01,21,04v,21,04,21,027,2r,0g,11,01,11,07d,2j,0j,11,081,22,09,2h,0a,11,01,14,06,11,03f,21,04v,21,04,2b,01,22,01,21,0c,1b,01,13,03l,21,03,21,01,21,02l,22,01z,21,02,2b,0o,14,01,18,01,12,03e,22,02,25,02d,22,01,21,02,21,021,2a,07,21,0c,15,01,1a,03p,22,01j,23,0i,24,01x,2a,0f,16,01,1c,03d,22,01x,22,04,25,0g,24,01i,2a,0a,15,03,18,01,13,03,11,0u,11,02n,21,05,21,01k,21,01,21,03,21,04,25,0e,24,01e,28,03,21,07,14,01,1a,01,15,0v,12,02o,23,01l,21,01,21,04,23,02,26,0d,23,0f,12,0y,21,01,25,0c,13,01,1a,02,12,04,11,05,11,03c,21,01,21,01c,21,08,22,02,25,01w,21,09,1g,02,11,03,11,0a,11,04o,21,06,25,023,19,0b,11,0i,12,01m,12,02b,24,01y,18,03,11,02,14,02c,14,01w,21,08,23,01q,13,01,12,04,13,01,13,02y,21,016,21,01,21,02,23,02,22,01s,12,01,12,02,17,08,12,01,13,05,11,02,12,04,11,026,21,014,21,05,22,02,21,0t,12,0y,11,01,11,02,12,03,12,02,14,02,11,09,11,0d,11,02,11,026,24,012,22,06,21,0t,11,012,12,01,12,02,11,02,19,02,11,04,12,02i,24,01,22,03,21,0e,21,0e,21,01b,11,018,16,03,1c,02,11,02,11,07,11,028,21,01,22,0x,21,06,21,0y,11,02,11,01a,16,01,11,08,1e,0c,11,029,21,01,22,01i,23,0l,14,01b,14,01,1c,01,11,01,1i,027,23,02,21,08,21,02,21,01i,25,0j,15,01c,14,01,15,02,1h,01,15,01,18,022,23,04,25,01k,22,07,25,0i,15,0b,11,0x,11,02,1t,02,14,03,11,01,14,01x,25,04,22,01,26,01i,26,04,25,0i,12,01,11,01d,1n,02,14,01,11,06,12,0k,11,018,21,02,2b,02,2b,01e,24,05,24,0j,11,02,11,0d,11,03,11,0r,1g,05,12,02,13,01,13,02,14,09,12,02,12,01d,2a,04,28,01,21,012,21,0e,22,02,21,01,25,0o,11,0b,15,0n,1h,04,19,02,13,01,12,08,12,01j,2l,09,22,015,11,01,22,03,21,01,23,010,12,0q,1l,03,11,02,16,01,15,05,11,06,11,01h,2a,03,2a,05,23,017,21,09,21,0x,12,0s,1q,01,13,01,13,01,21,12,01,12,01,11,0e,11,01g,27,11,21,01,2a,05,24,013,11,01,21,07,23,01,21,0t,12,0p,1e,26,01,14,03,15,02,14,09,13,0e,11,010,27,03,25,02,2a,04,22,015,12,01,21,03,21,02,27,0x,11,0g,11,02,11,04,1a,29,18,01,12,01,11,02,13,09,11,0e,11,01,13,08,11,0f,16,03,11,02,24,04,2i,017,12,04,21,02,28,0g,15,0t,14,08,18,23,01,11,01,12,03,16,02,11,01,23,13,0l,12,02,11,04,12,0g,11,07,26,09,28,01,24,017,12,05,21,01,2c,0g,14,01,11,0n,12,07,18,22,16,02,18,01,14,04,11,04,13,03,12,03,11,02,12,04,11,01,11,0l,25,01,11,08,2f,018,11,01,21,02,22,02,2c,02,22,02,11,09,13,02,12,04,11,03,12,0g,18,23,13,05,16,08,21,11,21,02,13,0b,11,0m,2b,01,22,03,23,01,22,03,22,02,22,018,11,22,05,25,01,28,07,11,09,13,06,12,01,12,05,11,04,11,02,11,01,22,04,15,03,13,05,12,02,11,06,25,11,01,12,0t,2p,05,27,013,12,03,25,02,21,03,2c,0g,11,06,11,01,12,04,13,04,12,02,12,07,24,03,11,21,02,22,12,07,11,26,0n,2n,06,21,01,21,0p,21,0n,21,01,2a,01,2a,0j,11,05,12,01,11,03,13,01,13,0i,11,21,02,21,03,23,05,22,02,24,01,23,02,11,0j,2f,04,21,01,22,08,24,0b,21,01,26,02,21,0k,21,01,22,01,26,01,11,2a,0c,13,0b,15,01,14,0i,11,02,12,0c,21,09,27,01,11,22,01,12,0i,22,11,01,28,0i,25,0a,21,04,24,0i,21,03,21,01,23,02,25,01,2b,0b,14,0a,15,01,14,0f,11,0i,2c,12,0g,11,06,2b,0k,24,06,21,0a,21,0f,21,02,11,03,22,01,2j,0a,15,09,1a,0w,2d,02,11,0c,11,04,2b,0f,2h,04,21,08,21,01,21,03,11,07,11,05,2k,0a,16,07,15,02,13,01,11,0t,23,02,26,01,23,04,21,0b,2d,0c,2j,04,21,06,22,0g,2k,0a,15,07,13,02,16,09,22,0h,26,04,24,11,24,03,24,09,21,03,2b,07,2p,08,21,08,11,07,11,01,11,01,24,01,22,01,2c,0a,12,08,13,01,18,05,21,0d,22,02,23,0b,29,02,21,02,23,0c,2e,01,2x,03,21,0e,12,03,22,11,04,22,01,21,02,2d,0a,12,06,1f,0q,2d,02,21,02,21,06,21g,0g,13,02,22,12,06,22,01,2c,0b,11,07,13,01,12,01,15,01,11,011,26,01,22,01,21,04,23,03,21i,03,21,01,21,03,13,04,12,03,11,01,12,21,05,23,03,21,01,29,0a,15,03,1f,0m,21,0b,27,08,21,01,21,02,21k,12,21,03,18,0b,21,05,21,01,27,0a,16,02,1d,03,23,0i,21,0b,21,01,26,05,21,01,23,02,2b,02,214,11,23,02,11,02,15,01,13,07,21,07,21,01,22,01,22,08,18,01,1b,01,11,05,23,0z,27,07,22,03,29,05,212,11,22,12,01,14,05,14,02,11,02,21,0j,1a,01,1c,04,23,01b,27,05,22,06,26,02,15,2z,15,21,13,02,11,02,17,02,21,05,21,01,21,08,11,01,1m,02,25,01l,26,01,22,0b,25,02,16,2y,14,23,13,05,16,08,22,03,21,01,13,01,1d,04,15,02,22,01y,29,0a,23,02,18,2x,15,22,11,21,1c,06,23,05,1a,02,13,02,12,02,21,01z,28,02,22,06,22,03,13,03,14,2u,1n,06,23,05,18,01,12,021,29,01,22,05,22,04,11,06,15,2t,13,21,1i,04,25,04,21,15,01,12,028,21,01,21,01,21,02,22,04,22,01,13,08,16,2s,1k,04,11,24,04,21,18,02l,11,0b,19,2b,13,2b,1i,03,11,24,04,17,01o,21,0f,21,0c,11,0c,1k,21,11,2b,1i,03,25,02,23,12,02o,11,0d,1e,21,12,22,13,28,1i,02,11,29,14,02a,12,04,13,01,11,04,1h,21,13,29,1h,03,11,29,11,02f,11,05,11,01,1u,27,1h,21,01,11,28,11,0r,22,011,21,0s,1w,27,1f,21,01,26,11,21,11,02,11,01,13,02h,11,02,1q,21,1b,22,1b,02,11,27,12,02,12,019,21,01b,11,02,12,01,1k,21,1c,21,19,03,11,27,18,016,23,0o,21,0n,13,01,1f,21,1i,29,11,01,13,01,12,017,21,0o,21,0k,1h,01,1h,21,01,11,29,18,01v,21,0j,1o,21,13,21,14,21,12,25,12,01,16,02,15,01w,23,0f,12,01,1g,21,18,01,11,02,23,11,22,1a,01z,22,0e,12,02,19,01,1g,01,11,24,13,22,14,01u,21,02,22,0d,11,02,18,01,1f,21,11,01,11,22,02,12,21,14,01u,21,02,22,09,12,03,1m,23,17,01x,21,02,22,08,12,03,12,01,1c,21,12,01,11,22,12,21,15,01,12,0c,11,01g,22,02,23,03,21,11,04,11,01,1d,01,14,21,14,01,18,0s,11,0q,12,24,02,24,01,12,03,1f,04,11,01,15,01,1a,0r,11,0o,13,24,06,21,15,01,11,01,19,04,14,01,1e,05,12,01,11,011,15,24,04,15,02,19,21,02,14,01,11,01,1w,05,11,01,11,01,12,01,11,01,12,0a,11,01,16,24,08,21,13,02,1a,01,14,22,16,03,1v,02,13,01,1a,08,17,21,11,24,07,21,05,14,01,11,01,14,02,11,02,11,21,11,01,15,21,11k,04,1a,26,02,22,01,21,07,11,21,11,02,13,02,21,11,01,19,21,11y,2b,0a,11,01,15,02,18,21,11,22,11z,28,0d,11,02,11,01,12,21,11,01,11,01,12,21,12,22,1g,01,1t,21,1s,27,0c,12,01,11,02,14,23,11,22,1h,01,1p,22,1s,28,0a,14,02,11,02,11,21,11,23,18,21,1p,01,111,25,01,11,0a,12,01,21,11,03,11,24,1d,21,1f,02,16,21,1t,0i,12,01,18,22,11,21,11k,21,0i,21,19,01,11,24,11l,0i,21,11,02,18,01,11,23,1c,21,11a,0b,12,02,1g,23,11k,21,14,01,21,01,21,05,14,01,13,01,11,01,18,01,11,23,11q,23,06,13,01,15,01,1c,01,11,02,12,23,1x,01,1n,22,15,25,04,12,01,1g,04,11,23,1z,01,1n,21,13,01,24,04,17,01,19,08,11,22,11s,22,12,01,24,03,12,21,13,01,1a,22,03,12,21,01,11,22,115,01,1n,22,05,23,04,16,01,11,01,17,22,01,16,22,117,04,1l,23,11,04,24,03,16,01,17,21,11,03,12,01,17,02,23,117,06,1k,23,12,04,21,05,14,03,12,03,12,25,15,01,22,118,06,1l,21,01,11,04,22,02,21,01,13,01,11,03,12,24,16,02,24,116,09,1k,21,0c,12,02,14,25,11,03,11,02,23,116,09,1l,01,11,07,21,05,16,26,02,11,02,23,112,0c,11,01,1k,21,0a,11,01,11,21,11,06,18,22,11,23,111,0d,11,01,1k,23,02,21,01,22,02,11,05,11,04,1a,21,01,24,1z,0d,11,01,1j,02,21,04,21,11,0h,13,22,01,24,1y,0d,11,02,1k,01,21,01,24,11,06,21,11,03,23,1y,0d,11,01,1g,01,12,05,22,08,11,01,25,1w,0d,12,21,1c,01,12,06,22,05,11,01,25,1q,01,14,0b,11,24,14,01,16,02,11,06,21,0c,27,1n,01,15,0a,11,03,23,14,02,17,04,21,02,21,0i,27,1p,01,12,09,11,04,23,15,02,11,0y,2a,1b,02,15,01,11,0e,11,04,23,15,0o,22,0d,29,1g,03,11,01,11,0b,12,01,21,0p,21,08,21,11,0i,29,1e,01,11,04,11,0a,13,014,11,0l,29,1c,0h,13,0n,21,06,11,0a,11,0r,28,1c,0g,13,012,11,0v,29,1a,017,21,01,21,02,12,05,11,0u,11,28,11,01,17,01,11,0h,11,02,21,0p,12,05,11,0u,28,11,02,19,0d,11,02,11,05,21,0i,21,05,22,11,0x,28,04,17,09,14,02,12,05,21,0q,11,013,27,04,17,02,13,04,18,03,21,01,21,0p,11,017,28,05,15,02,14,01,11,01,14,21,13,04,24,0n,21,01b,26,11,05,15,02,12,05,13,22,05,22,022,26,11,03,1a,02,16,03,22,0l,11,04,11,01a,27,04,18,03,16,0j,21,01l,27,02,11,01,17,01,15,01,12,02,21,0f,22,01i,26,03,11,01,17,01,17,0f,25,01h,26,05,1f,0h,23,01g,26,06,18,01,15,0g,23,01g,27,06,18,01,15,0d,23,01g,26,07,1d,0c,23,01,11,01d,25,09,1b,0c,24,01a,12,02,25,08,12,01,19,0b,23,01,11,017,12,02,24,03,21,05,1a,08,21,02,21,02,11,015,13,01,23,03,22,05,1a,04,21,03,21,01,21,0w,12,01,12,01,23,0b,18,0e,12,0p,12,02,11,23,05,14,02,17,09,13,06,11,0a,13,02,11,24,02,1a,0h,13,02,11,24,03,12,01,17,02,11,07,14,02,12,24,05,11,02,16,01,14,01,15,04,11,23,06,1h,04,12,01,11,22,06,19,02,17,01,12,01,11,01,11,09,14,03,14,02,11,0a,17,0b,14,0c,11,04,11,0d,12,0h,11,01,21,12,0a,21,12,0b,21,02,11,0e,12,0b,13,02,23,0a,21,09,21,0a,22,09,21,11,07,21,0s,11,0e';
 const WM_W = 440, WM_H = 168, WM_LAT0 = 78, WM_LAT1 = -56;
 const WSIZES = { s: [240, 92], m: [330, 126], l: [440, 168] };
-const RANGES = [ // [lon,lat] polylines, half-width in degrees, height
-  [[[70,36],[78,34],[85,29],[92,28],[97,28]], 4, .5], [[[80,33],[90,33],[98,33]], 5, .3], [[[65,35],[72,38]], 2.5, .4],
-  [[[75,42],[85,43],[90,48]], 2.5, .33], [[[-75,10],[-77,3],[-79,-4],[-75,-14],[-69,-20],[-69,-30],[-71,-40],[-73,-50]], 2.5, .45],
-  [[[-150,62],[-135,60],[-125,52],[-115,45],[-108,38],[-106,32]], 4, .38], [[[-108,28],[-100,20],[-96,17]], 2, .3],
-  [[[6,45],[10,46.5],[14,47]], 1.8, .4], [[[40,43],[47,42]], 1.5, .35], [[[59,67],[60,58],[58,52]], 2, .3],
-  [[[-8,31],[0,34],[8,36]], 2, .3], [[[38,13],[39,8]], 3, .3], [[[45,36],[52,31],[58,28]], 2.5, .3],
-  [[[6,60],[14,66],[20,69]], 2.5, .3], [[[146,-16],[150,-28],[147,-37]], 2, .25], [[[-84,34],[-78,39],[-72,43]], 2, .22],
-  [[[130,70],[140,63],[160,62]], 3, .28], [[[167,-46],[172,-42]], 1.5, .32], [[[136,35],[140,38]], 1.5, .25], [[[100,26],[102,20]], 2, .25]
-];
 const DESERTS = [[10,23,22,7],[47,23,9,6],[71,27,4,3],[105,42,12,4],[83,39,6,2.5],[132,-25,12,6],[21,-24,5,4],[-70,-23,2,5],[-113,33,5,4],[57,32,5,3],[60,40,5,3],[-68,-45,3,5]];
 let DESA = null, COLDA = null;
 function genWorld(seedV, size){
@@ -681,9 +647,12 @@ function genWorld(seedV, size){
   const src = new Uint8Array(WM_W * WM_H); let p = 0, v = 0;
   for (const r of WORLD_MASK.split(',')){ const n = parseInt(r, 36); if (v) src.fill(1, p, p + n); p += n; v ^= 1; }
   const lonOf = x => -180 + (x + .5) * 360 / W, latOf = y => WM_LAT0 - (y + .5) * (WM_LAT0 - WM_LAT1) / H;
+  const wcls = new Uint8Array(WM_W * WM_H); let q0 = 0;
+  for (const r of WORLD_TERR.split(',')){ const c = +r[0], n = parseInt(r.slice(1), 36); for (let k = 0; k < n; k++){ while (q0 < src.length && !src[q0]) q0++; wcls[q0++] = c; } }
+  const CLS = new Uint8Array(N);
   for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){
     const sx = Math.min(WM_W-1, Math.floor((x + .5) * WM_W / W)), sy = Math.min(WM_H-1, Math.floor((y + .5) * WM_H / H));
-    if (src[sy*WM_W + sx]) terrain[y*W + x] = T_PLAIN;
+    if (src[sy*WM_W + sx]){ terrain[y*W + x] = T_PLAIN; CLS[y*W + x] = wcls[sy*WM_W + sx]; }
   }
   components(Math.max(4, Math.round(N / 9000)), WT);
   // signed distance to the coast
@@ -694,23 +663,21 @@ function genWorld(seedV, size){
   while (h < t){ const c = q[h++], cx = c % W, l = terrain[c] !== T_WATER;
     for (const j of [c-W, c+W, cx > 0 ? c-1 : -1, cx < W-1 ? c+1 : -1]) if (j >= 0 && j < N && dist[j] < 0 && (terrain[j] !== T_WATER) === l){ dist[j] = dist[c] + 1; q[t++] = j; } }
   const hN = fractal(5, 7), fN = fractal(3, 8), dN = fractal(3, 10);
-  const B = new Float32Array(N); DESA = new Float32Array(N); COLDA = new Float32Array(N);
-  const segD = (lo, la, a, b) => { const k = Math.cos(la * Math.PI / 180); const ax = (a[0]-lo)*k, ay = a[1]-la, bx = (b[0]-lo)*k, by = b[1]-la, dx = bx-ax, dy = by-ay;
-    const u = clamp(-(ax*dx + ay*dy) / (dx*dx + dy*dy || 1), 0, 1); return Math.hypot(ax + dx*u, ay + dy*u); };
+  const B = new Float32Array(N), FA = new Float32Array(N); DESA = new Float32Array(N); COLDA = new Float32Array(N);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const i = y*W + x, lo = lonOf(x), la = latOf(y), d = Math.max(1, dist[i]);
     if (terrain[i] === T_WATER){ B[i] = WT - .035 - Math.min(d, 8) * .03; continue; }
-    let rg = 0;
-    for (const [pts, wd, ht] of RANGES) for (let k = 0; k + 1 < pts.length; k++){ const dd = segD(lo, la, pts[k], pts[k+1]); const ww = wd * .8; if (dd < ww * 2.5) rg = Math.max(rg, ht * .82 * Math.exp(-(dd*dd) / (ww*ww))); }
+    const rg = CLS[i] === 2 ? .38 : 0;
     B[i] = WT + .035 + Math.min(d, 8) * .01 + rg * Math.min(1, d / 2);
+    FA[i] = CLS[i] === 1 ? 1 : 0;
     let de = 0; const jit = (dN(x, y) - .5) * 1.4; for (const [cx, cy, rx, ry] of DESERTS){ const e = 1 - ((lo-cx)/rx)**2 - ((la-cy)/ry)**2 + jit; if (e > 0) de = Math.max(de, Math.min(1, e * 2.2)); }
     DESA[i] = de; COLDA[i] = clamp((Math.abs(la) - (la > 0 ? 58 : 48)) / 14, 0, 1);
   }
   EF = (x, y) => { const b = bsp(B, x, y); return b <= WT ? b : b + hN(x, y) * .12 * clamp((b - WT) / .05, 0, 1); };
-  FF = (x, y) => { const la = WM_LAT0 - (y + .5) * (WM_LAT0 - WM_LAT1) / H; return fN(x, y) - bil(DESA, x, y) * .7 - bil(COLDA, x, y) * .25 + (Math.abs(la) < 14 ? .12 : 0); };
+  FF = (x, y) => bil(FA, x, y) * .45 + fN(x, y) * .3;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
     const i = y*W + x; elev[i] = EF(x, y); forest[i] = FF(x, y);
-    if (terrain[i] !== T_WATER) terrain[i] = elev[i] > WT + .29 ? T_MOUNT : forest[i] > .56 ? T_FOREST : T_PLAIN;
+    if (terrain[i] !== T_WATER) terrain[i] = CLS[i] === 2 ? T_MOUNT : CLS[i] === 1 ? T_FOREST : T_PLAIN;
   }
   DN = fractal(2, 26);
   buildCoast();
@@ -1897,6 +1864,17 @@ function clientScan(){
    ========================================================= */
 const cv = $('map'), ctx = cv.getContext('2d');
 let dpr = 1, bake = null, ov = null, ovCtx = null, ovImg = null, landSub = null;
+// NASA Blue Marble (public domain), cropped to the same 78N..56S equirectangular frame as the land mask
+const EARTH = new Image();
+EARTH.onload = () => { if (bake) applySat(); };
+EARTH.src = 'img/earth.jpg';
+function applySat(){
+  if (!EARTH.complete || !EARTH.naturalWidth) return;
+  const c = document.createElement('canvas'); c.width = EARTH.naturalWidth; c.height = EARTH.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(EARTH, 0, 0);
+  g.fillStyle = 'rgba(8,14,26,.16)'; g.fillRect(0, 0, c.width, c.height);
+  bake = c; miniNext = 0;
+}
 let dirtyMark = null, dirtyList = [];
 const flashes = [], booms = [], floats = [], bursts = [];
 let shake = 0;
@@ -1949,6 +1927,7 @@ function buildBake(){
     d[p] = r; d[p+1] = gg; d[p+2] = b; d[p+3] = 255;
   }
   bctx.putImageData(im, 0, 0);
+  applySat();
   ov = document.createElement('canvas'); ov.width = SW; ov.height = SH;
   ovCtx = ov.getContext('2d'); ovImg = ovCtx.createImageData(SW, SH);
   dirtyMark = new Uint8Array(N); dirtyList = [];
@@ -1978,7 +1957,7 @@ function paintCell(i){
       const inner = !edge && ((L && sx === 1) || (R && sx === SC-2) || (U && sy === 1) || (D && sy === SC-2));
       if (edge){ const f = mineC ? 1.15 : .7; d[p] = Math.min(255, rgb[0]*f); d[p+1] = Math.min(255, rgb[1]*f); d[p+2] = Math.min(255, rgb[2]*f); d[p+3] = 245; }
       else if (cut && (bx + sx + by + sy) % 5 < 2){ d[p] = rgb[0] * .35; d[p+1] = rgb[1] * .35; d[p+2] = rgb[2] * .35; d[p+3] = 215; }
-      else { d[p] = rgb[0]; d[p+1] = rgb[1]; d[p+2] = rgb[2]; d[p+3] = inner ? 185 : 132; }
+      else { d[p] = rgb[0]; d[p+1] = rgb[1]; d[p+2] = rgb[2]; d[p+3] = inner ? 170 : 104; }
     }
   }
 }
@@ -2065,7 +2044,7 @@ function drawFronts(vx, vy, vs, now, bs){
     if (!n.id || !n.alive || n.cap < 0) continue;
     const x = vx + (cx_(n.cap) + .5) * vs, y = vy + (cy_(n.cap) + .5) * vs;
     if (x < -40 || y < -40 || x > innerWidth + 40 || y > innerHeight + 40) continue;
-    const r = bs * .62, threat = attacks.some(a => a.to === n.id && a.aim >= 0 && Math.hypot(cx_(a.aim) - cx_(n.cap), cy_(a.aim) - cy_(n.cap)) <= CAP_R);
+    const r = clamp(vs * 1.3, 5, 12), threat = attacks.some(a => a.to === n.id && a.aim >= 0 && Math.hypot(cx_(a.aim) - cx_(n.cap), cy_(a.aim) - cy_(n.cap)) <= CAP_R);
     if (vs > 5 && (n.id === myId || threat)){ ctx.setLineDash([3, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = threat ? 'rgba(179,48,42,.8)' : 'rgba(30,41,53,.45)'; ctx.beginPath(); ctx.arc(x, y, CAP_R * vs, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     ctx.save(); ctx.translate(x, y);
     ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = r * .6; ctx.shadowOffsetY = r * .15;
@@ -2963,7 +2942,7 @@ syncMute();
    ========================================================= */
 function setupGame(seedV, st, infos, nid){
   settings = Object.assign({}, settings, st);
-  genMap(seedV, settings.size, settings.style);
+  genMap(seedV, settings.size);
   nations = [mkNation(0, 'ดินแดนว่าง', '#d9cc9a', false)];
   for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid));
   myId = nid; NN = nations.length;
@@ -3201,7 +3180,7 @@ function lobbyRender(){
   document.querySelectorAll('#sets .seg').forEach(seg => {
     const k = seg.dataset.k, v = settings[k];
     seg.classList.toggle('ro', !host);
-    seg.querySelectorAll('.btn').forEach(b => b.classList.toggle('on', (k === 'size' || k === 'style') ? b.dataset.v === v : +b.dataset.v === v));
+    seg.querySelectorAll('.btn').forEach(b => b.classList.toggle('on', k === 'size' ? b.dataset.v === v : +b.dataset.v === v));
   });
   $('bStart').hidden = !host;
   $('lobWait').textContent = host ? (NET.role === 'host' && NET.players.length < 2 ? 'รอเพื่อนเข้าห้อง… (เริ่มคนเดียวกับบอทก็ได้)' : '') : 'รอโฮสต์เริ่มเกม…';
@@ -3209,7 +3188,7 @@ function lobbyRender(){
 const joinUrl = () => location.origin + location.pathname + '?room=' + NET.code;
 document.querySelectorAll('#sets .seg').forEach(seg => seg.addEventListener('click', e => {
   const b = e.target.closest('.btn'); if (!b || NET.role === 'client') return;
-  const k = seg.dataset.k; settings[k] = (k === 'size' || k === 'style') ? b.dataset.v : parseFloat(b.dataset.v);
+  const k = seg.dataset.k; settings[k] = k === 'size' ? b.dataset.v : parseFloat(b.dataset.v);
   if (NET.role === 'host') NET.pushLobby(); else lobbyRender();
 }));
 $('bCopy').onclick = () => { const u = joinUrl(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('คัดลอกลิงก์แล้ว', 'good')).catch(() => prompt('คัดลอกลิงก์นี้', u)); };
@@ -3228,7 +3207,7 @@ function goHome(msg){
 }
 function demoMap(){
   nations = [mkNation(0, '', '#d9cc9a', false)]; NN = 1; myId = 0; attacks = []; units = []; buildings = []; missiles = [];
-  genMap((Math.random() * 4294967296) >>> 0, 'm', ['c', 'i', 'p', 'w', 'w'][Math.floor(Math.random() * 5)]);
+  genMap((Math.random() * 4294967296) >>> 0, 'm');
   buildBake();
 }
 
