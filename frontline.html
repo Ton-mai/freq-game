@@ -104,8 +104,6 @@ details.how b{color:var(--ink)}
 .seg.ro .btn{pointer-events:none;border-radius:3px}
 .lobfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .wait{color:#dfe3d8}
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.doc{display:flex;align-items:center;gap:7px;padding:7px 8px;font-size:13.5px;justify-content:flex-start}
 
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
@@ -252,7 +250,6 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--red)
   .tag{font-size:15.5px;margin-top:10px}
   #lobby .wrap{grid-template-columns:1fr}
   .room .code{font-size:32px}
-  .docs{grid-template-columns:repeat(2,1fr)}
   #me{width:auto;padding:7px 10px;top:8px;left:8px}
   #me .sub{display:none}
   .row3 b{font-size:16px}
@@ -349,9 +346,6 @@ input[type=range]::-moz-range-thumb{width:10px;height:16px;background:var(--red)
       <div class="plist" id="plist"></div>
       <label class="lbl">เปลี่ยนสีของคุณ</label>
       <div class="colors" id="lcolors"></div>
-      <label class="lbl">แนวทางประเทศ</label>
-      <div class="docs" id="ldocs"></div>
-      <p id="docTip" style="margin:6px 0 0;font-size:13.5px;color:var(--ink2)"></p>
     </div>
     <div class="glass card">
       <h2>กติกา</h2>
@@ -526,14 +520,6 @@ const TOOLS = [
   { g: 'm', k: 'mirv',  ic: '🎆', nm: 'หลายหัว',  key: 'm', tip: '14 หัวรบตกทั่วดินแดนเป้าหมาย สกัดยาก', weap: 1 },
 ];
 const TGROUPS = [['b', '', 'สร้าง'], ['n', '', 'ทัพเรือ'], ['a', '', 'ทัพอากาศ'], ['m', '', 'ขีปนาวุธ']];
-const DOCS = {
-  army: { ic: 'atk', nm: 'จอมทัพ',     tip: 'บุกยึดใช้ทหารน้อยลง 15%' },
-  def:  { ic: 'def', nm: 'ป้อมปราการ', tip: 'ศัตรูบุกยากขึ้น 25% · ป้อมถูกลง 40%' },
-  econ: { ic: 'coin', nm: 'พ่อค้า',      tip: 'รายได้ทอง +25% · กำไรการค้า +50%' },
-  pop:  { ic: 'pop', nm: 'ประชากร',    tip: 'ประชากรโตเร็วขึ้น 20% · เพดาน +15%' },
-  navy: { ic: 'port', nm: 'เจ้าสมุทร',   tip: 'ท่าเรือและเรือถูกลง 30% · เรือรบเกราะ +30%' },
-  air:  { ic: 'fighter', nm: 'เจ้าเวหา',    tip: 'สนามบินและเครื่องบินถูกลง 30% · รัศมีบิน +25%' },
-};
 const MEDALS = {
   blood: ['🩸', 'เลือดหยดแรก'], l10: ['🏳️', 'ครองดินแดน 10%'], l25: ['🏰', 'มหาอำนาจ — ดินแดน 25%'], l50: ['👑', 'จักรวรรดิครึ่งโลก'],
   sea: ['⚓', 'เจ้าสมุทร — จมเรือ 5 ลำ'], sky: ['🦅', 'ราชันย์เวหา — ยิงเครื่องบินตก 5 ลำ'], bomb: ['💣', 'สายฟ้าฟาด — ทิ้งระเบิด 5 ครั้ง'],
@@ -724,27 +710,26 @@ function genWorld(seedV, size){
 /* =========================================================
    nations & economy
    ========================================================= */
-function mkNation(id, name, color, bot, pid, doc){
-  return { id, name, color, rgb: hexRgb(color), bot, pid: pid || null, doc: DOCS[doc] ? doc : 'army', med: [], troops: 0, workers: 0, gold: 0, tr: .7, cells: 0, alive: true, deadAt: 0, spawned: false, spawn: null,
+function mkNation(id, name, color, bot, pid){
+  return { id, name, color, rgb: hexRgb(color), bot, pid: pid || null, med: [], troops: 0, workers: 0, gold: 0, tr: .7, cells: 0, alive: true, deadAt: 0, spawned: false, spawn: null,
            aggro: .3 + arnd() * .5, aiNext: 0, cnt: Object.fromEntries(CNT_KEYS.map(k => [k, 0])), sx: 0, sy: 0,
            lx: -1, ly: -1, ld: 0, dx: -1, dy: -1, emo: null, emoT: 0, peak: 0, lastBy: 0, focus: 0, focusT: 0, tgtT: 0,
            st: { built: 0, nukes: 0, kills: 0, sunk: 0, trade: 0, shot: 0, bombs: 0, crates: 0 } };
 }
-const maxPop = n => (800 + n.cells * 24 + n.cnt.city * 3000) * (n.doc === 'pop' ? 1.15 : 1);
+const maxPop = n => (800 + n.cells * 24 + n.cnt.city * 3000);
 const pop = n => n.troops + n.workers;
 function growth(n){
   const m = maxPop(n), f = pop(n) / m;
   const r = (8 + n.cells * .45 + Math.sqrt(n.cells) * 2 + n.cnt.city * 15) * Math.max(0, 1 - f) * (f < .15 ? .7 + f * 2 : 1);
-  return (n.bot ? r * settings.diff : r) * (n.doc === 'pop' ? 1.2 : 1);
+  return n.bot ? r * settings.diff : r;
 }
-const goldInc = n => (3 + n.workers * .012 + n.cnt.city * 2) * (n.bot ? settings.diff : 1) * (n.doc === 'econ' ? 1.25 : 1) * (wev && wev.t === 'gold' ? 2 : 1);
-const DOC_DISC = { def: ['fort'], navy: ['port', 'war', 'bship', 'sub'], air: ['air', 'fighter', 'bomber', 'para'] };
+const goldInc = n => (3 + n.workers * .012 + n.cnt.city * 2) * (n.bot ? settings.diff : 1) * (wev && wev.t === 'gold' ? 2 : 1);
 function cost(n, k){
   if (NUKES[k]) return NUKES[k].cost;
-  const [b, g] = BASE[k], d = DOC_DISC[n.doc] && DOC_DISC[n.doc].includes(k) ? (n.doc === 'def' ? .6 : .7) : 1;
-  return Math.round(b * Math.pow(g, n.cnt[k] || 0) * d);
+  const [b, g] = BASE[k];
+  return Math.round(b * Math.pow(g, n.cnt[k] || 0));
 }
-const airR = nid => AIR_R * (nations[nid] && nations[nid].doc === 'air' ? 1.25 : 1);
+const airR = () => AIR_R;
 
 /* =========================================================
    simulation (host / solo only)
@@ -825,9 +810,9 @@ function launchBoat(nid, T, amount, quiet){
   return true;
 }
 function captureCost(def, cell, density, att){
-  const tc = TC[terrain[cell]], am = att && nations[att].doc === 'army' ? .85 : 1;
-  if (def === 0) return 3 * tc * (falloutUntil[cell] > tick ? 3 : 1) * am;
-  let c = tc * (2.5 + density * 1.15) * am * (nations[def].doc === 'def' ? 1.25 : 1);
+  const tc = TC[terrain[cell]];
+  if (def === 0) return 3 * tc * (falloutUntil[cell] > tick ? 3 : 1);
+  let c = tc * (2.5 + density * 1.15);
   const x = cx_(cell), y = cy_(cell);
   for (const b of buildings) if (b.kind === 'fort' && b.owner === def){ if ((cx_(b.cell) - x) ** 2 + (cy_(b.cell) - y) ** 2 <= FORT_R * FORT_R){ c *= 2.2; break; } }
   return c;
@@ -999,7 +984,7 @@ function stepUnits(){
       removeUnit(u);
       const b = buildingAt(u.dest), me = nations[u.owner];
       if (!me.alive) continue;
-      const tm = n => Math.round(u.val * (n.doc === 'econ' ? 1.5 : n.doc === 'navy' ? 1.2 : 1));
+      const tm = () => Math.round(u.val);
       me.gold += tm(me); me.st.trade += tm(me);
       let partner = 0;
       if (b && b.kind === 'port' && b.owner !== u.owner && !embargoed(b.owner, u.owner)){ partner = b.owner; const pn = nations[partner]; pn.gold += tm(pn); pn.st.trade += tm(pn); }
@@ -1107,7 +1092,7 @@ function buildShip(n, kind, near, quiet){
   ports.sort((a, b) => ((cx_(a.cell) - nx) ** 2 + (cy_(a.cell) - ny) ** 2) - ((cx_(b.cell) - nx) ** 2 + (cy_(b.cell) - ny) ** 2));
   const w = waterNb(ports[0].cell)[0]; if (w === undefined) return false;
   n.gold -= c0;
-  addUnit({ kind, owner: n.id, path: [w], hp: SHIPS[kind].hp * (n.doc === 'navy' ? 1.3 : 1), home: w });
+  addUnit({ kind, owner: n.id, path: [w], hp: SHIPS[kind].hp, home: w });
   n.cnt[kind]++; n.st.built++;
   if (n.id === myId) sfx('build');
   return true;
@@ -1984,7 +1969,7 @@ function mapMarks(tags, x, y, r){
 }
 function shipLabel(txt, x, y, s){ ctx.font = `700 ${Math.max(10, s*.7)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff'; ctx.strokeText(txt, x, y - s * 1.1); ctx.fillText(txt, x, y - s * 1.1); }
 function hpBar(u, x, y, s){
-  const mx = MAXHP[u.kind] * (u.kind in SHIPS && nations[u.owner] && nations[u.owner].doc === 'navy' ? 1.3 : 1); if (!mx || u.hp >= mx) return;
+  const mx = MAXHP[u.kind]; if (!mx || u.hp >= mx) return;
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x - s, y - s * 1.25, s * 2, 3);
   ctx.fillStyle = u.hp > mx / 2 ? '#4fdc8e' : '#ff5d6c'; ctx.fillRect(x - s, y - s * 1.25, s * 2 * clamp(u.hp / mx, 0, 1), 3);
 }
@@ -2330,7 +2315,7 @@ function hud(){
   const now = performance.now();
   $('rows').innerHTML = list.map((n, k) => {
     const tags = (n.id !== myId && isAlly(n.id, myId) ? `<span class="i al" title="พันธมิตร">${ico('ally', 13)}</span>` : '') + (embargoed(n.id, myId) ? `<span class="i em" title="คว่ำบาตร">${ico('embargo', 13)}</span>` : '') + (now < n.tgtT ? `<span class="i tg" title="เป้าหมายของพันธมิตร">${ico('target', 13)}</span>` : '') + (!n.bot ? `<span class="i" title="ผู้เล่น">${ico('person', 13)}</span>` : '');
-    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="i" title="${DOCS[n.doc].nm}">${ico(DOCS[n.doc].ic, 13)}</span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
+    return `<div class="r${n.id === myId ? ' me' : ''}${n.alive ? '' : ' dead'}" data-id="${n.id}"><span class="rk">${k+1}</span><span class="sw" style="background:${n.color}"></span><span class="n">${esc(n.name)}</span>${tags}<span class="p">${(n.cells/landCount*100).toFixed(1)}%</span></div>`;
   }).join('');
   const mine = attacks.filter(a => a.from === myId), mu = units.filter(u => u.owner === myId);
   const boats = mu.filter(u => u.kind === 'boat'), trades = mu.filter(u => u.kind === 'trade').length;
@@ -2516,7 +2501,7 @@ function openCtx(cell, sx, sy, forceId){
     const asset = (k, v) => v ? `<span title="${B_NAME[k] || U_NAME[k]}">${ico(k, 14)}${v}</span>` : '';
     let h = n ? `<div class="h"><span class="sw" style="background:${n.color}"></span>${esc(n.name)}${n.bot ? '' : ico('person', 14)}</div>`
               + (ally ? '<div class="s"><b style="color:var(--blue)">พันธมิตรของคุณ</b></div>' : '')
-              + `<dl class="kv"><dt>แนวทาง</dt><dd>${DOCS[n.doc].nm}</dd><dt>ทหาร</dt><dd class="num">${fmt(n.troops)}</dd><dt>ดินแดน</dt><dd class="num">${(n.cells/landCount*100).toFixed(1)}%</dd>${n.med && n.med.length ? `<dt>เหรียญ</dt><dd class="num">${n.med.length}</dd>` : ''}</dl>`
+              + `<dl class="kv"><dt>ทหาร</dt><dd class="num">${fmt(n.troops)}</dd><dt>ดินแดน</dt><dd class="num">${(n.cells/landCount*100).toFixed(1)}%</dd>${n.med && n.med.length ? `<dt>เหรียญ</dt><dd class="num">${n.med.length}</dd>` : ''}</dl>`
               + `<div class="assets">${['city', 'port', 'fort', 'air', 'silo', 'sam'].map(k => asset(k, n.cnt[k])).join('')}${asset('war', n.cnt.war + n.cnt.bship)}${asset('fighter', n.cnt.fighter)}${asset('bomber', n.cnt.bomber)}</div>`
               : `<div class="h">ดินแดนว่าง</div><div class="s">${cell >= 0 ? T_NAME[terrain[cell]] + (falloutUntil[cell] > tick ? ' มีกัมมันตรังสี' : '') : ''}</div>`;
     const acts = [];
@@ -2744,7 +2729,7 @@ function setupGame(seedV, st, infos, nid){
   settings = Object.assign({}, settings, st);
   genMap(seedV, settings.size, settings.style);
   nations = [mkNation(0, 'ดินแดนว่าง', '#d9cc9a', false)];
-  for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid, f.doc));
+  for (const f of infos) nations.push(mkNation(f.id, f.name, f.color, f.bot, f.pid));
   myId = nid; NN = nations.length;
   adj = new Uint8Array(NN * NN); attackMap = new Array(NN * NN).fill(null);
   distBuf = new Uint16Array(N); bfsPrev = new Int32Array(N); bfsQ = new Int32Array(N); bfsStamp = new Int32Array(N); stampV = 0;
@@ -2760,7 +2745,7 @@ function setupGame(seedV, st, infos, nid){
   $('chat').classList.toggle('solo', NET.role === 'solo');
   $('speed').hidden = $('speedSep').hidden = NET.role !== 'solo';
   $('msgs').innerHTML = ''; $('ops').hidden = true;
-  $('meName').innerHTML = nations[myId] ? esc(nations[myId].name) : 'ผู้ชม'; $('meName').title = nations[myId] ? 'แนวทาง' + DOCS[nations[myId].doc].nm : ''; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
+  $('meName').innerHTML = nations[myId] ? esc(nations[myId].name) : 'ผู้ชม'; $('meName').title = ''; $('meSw').style.background = nations[myId] ? nations[myId].color : '#555';
   $('tr').value = 70; syncTr();
   if (innerWidth < 860) $('chat').classList.add('fold');
   setSpeed(1);
@@ -2813,12 +2798,6 @@ $('bAgain').onclick = () => {
   else { phase = 'menu'; lobbyRender(); showScreen('lobby'); }
 };
 $('bHome').onclick = () => goHome();
-$('ldocs').addEventListener('click', e => {
-  const b = e.target.closest('.doc'); if (!b) return;
-  const d = b.dataset.d; prof.doc = d; store('frontline-prof', prof);
-  if (NET.role === 'client') NET.send({ t: 'doc', doc: d });
-  else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.doc = d; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
-});
 $('bQuit2').onclick = () => goHome();
 
 /* ---------- simulation loop (timer-driven so a hidden host tab keeps running) ---------- */
@@ -2863,7 +2842,7 @@ const freeColor = (pref) => { const used = new Set(NET.players.map(p => p.color)
 function hostRoom(){
   NET.close(); NET.role = 'host'; NET.me = 'host';
   NET.code = Array.from({ length: 4 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
-  NET.players = [{ pid: 'host', name: myName(), color: prof.color, doc: prof.doc || 'army' }];
+  NET.players = [{ pid: 'host', name: myName(), color: prof.color }];
   $('homeErr').textContent = 'กำลังสร้างห้อง…';
   let peer;
   try { peer = new Peer(PREFIX + NET.code, peerOpts()); } catch (e) { $('homeErr').textContent = 'ระบบออนไลน์ใช้งานไม่ได้'; return; }
@@ -2887,12 +2866,11 @@ function hostRecv(conn, d){
     if (phase !== 'menu'){ conn.send({ t: 'deny', msg: 'เกมในห้องนี้เริ่มไปแล้ว รอรอบหน้านะ' }); setTimeout(() => conn.close(), 500); return; }
     if (NET.players.length >= MAX_PLAYERS && !NET.players.some(p => p.pid === pid)){ conn.send({ t: 'deny', msg: 'ห้องเต็มแล้ว' }); setTimeout(() => conn.close(), 500); return; }
     NET.conns.set(pid, conn);
-    if (!NET.players.some(p => p.pid === pid)) NET.players.push({ pid, name: clean(d.name) || 'ผู้เล่น', color: freeColor(Number.isInteger(d.color) ? d.color : -1), doc: DOCS[d.doc] ? d.doc : 'army' });
+    if (!NET.players.some(p => p.pid === pid)) NET.players.push({ pid, name: clean(d.name) || 'ผู้เล่น', color: freeColor(Number.isInteger(d.color) ? d.color : -1) });
     NET.pushLobby(); sfx('chat');
     return;
   }
   if (!NET.conns.has(pid)) return;
-  if (d.t === 'doc' && phase === 'menu'){ const p = NET.players.find(p => p.pid === pid); if (p && DOCS[d.doc]){ p.doc = d.doc; NET.pushLobby(); } return; }
   if (d.t === 'color' && phase === 'menu'){ const p = NET.players.find(p => p.pid === pid); if (p && Number.isInteger(d.color) && d.color >= 0 && d.color < COLORS.length && !NET.players.some(q => q.color === d.color)) { p.color = d.color; NET.pushLobby(); } return; }
   if (d.t === 'c' && (phase === 'spawn' || phase === 'play')){ const n = nations.find(n => n.pid === pid); if (n) handleCmd(n.id, d.c); }
 }
@@ -2917,7 +2895,7 @@ function joinRoom(code){
     NET.me = id;
     const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
     NET.host = conn;
-    conn.on('open', () => { clearTimeout(to); conn.send({ t: 'hello', name: myName(), color: prof.color, doc: prof.doc || 'army' }); });
+    conn.on('open', () => { clearTimeout(to); conn.send({ t: 'hello', name: myName(), color: prof.color }); });
     conn.on('data', clientRecv);
     conn.on('close', () => { if (NET.role === 'client'){ toast('การเชื่อมต่อกับโฮสต์หลุด', 'bad', 5000); goHome('โฮสต์ปิดห้องหรือการเชื่อมต่อหลุด'); } });
   });
@@ -2942,12 +2920,11 @@ function startGame(){
   const st = Object.assign({}, settings);
   const infos = [];
   const used = new Set();
-  NET.players.forEach((p, i) => { infos.push({ id: i + 1, name: p.name, color: COLORS[p.color], bot: false, pid: p.pid, doc: DOCS[p.doc] ? p.doc : 'army' }); used.add(p.color); });
+  NET.players.forEach((p, i) => { infos.push({ id: i + 1, name: p.name, color: COLORS[p.color], bot: false, pid: p.pid }); used.add(p.color); });
   const names = BOT_NAMES.slice().sort(() => Math.random() - .5);
   const cols = COLORS.map((c, i) => i).filter(i => !used.has(i)).sort(() => Math.random() - .5);
   const nb = Math.min(st.bots, 16 - infos.length);
-  const dk = Object.keys(DOCS);
-  for (let k = 0; k < nb; k++) infos.push({ id: infos.length + 1, name: names[k], color: COLORS[cols[k % cols.length]], bot: true, pid: null, doc: dk[Math.floor(Math.random() * dk.length)] });
+  for (let k = 0; k < nb; k++) infos.push({ id: infos.length + 1, name: names[k], color: COLORS[cols[k % cols.length]], bot: true, pid: null });
   if (NET.role === 'host') NET.bcast({ t: 'start', seed: seedV, settings: st, nations: infos });
   setupGame(seedV, st, infos, 1);
   if (NET.role !== 'solo') spawnEnd = tick + 200;
@@ -2966,7 +2943,7 @@ function lobbyRender(){
   const host = NET.role !== 'client';
   $('lobTitle').textContent = NET.role === 'solo' ? 'เล่นกับบอท' : 'ห้องเล่นกับเพื่อน';
   $('roomBox').hidden = NET.role === 'solo';
-  if (NET.role === 'solo') NET.players = [{ pid: 'local', name: myName(), color: prof.color, doc: prof.doc || 'army' }];
+  if (NET.role === 'solo') NET.players = [{ pid: 'local', name: myName(), color: prof.color }];
   if (NET.role !== 'solo'){
     $('rcode').textContent = NET.code;
     const url = joinUrl();
@@ -2976,17 +2953,14 @@ function lobbyRender(){
     }
   }
   $('pcount').textContent = NET.role === 'solo' ? '' : `(${NET.players.length}/${MAX_PLAYERS})`;
-  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b><span class="tagx">แนวทาง${DOCS[p.doc || 'army'].nm}${i === 0 && NET.role !== 'solo' ? ' (โฮสต์)' : p.pid === NET.me ? ' (คุณ)' : ''}</span></div>`).join('')
-    + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ${settings.bots} ประเทศ<span class="tagx">สุ่มแนวทาง</span></div>` : '');
+  $('plist').innerHTML = NET.players.map((p, i) => `<div class="pl${p.pid === NET.me ? ' me' : ''}"><span class="sw" style="background:${COLORS[p.color]}"></span><b>${esc(p.name)}</b><span class="tagx">${i === 0 && NET.role !== 'solo' ? ' (โฮสต์)' : p.pid === NET.me ? ' (คุณ)' : ''}</span></div>`).join('')
+    + (settings.bots ? `<div class="pl" style="opacity:.6"><span class="sw" style="background:#5d7086"></span>บอท ${settings.bots} ประเทศ</div>` : '');
   const mine = NET.players.find(p => p.pid === NET.me);
   colorPicker($('lcolors'), mine ? mine.color : prof.color, new Set(NET.players.filter(p => p.pid !== NET.me).map(p => p.color)), i => {
     prof.color = i; store('frontline-prof', prof);
     if (NET.role === 'client') NET.send({ t: 'color', color: i });
     else { const p = NET.players.find(p => p.pid === NET.me); if (p) p.color = i; if (NET.role === 'host') NET.pushLobby(); else lobbyRender(); }
   });
-  const myDoc = (mine && mine.doc) || prof.doc || 'army';
-  $('ldocs').innerHTML = Object.entries(DOCS).map(([k, d]) => `<button class="btn doc${k === myDoc ? ' on' : ''}" data-d="${k}" title="${d.tip}">${ico(d.ic, 18)}${d.nm}</button>`).join('');
-  $('docTip').textContent = DOCS[myDoc].nm + ': ' + DOCS[myDoc].tip;
   document.querySelectorAll('#sets .seg').forEach(seg => {
     const k = seg.dataset.k, v = settings[k];
     seg.classList.toggle('ro', !host);
