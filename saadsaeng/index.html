@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- ต่อเน็ตได้เฉพาะโดเมนของเกมเอง ภาพและสถิติส่งออกไปที่อื่นไม่ได้ -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#13aed1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="เกมเลเซอร์แท็กผ่านกล้องมือถือ เล่นกับเพื่อนที่ตกลงเล่นด้วยกัน" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>สาดแสง</title>
+  </head>
+  <body>
+    <main id="home">
+      <div class="brand">
+        <svg viewBox="-60 -60 120 120" class="mark" aria-hidden="true"><g stroke="#073349" stroke-width="5" stroke-linejoin="round"><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(0)" fill="#f6feff"/><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(60)" fill="#ff3f7f"/><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(120)" fill="#f6feff"/><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(180)" fill="#ffc526"/><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(240)" fill="#f6feff"/><path d="M0-13C3-22 10-30 10-39A10 10 0 0 0-10-39C-10-30-3-22 0-13Z" transform="rotate(300)" fill="#ffc526"/><circle r="6" fill="#f6feff"/></g></svg>
+        <h1>สาดแสง</h1>
+        <p>เล็งกล้องไปที่เพื่อน แล้วสาดให้โดน</p>
+      </div>
+
+      <section class="sheet" aria-labelledby="rules-title">
+        <h2 id="rules-title">ก่อนเริ่มเล่น</h2>
+        <ul>
+          <li>เล่นกับคนที่ยินยอมเท่านั้น ห้ามเล็งคนแปลกหน้า</li>
+          <li>เล่นในพื้นที่ส่วนตัว เช่น ในบ้านหรือสนามที่ขออนุญาตแล้ว</li>
+          <li>ระวังสะดุด มองทางก่อนขยับ อย่าวิ่งขณะมองจอ</li>
+          <li>ภาพจากกล้องประมวลผลในเครื่องนี้ ไม่บันทึกและไม่ส่งออก</li>
+        </ul>
+        <label class="agree">
+          <input id="agree" type="checkbox" />
+          <span>ทุกคนที่จะถูกเล็งยินยอมเล่นแล้ว และจะเล่นตามข้อข้างบน</span>
+        </label>
+        <button id="start" class="primary" type="button" disabled>เปิดกล้อง</button>
+        <p id="home-status" role="status"></p>
+      </section>
+    </main>
+
+    <div id="game" hidden>
+      <div id="scene">
+        <video id="video" playsinline webkit-playsinline muted autoplay disablepictureinpicture></video>
+        <canvas id="hud"></canvas>
+      </div>
+
+      <div id="gun" aria-hidden="true">
+        <svg viewBox="0 0 330 220">
+          <defs>
+            <clipPath id="tank"><rect x="120" y="14" width="136" height="50" rx="25" /></clipPath>
+          </defs>
+          <g id="flash">
+            <path d="M34 92 8 72 10 88-30 74 0 94-44 101 0 108-30 128 10 114 8 130Z" fill="#ffc526" stroke="#ff3f7f" stroke-width="5" stroke-linejoin="round" />
+            <circle cx="22" cy="101" r="13" fill="#fff" />
+          </g>
+          <g stroke="#073349" stroke-width="6" stroke-linejoin="round">
+            <path d="M228 128h46l22 78q2 10-8 10h-36q-8 0-10-8Z" fill="#ff3f7f" />
+            <path d="M172 138h50v14q0 22-24 22-20 0-26-20Z" fill="none" />
+            <path d="M200 140q-2 14-12 20" fill="none" />
+            <rect x="30" y="84" width="96" height="34" rx="10" fill="#ffc526" />
+            <rect x="22" y="77" width="24" height="48" rx="10" fill="#ff3f7f" />
+            <path d="M104 70h166q32 0 32 32v10q0 28-28 28H132q-28 0-28-28Z" fill="#f6feff" />
+            <path d="M118 122h176q-6 18-22 18H132q-10 0-14-18Z" fill="#13aed1" stroke-width="0" />
+            <path d="M104 70h166q32 0 32 32v10q0 28-28 28H132q-28 0-28-28Z" fill="none" />
+            <rect x="120" y="14" width="136" height="50" rx="25" fill="#bff0fb" fill-opacity=".45" />
+          </g>
+          <g clip-path="url(#tank)">
+            <rect id="tank-fill" x="120" y="14" width="136" height="50" fill="#ffc526" />
+            <rect x="136" y="21" width="80" height="7" rx="3.5" fill="#fff" opacity=".7" />
+          </g>
+          <g stroke="#073349" stroke-width="6" fill="none">
+            <rect x="120" y="14" width="136" height="50" rx="25" />
+            <path d="M150 66v6M226 66v6" stroke-width="12" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="topbar">
+        <button id="exit" type="button">ออก</button>
+        <p id="notice" role="status" hidden></p>
+        <button id="debug" type="button" aria-pressed="false">debug</button>
+      </div>
+
+      <div id="debug-panel" hidden>
+        <p id="debug-shot"></p>
+        <pre id="debug-text"></pre>
+        <button id="debug-mode" type="button">สลับโหมดตรวจจับ</button>
+      </div>
+
+      <div id="ammo">
+        <button id="reload" type="button">รีโหลด</button>
+        <div class="count" aria-live="off"><b id="ammo-now">17</b><span id="ammo-max">/17</span></div>
+      </div>
+
+      <button id="fire" type="button">ยิง</button>
+
+      <div id="rotate">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="38" y="16" width="44" height="80" rx="9" />
+        </svg>
+        <p>หมุนเครื่องเป็นแนวนอนเพื่อเล่น</p>
+        <small>ถ้าจอไม่หมุน ให้ปิดล็อกการหมุนหน้าจอ</small>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "สาดแสง",
+  "short_name": "สาดแสง",
+  "lang": "th",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#13aed1",
+  "theme_color": "#13aed1",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,52 @@
+# ต้องตั้ง Settings > Pages > Source เป็น "GitHub Actions" ก่อนใช้ครั้งแรก
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: saadsaeng/package-lock.json
+      - name: Test and build
+        working-directory: saadsaeng
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Assemble site
+        run: |
+          mkdir _site
+          # หน้าเดิมทั้งหมดอยู่ที่ลิงก์เดิม
+          git archive HEAD . ':!saadsaeng' ':!.github' | tar -x -C _site
+          cp -r saadsaeng/dist _site/saadsaeng
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
